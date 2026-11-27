@@ -88,6 +88,11 @@ repos:
         pass_filenames: false
         language: system
         files: ^(plugins/thiagowfx/\.claude-plugin/plugin\.json|package\.json)$
+      - id: forbid-apple
+        name: Forbid "Apple"
+        entry: '(?i)apple'
+        language: pygrep
+        exclude: ^\.pre-commit-config\.yaml$
       - id: prek
         name: Validate prek config
         entry: sh -c 'command -v prek >/dev/null 2>&1 && prek validate-config || pre-commit validate-config'
