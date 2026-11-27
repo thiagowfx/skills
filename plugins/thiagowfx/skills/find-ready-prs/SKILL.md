@@ -20,11 +20,11 @@ List open PRs authored by the user that are ready to merge. Read-only: never mer
 3. **Classify** each PR directly from the JSON:
    - If `viewerPermission` is not `WRITE`, `MAINTAIN`, or `ADMIN`, never classify the PR as Ready or Close. Put it under **Cannot merge** with its permission level, even if it is green and approved.
    - **Ready (approved)**: `reviewDecision` is `APPROVED`, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty.
-   - **Ready (no review required)**: `reviewDecision` is empty, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty. Say that the repo requires no review.
+   - **Unreviewed**: `reviewDecision` is empty, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty. The PR is green and mergeable but has no review. Never call it Ready. If the repo requires no review, say so.
    - **Close**: approved and `mergeable` is `MERGEABLE`, but `mergeStateStatus` is `UNSTABLE` (a non-required check fails). Name the checks from `failedChecks`.
    - **Not ready**: review required, `BLOCKED`, `DIRTY`/conflicts, or non-empty `failedChecks`/`pendingChecks`.
    - **Unknown**: `mergeStateStatus` is `UNKNOWN`. GitHub has not computed it yet; suggest re-checking later.
-4. **Report** as short lists with clickable PR links and titles: Ready first, then Close, then a one-line summary of Cannot merge, Not ready, and Unknown. Keep the keyed `owner/repo#number` form.
+4. **Report** as short lists with clickable PR links and titles: Ready first, then Unreviewed, then Close, then a one-line summary of Cannot merge, Not ready, and Unknown. Keep the keyed `owner/repo#number` form.
 
 ### Fallback path: gh
 
@@ -42,3 +42,4 @@ List open PRs authored by the user that are ready to merge. Read-only: never mer
 
 - Never run `gh pr merge`, `gh pr review`, or any command that changes state.
 - Map results to PRs by URL, not by output order, when running in parallel.
+- Flag a PR as Ready only when it has at least one review: `reviewDecision` must be `APPROVED`. Green PRs without a review go to Unreviewed, never to Ready.
