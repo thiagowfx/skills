@@ -51,6 +51,7 @@ or versioned updates. Prefer the marketplace above on Claude Code.
 | `handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
 | `apkbuild-new` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
+| `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
 | `ship` | Commit changes (if any) and send a PR for review. |
 
 ## Layout
