@@ -2,12 +2,31 @@
 name: find-ready-prs
 description: Find the user's open pull requests that are ready to merge, without merging them. Use whenever the user says "/find-ready-prs", "which PRs are ready", "find PRs ready to merge", "what can I merge", or wants to know which of their open PRs are green and approved.
 model: sonnet
-allowed-tools: Bash(gh search prs:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh repo view:*), Bash(git remote:*)
+allowed-tools: Bash(pr_dash:*), Bash(command -v:*), Bash(gh search prs:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh repo view:*), Bash(git remote:*)
 ---
 
 List open PRs authored by the user that are ready to merge. Read-only: never merge, approve, or edit anything.
 
 ## Instructions
+
+### Preferred path: pr_dash
+
+1. **Check for pr_dash.** If `command -v pr_dash` succeeds, run `pr_dash --json --include-approved`.
+   `--include-approved` is required: approved PRs are excluded by default, and they are the ones this skill looks for.
+   The JSON has one object per open non-draft PR with `number`, `title`, `url`, `repo`, `isDraft`, `reviewDecision`,
+   `mergeable`, `mergeStateStatus`, `viewerPermission`, `ci`, `failedChecks`, and `pendingChecks`.
+   If the output lacks `mergeStateStatus` (pr_dash from pancake older than 2026.11.27.0), fall back to the gh path below.
+2. **Skip drafts** (`isDraft: true`).
+3. **Classify** each PR directly from the JSON:
+   - If `viewerPermission` is not `WRITE`, `MAINTAIN`, or `ADMIN`, never classify the PR as Ready or Close. Put it under **Cannot merge** with its permission level, even if it is green and approved.
+   - **Ready (approved)**: `reviewDecision` is `APPROVED`, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty.
+   - **Ready (no review required)**: `reviewDecision` is empty, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty. Say that the repo requires no review.
+   - **Close**: approved and `mergeable` is `MERGEABLE`, but `mergeStateStatus` is `UNSTABLE` (a non-required check fails). Name the checks from `failedChecks`.
+   - **Not ready**: review required, `BLOCKED`, `DIRTY`/conflicts, or non-empty `failedChecks`/`pendingChecks`.
+   - **Unknown**: `mergeStateStatus` is `UNKNOWN`. GitHub has not computed it yet; suggest re-checking later.
+4. **Report** as short lists with clickable PR links and titles: Ready first, then Close, then a one-line summary of Cannot merge, Not ready, and Unknown. Keep the keyed `owner/repo#number` form.
+
+### Fallback path: gh
 
 1. **Scope.** If inside a git repo and the user asked about "this repo", use `gh pr list --author @me --state open -R <repo>`. Otherwise search everywhere: `gh search prs --author @me --state open --limit 100 --json url,title,repository,isDraft`. If the user uses a non-default GitHub host, honor `GH_HOST`.
 2. **Skip drafts** (`isDraft: true`).
@@ -16,14 +35,8 @@ List open PRs authored by the user that are ready to merge. Read-only: never mer
 5. **Count failures and pending checks** from `statusCheckRollup`:
    - failed: `conclusion` is `FAILURE`, or `state` is `FAILURE` or `ERROR`
    - pending: `state` is `PENDING`, or `status` is `IN_PROGRESS` or `QUEUED`
-6. **Classify:**
-   - If the user cannot merge (step 4), never classify the PR as Ready or Close. Put it under **Cannot merge** with its permission level, even if it is green and approved.
-   - **Ready (approved)**: `reviewDecision` is `APPROVED`, `mergeStateStatus` is `CLEAN`, no failed or pending checks.
-   - **Ready (no review required)**: `reviewDecision` is empty, `mergeStateStatus` is `CLEAN`, no failed or pending checks. Say that the repo requires no review.
-   - **Close**: approved and `mergeable`, but `mergeStateStatus` is `UNSTABLE` (a non-required check fails). Name the failing check.
-   - **Not ready**: review required, `BLOCKED`, `DIRTY`/conflicts, failed or pending checks.
-   - **Unknown**: `mergeStateStatus` is `UNKNOWN`. GitHub has not computed it yet; suggest re-checking later.
-7. **Report** as short lists with clickable PR links and titles: Ready first, then Close, then a one-line summary of Cannot merge, Not ready, and Unknown. Keep the keyed `owner/repo#number` form.
+6. **Classify** as in the pr_dash path, step 3.
+7. **Report** as in the pr_dash path, step 4.
 
 ## Rules
 
