@@ -19,6 +19,8 @@ list-skills:
       awk '/^name:/{print $2; exit}' "$skill"; \
     done | sort
 
+alias list := list-skills
+
 # Update installed thiagowfx integrations
 [group('update')]
 update: update-claude update-pi
