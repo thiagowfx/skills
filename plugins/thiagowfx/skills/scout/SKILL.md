@@ -146,7 +146,14 @@ were not available in this session.>
      `report.md`.
   3. If no tries directory exists, the OS temporary directory, as
      `scout-<YYYY-MM-DD>-<slug>.md`.
+- If an Obsidian vault is available (path from the agent instructions or a known location) and
+  it has a top-level `98 agents/` directory, also save a copy of the report there under
+  `98 agents/reports/YYYY-MM/`. Follow the session-note filename convention:
+  `YYYY-MM-DD HHMM - <slug>.md` (local time), for example
+  `98 agents/reports/2026-11/2026-11-02 1555 - hello-py.md`. Create the `reports/YYYY-MM/`
+  directories if they do not exist. If the vault requires tags on new notes (for example
+  `llm-generated`), add the required YAML frontmatter to the copy.
 - In the final reply, show the executive summary, list the section headings, and give the
-  absolute path to the file.
+  absolute path to the file (and to the vault copy, if one was saved).
 - Offer the next step that fits the purpose: write the one-pager, grill the plan, or dig deeper
   into one open question.
