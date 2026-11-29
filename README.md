@@ -42,6 +42,7 @@ or versioned updates. Prefer the marketplace above on Claude Code.
 
 | Skill | Description |
 | --- | --- |
+| `absorb` | Gather session findings into the Obsidian second brain, in the proper places, with review before any vault write. |
 | `address-pr-comments` | Fetch PR review comments and address them. |
 | `bloggify` | Draft a blog post for perrotta.dev in the existing house style. |
 | `catchup` | Refresh context on the current repo — uncommitted changes, commits, open PRs, worktrees, stashes, plans. |
