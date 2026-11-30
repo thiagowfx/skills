@@ -17,6 +17,28 @@ If the topic is too vague to research, or the purpose is unclear and the guess c
 ask the user. Ask all questions in one batch (purpose, scope, constraints, deadline, known
 options). Otherwise state your assumptions in the report and continue.
 
+## 0. Check the Obsidian cache first
+
+Before any live research, search the user's personal notes (Obsidian vault, second brain) for
+prior work on this topic. The vault is the scout cache: earlier scout reports, topic notes, and
+session journals often already answer part of the question, and reusing them saves the cost of
+re-fetching and re-processing the same sources.
+
+- Find the vault path in the agent instructions or common locations. Check these places, in
+  order:
+  1. `98 agents/reports/` — prior scout reports. List recent months first
+     (`98 agents/reports/YYYY-MM/`), then search all of them with `rg -i` for the topic and its
+     synonyms.
+  2. `topics/` — living notes per project or problem.
+  3. `98 agents/sessions/` and the rest of the vault — search with `rg -i`.
+- When you find a relevant note or report, treat it as a cached finding: read it, record its
+  date, and check whether it is still current (links still valid, systems still in place,
+  recommendation already acted on). Reuse what holds; re-research only what is stale or missing.
+- State in the report's Context section which cached notes you reused and which you invalidated
+  as stale.
+- If the vault has nothing on the topic, say so in the research log and continue with live
+  research.
+
 ## 1. Inventory the sources
 
 Find out which sources this session can reach. Do not assume — probe. List the tools, MCP
@@ -32,13 +54,16 @@ Check each category:
 - **Code** — local repos, `gh` / GitHub search, internal code search. Code and commit history show
   what a system really does, not what a doc claims.
 - **Personal notes** — Obsidian vaults, second-brain wikis, journals. Look for a vault path in the
-  agent instructions or common locations; search it with `rg -i`.
+  agent instructions or common locations; search it with `rg -i`. Step 0 already checked the
+  vault for prior reports on this exact topic; this pass is for adjacent context — people,
+  systems, past decisions — that the topic search may have missed.
 - **Agent instructions** — `AGENTS.md`, `CLAUDE.md`, and loaded skills often name the team, the
   systems, and the preferred internal tools.
 
 ## 2. Plan the research
 
-Break the topic into 3–7 sub-questions. For each one, pick the sources most likely to answer it:
+Break the topic into 3–7 sub-questions, after subtracting what the vault cache (step 0) already
+answered. For each remaining one, pick the sources most likely to answer it:
 
 - Internal sources answer "how do *we* do this here": current systems, past decisions, owners,
   constraints, earlier attempts, and why they stopped.
@@ -148,7 +173,8 @@ were not available in this session.>
      `scout-<YYYY-MM-DD>-<slug>.md`.
 - If an Obsidian vault is available (path from the agent instructions or a known location) and
   it has a top-level `98 agents/` directory, also save a copy of the report there under
-  `98 agents/reports/YYYY-MM/`. Follow the session-note filename convention:
+  `98 agents/reports/YYYY-MM/`. This copy is what step 0 searches on the next run, so keep the
+  citations and the research log in it. Follow the session-note filename convention:
   `YYYY-MM-DD HHMM - <slug>.md` (local time), for example
   `98 agents/reports/2026-11/2026-11-02 1555 - hello-py.md`. Create the `reports/YYYY-MM/`
   directories if they do not exist. If the vault requires tags on new notes (for example
