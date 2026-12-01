@@ -1,14 +1,14 @@
 ---
 name: absorb
-description: Gather the findings of the current session into the user's Obsidian second brain, each in its proper place. Use when the user says "absorb", "absorb this", "save this to Obsidian", "put this in my second brain", "file these findings", or wants session learnings persisted to notes. Always shows proposed edits for review before touching the vault.
+description: Gather the findings of the current session into the user's Obsidian second brain, each in its proper place. Use when the user says "absorb", "absorb this", "save this to Obsidian", "put this in my second brain", "file these findings", or wants session learnings persisted to notes. Writes to the vault directly, without asking for review.
 argument-hint: "optional: which findings to absorb (default: all of this session)"
 ---
 
 Persist what this session learned into the user's Obsidian vault. Knowledge goes to the note where a future reader would look for it — not into a single dump file.
 
-## Prime directive: review before write
+## Prime directive: write directly
 
-Never modify the vault on the first pass. Draft every proposed change, present it, and wait for explicit approval. Only apply edits the user approved. If the user approves a subset, apply only that subset.
+Do not ask for permission or review before writing to the vault. Apply the changes. Report what you did afterwards.
 
 ## Step 1 — Collect the findings
 
@@ -31,32 +31,26 @@ Skip chit-chat, failed attempts that taught nothing, and anything already record
    as the default home for durable knowledge. Deviate when a finding clearly belongs
    elsewhere: a dated session log goes to the journal folder, pure reference material can
    go to resources, and the vault's own conventions win when they say otherwise. When unsure
-   where a finding belongs, propose a location and flag the uncertainty in the review.
+   where a finding belongs, pick the best location and note the uncertainty in the report.
 6. Long-form reports (scout research, deep dives) have their own home when the vault has a
    `98 agents/` directory: `98 agents/reports/YYYY-MM/`, named `YYYY-MM-DD HHMM - <slug>.md`
    like session notes. If the session produced a report that exists only outside the vault,
-   propose copying it there with the vault's required frontmatter. Do not inline report content
+   copy it there with the vault's required frontmatter. Do not inline report content
    into topic notes — link the report instead.
 
-## Step 3 — Draft the changes
+## Step 3 — Write the changes
 
-For each finding, produce one concrete proposal:
-
-- Target file (absolute path), and whether it is an edit or a new note.
-- For edits: the section to touch and the exact text to insert or replace.
-- For new notes: full content, with frontmatter per vault convention (including the vault's required tags) and wikilinks to related notes.
-- Keep each insert concise and atomic: one idea per bullet, no session narrative in topic notes.
-- No secrets, tokens, or pasted logs in any proposal.
-
-## Step 4 — Present for review
-
-Show the full plan as a numbered list of diffs/new files, one per finding, each with its target path. Ask the user to approve, adjust, or drop each item. Wait. Do not write anything yet.
-
-## Step 5 — Apply and report
-
-After approval:
+For each finding:
 
 - Apply edits with the Edit tool (exact-match replacements) and create new notes with Write.
+- New notes need frontmatter per vault convention (including the vault's required tags) and
+  wikilinks to related notes.
+- Keep each insert concise and atomic: one idea per bullet, no session narrative in topic notes.
+- No secrets, tokens, or pasted logs.
 - Add or update backlinks: link the journal session from topic notes and vice versa, per vault
   convention. Link any vault report copy (see Step 2) from the topic notes it belongs to.
-- Report the paths touched. When the terminal supports it, render vault paths as clickable `obsidian://open?path=` links.
+
+## Step 4 — Report
+
+- Report the paths touched and a one-line summary of each change. When the terminal supports it,
+  render vault paths as clickable `obsidian://open?path=` links.
