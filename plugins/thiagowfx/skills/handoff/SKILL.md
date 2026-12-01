@@ -1,22 +1,24 @@
 ---
 name: handoff
-description: Create a portable handoff document for another agent or harness to continue current work. Use when the user asks for a handoff, continuation brief, or context transfer.
+description: Create a portable handoff document to copy and paste into another agent or harness to continue current work. Use when the user asks for a handoff, continuation brief, or context transfer.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 source: https://github.com/mattpocock/skills (skills/productivity/handoff, MIT © Matt Pocock)
 ---
 
-Write a self-contained handoff document for a fresh agent in any harness. Save it with a unique filename in the user's OS temporary directory, never current workspace. In your final response, give its absolute path.
+Write a self-contained handoff document for a fresh agent in any harness. The user will copy it from your reply and paste it into a new session, possibly in a different harness. The paste must work on its own: no references to "this session", "the conversation above", or any context outside the document.
 
-Start with current working directory as an absolute path, before any other content. Add current harness session ID, when available, on next line.
+Start the document with a one-line instruction to the receiving agent. Follow with the current working directory as an absolute path, then the harness session ID when available.
 
-Retrieve session ID from harness metadata before writing. Do not infer availability from conversation context. In Pi, run `printf '%s\n' "$PI_SESSION_ID"` with Bash; Pi injects current session ID into each Bash command.
-
-If no harness session ID is available, omit line. Never write placeholder such as `unavailable`.
+Retrieve the session ID from harness metadata before writing. Do not infer availability from conversation context.
+In Pi, run `printf '%s\n' "$PI_SESSION_ID"` with Bash; Pi injects the current session ID into each Bash command.
+If no harness session ID is available, omit the line. Never write a placeholder such as `unavailable`.
 
 Use this structure:
 
 ```markdown
+Continue the work described in this handoff. Read the referenced artifacts before you act.
+
 PWD: `/absolute/path/to/current/workspace`
 Session ID: `<harness session ID>`
 
@@ -37,8 +39,17 @@ Session ID: `<harness session ID>`
 ## Validation
 ```
 
-Include only context needed to continue: relevant decisions, findings, file paths, current status, verification completed or still needed, and clear next task. If user passed arguments, use them as next-session goal; otherwise infer goal from conversation.
+Include only context needed to continue: relevant decisions, findings, file paths, current status, verification completed or still needed, and a clear next task. If the user passed arguments, use them as the next-session goal; otherwise infer the goal from the conversation.
 
-Do not duplicate content already captured in artifacts such as PRDs, plans, ADRs, issues, commits, or diffs. Reference those by path or URL, while summarizing context needed to understand them.
+Do not duplicate content already captured in artifacts such as PRDs, plans, ADRs, issues, commits, or diffs. Reference those by absolute path or URL, and summarize the context needed to understand them.
 
 Redact sensitive information, including API keys, passwords, and personally identifiable information.
+
+## Output
+
+1. Save the document with a unique filename in the user's OS temporary directory, never the current workspace.
+2. Save a copy in the user's tries directory, following the tries layout: `~/Workspace/tries-ai/YYYY-MM-DD-handoff-<slug>/handoff.md`.
+   The slug is a short lowercase description of the work (for example `fix-ssh-config`), inferred from the conversation or the user's arguments.
+   Create the folder when it does not exist. When the folder already exists, extend the slug so it stays unique.
+3. In your final response, print the complete document inside one fenced code block, so the user can copy it in one action. Use four backticks for the outer fence when the document contains code blocks.
+4. After the code block, give the absolute path of the temp file and of the tries copy. Nothing else.
