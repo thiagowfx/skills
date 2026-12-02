@@ -19,16 +19,22 @@ List open PRs authored by the user in two groups: ready to merge, and waiting on
 2. **Skip drafts** (`isDraft: true`).
 3. **Classify** each PR directly from the JSON:
    - If `viewerPermission` is not `WRITE`, `MAINTAIN`, or `ADMIN`, never classify the PR as Ready or Close. Put it under **Cannot merge** with its permission level, even if it is green and approved.
-   - **Needs your action**: `reviewDecision` is `CHANGES_REQUESTED`. A reviewer asked for changes; this takes priority over every other state, even when CI is green.
+   - **Needs your action**: `reviewDecision` is `CHANGES_REQUESTED` **and the user has not addressed it yet**. A reviewer asked for changes; this takes priority over every other state, even when CI is green.
+     Before classifying, check whether the feedback is already addressed: run
+     `gh pr view <number> -R <owner/repo> --json reviews,commits,comments` and compare the `submittedAt` of the most recent
+     `CHANGES_REQUESTED` review against the `committedDate` of the newest commit and the `createdAt` of the newest comment by
+     the PR author. If the author pushed a commit or replied after that review, the PR is **Waiting on re-review**, not Needs
+     your action.
      Read the feedback with `gh pr view <number> -R <owner/repo> --comments` (allowed) and name what was requested if visible.
      A green PR with unresolved review comments but no formal CHANGES_REQUESTED also belongs here; detect it with
      `gh pr view <number> -R <owner/repo> --json reviews,comments` when the user asks for that level of detail.
+   - **Waiting on re-review**: `reviewDecision` is `CHANGES_REQUESTED` but the author already pushed commits or replied after the latest changes-requested review. The next step belongs to the reviewer, not the user.
    - **Ready (approved)**: `reviewDecision` is `APPROVED`, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty.
    - **Unreviewed**: `reviewDecision` is empty, `mergeStateStatus` is `CLEAN`, `failedChecks` and `pendingChecks` are empty. The PR is green and mergeable but has no review. Never call it Ready. If the repo requires no review, say so.
    - **Close**: approved and `mergeable` is `MERGEABLE`, but `mergeStateStatus` is `UNSTABLE` (a non-required check fails). Name the checks from `failedChecks`.
    - **Not ready**: review required, `BLOCKED`, `DIRTY`/conflicts, or non-empty `failedChecks`/`pendingChecks`, with no changes requested.
    - **Unknown**: `mergeStateStatus` is `UNKNOWN`. GitHub has not computed it yet; suggest re-checking later.
-4. **Report** as short lists with clickable PR links and titles: Needs your action first, then Ready, then Unreviewed, then Close, then a one-line summary of Cannot merge, Not ready, and Unknown. Keep the keyed `owner/repo#number` form.
+4. **Report** as short lists with clickable PR links and titles: Needs your action first, then Waiting on re-review, then Ready, then Unreviewed, then Close, then a one-line summary of Cannot merge, Not ready, and Unknown. Keep the keyed `owner/repo#number` form.
 
 ### Fallback path: gh
 
@@ -47,3 +53,4 @@ List open PRs authored by the user in two groups: ready to merge, and waiting on
 - Never run `gh pr merge`, `gh pr review`, or any command that changes state.
 - Map results to PRs by URL, not by output order, when running in parallel.
 - Flag a PR as Ready only when it has at least one review: `reviewDecision` must be `APPROVED`. Green PRs without a review go to Unreviewed, never to Ready.
+- A formal `CHANGES_REQUESTED` decision alone does not mean the user must act. Always run the timestamp comparison from the classification step before putting a PR under Needs your action.
