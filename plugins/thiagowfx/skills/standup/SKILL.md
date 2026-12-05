@@ -1,0 +1,78 @@
+---
+name: standup
+description: Generate a standup meeting summary from recent work — the Obsidian agent journal (primary source), GitHub PR/commit activity, and optionally Slack discussions. Use whenever the user says "/standup", "summarize my sessions", "standup summary", "what did I do yesterday", "daily summary", "prep for standup", or wants a recap of the last day or 24 hours of work. Supports a focus filter (e.g. "focus on <project>").
+---
+
+Build a short standup-ready summary of the user's recent work.
+
+## Sources (in priority order)
+
+1. **Obsidian agent journal** (primary, always available): session notes under
+   `98 agents/sessions/YYYY-MM/` inside the user's Obsidian vault. Locate the
+   vault first, e.g. `find ~/Documents -maxdepth 2 -type d -name '98 agents'`.
+   Each note has an `## Outcome` section with what shipped (commits, PRs,
+   verifications). This is the richest source — it captures work `gh` cannot
+   see (uncommitted changes, docs, investigations, decisions).
+2. **GitHub activity** (secondary): PRs and commits authored by the user. Adds
+   merge/close events that happened after a session note was written. Honor
+   `GH_HOST` for GitHub Enterprise; default to github.com.
+3. **Slack** (optional, only if Slack MCP tools are available): high-signal
+   messages the user sent in team channels. Skip DMs and noise ("ack", "thanks",
+   "+1", emoji-only).
+
+Skip a source gracefully if it errors.
+
+## Time window
+
+- Default "last 24h": `find '<vault>/98 agents/sessions' -type f -name '*.md' -mtime -1`.
+- **Time-of-day rule** (when the user says "yesterday" or runs this in the
+  morning for a morning standup): before 12:00 local → cover the previous day;
+  at/after 12:00 → cover today. Derive the day from the session-note filenames
+  (`YYYY-MM-DD HHMM - slug.md`), not only mtimes.
+- When the user names a specific day or range, honor it exactly.
+
+## Instructions
+
+1. **List session notes** in the window (filenames are chronological and
+   self-describing: `YYYY-MM-DD HHMM - slug.md`).
+2. **Read the `## Outcome` section** of each note (plus `## Open questions /
+   next steps` if present — it feeds the "Next" line). Use a loop with
+   `sed -n '/^## Outcome/,/^## /p'`. Batch; do not read each note in full
+   unless the outcome is ambiguous.
+3. **GitHub activity** (secondary):
+
+   ```bash
+   gh search prs --author="@me" --updated=">=$START_DATE" --json title,state,url,repository
+   gh search commits --author="@me" --committer-date=">=$START_DATE" --json repository,commit,url
+   ```
+
+   Set `GH_HOST` first if the user works on a GitHub Enterprise host. Only PRs
+   authored by the user; ignore reviews/mentions of others' PRs and automated
+   merge commits.
+4. **Slack** (optional): search `from:<@me> after:<START_DATE>`, group by
+   channel/thread, keep only substantive discussion or triage.
+5. **Group by theme or project** (e.g. infra, alerting, docs), not
+   chronologically. Merge sessions that belong to the same thread of work into
+   one bullet. Lead each bullet with the theme in bold.
+6. **One line per bullet**: what shipped + identifier (PR #, commit, ticket).
+   Note the state when it matters for standup: merged, open, draft, in review.
+7. End with a **Next:** line: pending reviews, drafts to land, open questions.
+
+## Focus filter
+
+If the user gives a focus ("focus on <project>", "only <repo>"), keep the same
+pipeline but include only matching sessions/PRs, and regroup by sub-theme
+within that focus.
+
+## Output rules
+
+- A couple of bullets by default; more only if the day was genuinely dense.
+  Standup is spoken — compress.
+- Output to the chat by default.
+- **macOS Notes app** (only if the user asks): append to the "Standup meeting"
+  note after the "Daily notes" header. Write the entry as clean HTML
+  (`<div>MM/DD:</div>` + `<ol><li>…</li></ol>`) to a temp file, insert via
+  `osascript`, delete the temp file. No markdown — it does not render in
+  Notes. Put URLs in parentheses.
+- Cite sources per house style: session notes are a checked source; name the
+  path or the `gh` command, not memory.
