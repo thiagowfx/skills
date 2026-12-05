@@ -54,6 +54,7 @@ or versioned updates. Prefer the marketplace above on Claude Code.
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
 | `ship` | Commit changes (if any) and send a PR for review. |
+| `standup` | Build a standup summary from the Obsidian agent journal, GitHub activity, and Slack, grouped by theme, with an optional focus filter. |
 
 ## Layout
 
