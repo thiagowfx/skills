@@ -16,7 +16,7 @@ List open PRs authored by the user in two groups: ready to merge, and waiting on
    The JSON has one object per open non-draft PR with `number`, `title`, `url`, `repo`, `isDraft`, `reviewDecision`,
    `mergeable`, `mergeStateStatus`, `viewerPermission`, `ci`, `failedChecks`, and `pendingChecks`.
    If the output lacks `mergeStateStatus` (pr_dash from pancake older than 2026.11.27.0), fall back to the gh path below.
-2. **Skip drafts** (`isDraft: true`).
+2. **Skip drafts** (`isDraft: true`), unless the user explicitly asked to include drafts.
 3. **Classify** each PR directly from the JSON:
    - If `viewerPermission` is not `WRITE`, `MAINTAIN`, or `ADMIN`, never classify the PR as Ready or Close. Put it under **Cannot merge** with its permission level, even if it is green and approved.
    - **Needs your action**: `reviewDecision` is `CHANGES_REQUESTED` **and the user has not addressed it yet**. A reviewer asked for changes; this takes priority over every other state, even when CI is green.
@@ -39,7 +39,7 @@ List open PRs authored by the user in two groups: ready to merge, and waiting on
 ### Fallback path: gh
 
 1. **Scope.** If inside a git repo and the user asked about "this repo", use `gh pr list --author @me --state open -R <repo>`. Otherwise search everywhere: `gh search prs --author @me --state open --limit 100 --json url,title,repository,isDraft`. If the user uses a non-default GitHub host, honor `GH_HOST`.
-2. **Skip drafts** (`isDraft: true`).
+2. **Skip drafts** (`isDraft: true`), unless the user explicitly asked to include drafts.
 3. **Inspect each remaining PR** with `gh pr view <number> -R <owner/repo> --json reviewDecision,mergeStateStatus,mergeable,statusCheckRollup`. Run these in parallel or in a background job; there can be many.
 4. **Check merge permission** once per distinct repo: `gh repo view <owner/repo> --json viewerPermission -q .viewerPermission`. The user can merge only if it is `WRITE`, `MAINTAIN`, or `ADMIN`. `READ` and `TRIAGE` mean the user cannot merge.
 5. **Count failures and pending checks** from `statusCheckRollup`:
