@@ -1,6 +1,6 @@
 ---
 name: standup
-description: Generate a standup meeting summary from recent work — the Obsidian agent journal (primary source), GitHub PR/commit activity, and optionally Slack discussions. Use whenever the user says "/standup", "summarize my sessions", "standup summary", "what did I do yesterday", "daily summary", "prep for standup", or wants a recap of the last day or 24 hours of work. Supports a focus filter (e.g. "focus on <project>").
+description: Generate a standup meeting summary from recent work — the Obsidian agent journal (primary source), GitHub PR/commit activity, and optionally Slack discussions. Use whenever the user says "/standup", "summarize my sessions", "standup summary", "what did I do yesterday", "daily summary", "prep for standup", or wants a recap of the last day or 24 hours of work. Supports a focus filter (e.g. "focus on a given project").
 ---
 
 Build a short standup-ready summary of the user's recent work.
