@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Create a portable handoff document to copy and paste into another agent or harness to continue current work. Use when the user asks for a handoff, continuation brief, or context transfer.
+description: Create a portable handoff document to copy and paste into another agent or harness to continue current work. Use when the user asks for a handoff, handover, continuation brief, or context transfer.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 source: https://github.com/mattpocock/skills (skills/productivity/handoff, MIT © Matt Pocock)
