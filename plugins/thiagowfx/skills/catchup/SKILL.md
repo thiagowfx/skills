@@ -13,11 +13,15 @@ Gather the following in parallel where possible. Skip any that don't apply.
 
 1. **Branch and staging area**: `git branch --show-current` and `git status` — staged, unstaged, and untracked files.
 2. **Uncommitted diff**: `git diff` (and `git diff --staged` if anything is staged).
-3. **Branch commits**: commits unique to this branch, e.g. `git log --oneline origin/<default-branch>..HEAD`. Detect the default branch from the remote (`git remote show origin` or the PR's `baseRefName`). If there is no upstream or the branch is the default branch, fall back to `git log --oneline -10`.
-4. **Current branch's PR**: try `gh pr view --json number,title,state,url,body,headRefName,baseRefName,isDraft,mergeable,reviewDecision,statusCheckRollup`. If no PR exists for this branch, say so and skip the rest of this step. If a PR exists:
+3. **Branch commits**: commits unique to this branch: `git log --oneline origin/<base>..HEAD`.
+   For `<base>`, prefer the PR's `baseRefName` when known; otherwise use `origin/HEAD` (no network, unlike `git remote show origin`).
+   In fork setups (upstream `origin`, fork remote `fork`), always diff against origin's default branch, not the branch's tracked upstream.
+   If there is no upstream or the branch is the default branch, fall back to `git log --oneline -10`.
+4. **Current branch's PR**: try `gh pr view --json number,title,state,url,body,headRefName,baseRefName,isDraft,mergeable,reviewDecision,reviews,comments,statusCheckRollup`. If no PR exists for this branch, say so and skip the rest of this step. If a PR exists:
    - Summarize title, state, draft status, base branch, mergeable status, review decision.
    - Summarize the PR body (intent of the change).
-   - **CI status**: summarize `statusCheckRollup` (passing / failing / pending). Use `gh pr checks` for details on failing or pending checks.
+   - **CI status**: summarize `statusCheckRollup` (passing / failing / pending; note `NEUTRAL` conclusions explicitly — they are not failures). Use `gh pr checks` for details on failing or pending checks.
+   - **Reviews and conversation comments**: summarize `reviews` (who approved or requested changes, and any prose body — a changes-requested review with no inline comments would otherwise be missed) and `comments` (top-level conversation, including bot comments, briefly).
    - **Review comments, open and resolved**: fetch review threads via GraphQL:
 
      ```sh
