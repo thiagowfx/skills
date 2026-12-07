@@ -47,9 +47,9 @@ Redact sensitive information, including API keys, passwords, and personally iden
 
 ## Output
 
-1. Save the document with a unique filename in the user's OS temporary directory, never the current workspace.
-2. Save a copy in the user's tries directory, following the tries layout: `~/Workspace/tries-ai/YYYY-MM-DD-handoff-<slug>/handoff.md`.
+1. Save the document in the user's tries directory, following the tries layout: `~/Workspace/tries-ai/YYYY-MM-DD-handoff-<slug>/handoff.md`.
    The slug is a short lowercase description of the work (for example `fix-ssh-config`), inferred from the conversation or the user's arguments.
    Create the folder when it does not exist. When the folder already exists, extend the slug so it stays unique.
-3. In your final response, print the complete document inside one fenced code block, so the user can copy it in one action. Use four backticks for the outer fence when the document contains code blocks.
-4. After the code block, give the absolute path of the temp file and of the tries copy. Nothing else.
+   Never save it in the current workspace: the file exists so the user can run `pbcopy < file` instead of selecting the code block with the mouse.
+2. In your final response, print the complete document inside one fenced code block, so the user can copy it in one action. Use four backticks for the outer fence when the document contains code blocks.
+3. After the code block, give the absolute path of the file. Nothing else.
