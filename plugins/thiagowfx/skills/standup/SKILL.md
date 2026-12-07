@@ -42,20 +42,21 @@ Skip a source gracefully if it errors.
 3. **GitHub activity** (secondary):
 
    ```bash
-   gh search prs --author="@me" --updated=">=$START_DATE" --json title,state,url,repository
+   gh search prs --author="@me" --updated=">=$START_DATE" --json title,state,url,repository,isDraft
    gh search commits --author="@me" --committer-date=">=$START_DATE" --json repository,commit,url
    ```
 
    Set `GH_HOST` first if the user works on a GitHub Enterprise host. Only PRs
    authored by the user; ignore reviews/mentions of others' PRs and automated
-   merge commits.
+   merge commits. Skip draft PRs (`isDraft: true`) unless the user explicitly
+   asked to include drafts.
 4. **Slack** (optional): search `from:<@me> after:<START_DATE>`, group by
    channel/thread, keep only substantive discussion or triage.
 5. **Group by theme or project** (e.g. infra, alerting, docs), not
    chronologically. Merge sessions that belong to the same thread of work into
    one bullet. Lead each bullet with the theme in bold.
 6. **One line per bullet**: what shipped + identifier (PR #, commit, ticket).
-   Note the state when it matters for standup: merged, open, draft, in review.
+   Note the state when it matters for standup: merged, open, in review.
 7. End with a **Next:** line: pending reviews, drafts to land, open questions.
 
 ## Focus filter
