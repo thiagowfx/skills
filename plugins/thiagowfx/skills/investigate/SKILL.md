@@ -40,6 +40,13 @@ Use the systems you actually have access to. Do not theorize about a system you 
 - **Follow the evidence across systems**. A single incident often spans several: logs in
   one, metrics in another, deploys in a third. Move between them freely as the evidence
   leads.
+- **Search the ticket tracker**. Check the company ticket/issue tracker for existing
+  tickets on the same symptoms. Reach it through whatever tool is configured: an MCP
+  server, a CLI, or an API. GitHub issues cover repo-level bugs. Search by error
+  strings, service names, and component names. A prior ticket can hold logs, a
+  workaround, or a previous root cause. When the investigation confirms a root cause,
+  file a new ticket or update the existing one; do not let the findings live only in
+  chat. Check for a duplicate before filing a new ticket.
 - **Read-only by default**. Never run mutating commands against production systems
   during an investigation. When a mutation would be the verification (e.g., a config
   rollback), present the command to the user instead of running it.
@@ -51,13 +58,13 @@ Use the systems you actually have access to. Do not theorize about a system you 
 
 1. **Orient**. Restate the problem in one sentence. List what is known (with the source
    of each fact) and what is unknown. Extract every concrete lead from the input:
-   timestamps, hostnames, service names, request IDs, error strings, metric names.
-   Each lead is a thread to pull.
+   timestamps, hostnames, service names, request IDs, error strings, metric names,
+   ticket IDs. Each lead is a thread to pull.
 
 2. **Pull the threads**. Use every tool available: logs, metrics, traces, deploy history
    (git log, CI/CD pipelines), code (read the source that produced the error), incident
-   records, recent changes (PRs, config diffs). Correlate by timestamp: what changed at or
-   just before the problem started?
+   records, the ticket tracker, recent changes (PRs, config diffs). Correlate by
+   timestamp: what changed at or just before the problem started?
 
 3. **Form hypotheses**. When evidence suggests a root cause, write it down as an explicit
    hypothesis: "X caused Y because Z." Then try to *disprove* it. A good hypothesis
@@ -94,7 +101,8 @@ Write a final report with:
 - **Evidence**: the specific logs, queries, code, and outputs that prove it.
 - **Confidence**: the level, why, and what would raise it.
 - **Ruled out**: hypotheses you tested and rejected, with the evidence against each.
-- **Follow-ups**: what remains open, and any preventive actions worth filing.
+- **Follow-ups**: what remains open, tickets to file or update, and any preventive
+  actions worth filing.
 
 If the root cause is not confirmed, say so plainly. "Root cause not yet determined" with a
 solid evidence trail is a good outcome. A fabricated root cause is not.
