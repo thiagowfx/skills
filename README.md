@@ -70,7 +70,7 @@ at the end, by name, without running it:
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
-| `serendipity` | Answer "anything else?" — unexpected, adjacent follow-ups mined from the session: loose ends, latent bugs, quick wins, deeper "why" questions. |
+| `serendipity` | Answer "what's next?" / "anything else?" — unexpected, adjacent follow-ups mined from the session: loose ends, latent bugs, quick wins, deeper "why" questions. |
 
 | `ship` | Commit changes (if any) and send a PR for review. |
 | `slackify` | Format a message for pasting into the Slack composer: `*bold*`, bare-URL links, `@name` mentions, no markdown headings or tables. |
