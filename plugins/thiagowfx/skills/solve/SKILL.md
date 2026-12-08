@@ -1,6 +1,6 @@
 ---
 name: solve
-description: Relentlessly solve an issue, bug, ticket, or task end-to-end — find it, understand it, implement the fix, verify it, and land it. Use whenever the user says "/solve", "solve this", "fix this ticket", "work on this issue", "implement this task", "take care of this bug", or names a ticket (radar, JIRA, GitHub issue) or pastes a problem and wants it actually done, not just investigated. With no arguments, infers the ticket from the current branch name.
+description: Relentlessly solve an issue, bug, ticket, or task end-to-end — find it, understand it, implement the fix, verify it, and land it. Use whenever the user says "/solve", "solve this", "solve it" (with no further context), "fix this ticket", "work on this issue", "implement this task", "take care of this bug", or names a ticket (radar, JIRA, GitHub issue) or pastes a problem and wants it actually done, not just investigated. With no arguments or no context, infers the ticket from the current branch name.
 ---
 
 Solve this: $ARGUMENTS

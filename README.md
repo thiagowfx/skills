@@ -38,6 +38,17 @@ npx skills add thiagowfx/skills -s ship  # one skill
 This copies plain `SKILL.md` files — without the plugin's `/thiagowfx:` namespacing
 or versioned updates. Prefer the marketplace above on Claude Code.
 
+## Typical flow
+
+The skills form a chain for taking a problem to a merged PR. Each one suggests the next
+at the end, by name, without running it:
+
+1. `investigate` — find the root cause.
+2. `solve` — implement and verify the fix.
+3. `ship` — commit and open the PR.
+4. `pr-pass` — watch CI and fix failures until green.
+5. `find-ready-prs` — find the PR once it is approved and ready to merge.
+
 ## Skills
 
 | Skill | Description |
