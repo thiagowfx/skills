@@ -56,6 +56,7 @@ at the end, by name, without running it:
 | `absorb` | Gather session findings into the Obsidian second brain, each in its proper place. |
 | `address-pr-comments` | Fetch PR review comments and address them. |
 | `bloggify` | Draft a blog post for perrotta.dev in the existing house style. |
+| `burn` | Delete the current worktree (when not the main one) and its branch once the work is done, then end the session. |
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, and the branch's PR (CI status, review comments open and resolved). |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
