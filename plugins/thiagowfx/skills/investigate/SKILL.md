@@ -51,13 +51,13 @@ Use the systems you actually have access to. Do not theorize about a system you 
 
 1. **Orient**. Restate the problem in one sentence. List what is known (with the source
    of each fact) and what is unknown. Extract every concrete lead from the input:
-   timestamps, hostnames, service names, DSIDs, request IDs, error strings, metric names.
+   timestamps, hostnames, service names, request IDs, error strings, metric names.
    Each lead is a thread to pull.
 
-2. **Pull the threads**. Use every tool available: logs (Splunk), metrics (Mosaic/Grafana),
-   traces (Honeycomb), deploy history (Spinnaker, git log), code (read the source that
-   produced the error), incident records (PagerDuty, Iron), recent changes (PRs, config
-   diffs). Correlate by timestamp: what changed at or just before the problem started?
+2. **Pull the threads**. Use every tool available: logs, metrics, traces, deploy history
+   (git log, CI/CD pipelines), code (read the source that produced the error), incident
+   records, recent changes (PRs, config diffs). Correlate by timestamp: what changed at or
+   just before the problem started?
 
 3. **Form hypotheses**. When evidence suggests a root cause, write it down as an explicit
    hypothesis: "X caused Y because Z." Then try to *disprove* it. A good hypothesis
