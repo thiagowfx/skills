@@ -14,16 +14,17 @@ List the user's merged PRs over a recent time window, grouped by day and then by
 
    ```sh
    gh search prs --author @me --merged --merged-at ">=<start-date>" --limit 200 \
+     --sort updated --order desc \
      --json url,title,repository,closedAt
    ```
 
    If the user uses a non-default GitHub host, honor `GH_HOST`. Raise `--limit` if the result looks truncated.
    For merged PRs, `closedAt` is the merge timestamp. The `--merged-at` filter selects on merge date, so no extra filtering is needed.
    If the user asked about "this repo" and you are inside a git repo, add `-R <owner/repo>` (use `gh pr list --state merged --author @me -R <repo> --json url,title,closedAt --limit 100` instead if search misbehaves on that host).
-3. **Group the results**: first by the date part of `closedAt` (convert to the user's local timezone when the times
-   matter; otherwise the UTC date is fine — say which one you used), then by `repository.nameWithOwner` within each
-   day. Sort days newest first, and PRs within each group newest first. A small `jq` or one-off script is fine for
-   the grouping.
+3. **Sort, then group**: sort all PRs by `closedAt` descending (most recent first) before grouping — the search
+   result order is not guaranteed. Then group by the date part of `closedAt` (convert to the user's local timezone
+   when the times matter; otherwise the UTC date is fine — say which one you used), then by
+   `repository.nameWithOwner` within each day. Print days newest first, and PRs within each group newest first.
 4. **Report** as nested lists, one section per day:
 
    ```text
