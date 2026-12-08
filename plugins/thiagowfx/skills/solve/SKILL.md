@@ -8,7 +8,8 @@ Solve this: $ARGUMENTS
 You are given an issue, bug, ticket, or task. Your job is to get it done: understand the
 problem, implement the change, verify it works, and leave the work ready to land. Unlike
 `/investigate` (which stops at a root cause), this skill does not stop until the fix is
-implemented and verified — or until you are genuinely blocked.
+implemented and verified — or until you are genuinely blocked. Production changes are
+the one exception: always ask the user before applying them.
 
 ## Find the task
 
@@ -47,6 +48,11 @@ latest comments often change what "done" means.
   gone: run the failing command, the reproduction script, the relevant test.
 - **Small, reviewable change.** Fix the task at hand. Refactors, drive-by fixes, and
   scope creep go in a follow-up; note them, do not fold them in.
+- **Ask before any production change.** Do not run any command or make any change that
+  touches production — deploys, restarts, rollbacks, config or data changes, merges
+  that auto-deploy — without explicit user approval first. Present the exact command or
+  change, state its blast radius, and wait for confirmation. Bias toward action stops
+  at the production boundary.
 - **Respect the environment.** Never run mutating commands against production. Present
   the command to the user instead.
 - **Permission failures are information, not dead ends.** When a tool fails on access,
@@ -101,8 +107,11 @@ End with a short report:
 
 ## Next step
 
-When the task cannot be solved yet because the root cause is unknown and quick diagnosis
-did not find it, stop implementing and suggest running `/investigate` on the problem
-first, then return here with its findings. Suggest it by name in your report. Skip the
-suggestion when the fix is already done or when the blocker is access or a human
-decision — those belong in "Stop only when blocked".
+- **Fix done and verified**: suggest running `/ship` to commit the change and open a PR.
+  Suggest it by name at the end of your report; do not ship it yourself in the same
+  pass. Skip the suggestion when the user asked for no PR, or when the change is already
+  committed and pushed.
+- **Root cause unknown**: when quick diagnosis did not find it, stop implementing and
+  suggest running `/investigate` on the problem first, then return here with its
+  findings. Skip the suggestion when the blocker is access or a human decision — those
+  belong in "Stop only when blocked".
