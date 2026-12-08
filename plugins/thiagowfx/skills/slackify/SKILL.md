@@ -60,10 +60,9 @@ each wrap becomes a real newline, and Slack ends the link at that newline. So do
 copy from the terminal when the message has a line longer than about 80 characters:
 
 1. Write the converted message to a file, with no trailing whitespace on any line.
-2. Copy the file to the clipboard: `pbcopy < FILE` on macOS, `wl-copy < FILE` or
-   `xclip -selection clipboard < FILE` on Linux. Check the exit code.
-3. If the copy succeeds, tell the user that the message is on the clipboard.
-   If it fails (for example in a sandbox), give the user the exact copy command to run.
+2. Do not run a clipboard command yourself. Print the exact copy command, with the absolute
+   file path, for the user to run: `pbcopy < FILE` on macOS, `wl-copy < FILE` or
+   `xclip -selection clipboard < FILE` on Linux.
 
 Also show the converted message inside a fenced code block, so the user can read it. Add one
 sentence of commentary at most, only if a choice needs explanation.
