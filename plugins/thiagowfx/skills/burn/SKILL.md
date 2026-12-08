@@ -27,6 +27,8 @@ Stop and report instead of deleting when any of these holds:
 
 Never retry a failed removal with `--force` on your own; only after the user confirms the discard.
 
+When the work is unfinished and should continue in another session or harness, suggest running `/handoff` first, then return here to burn.
+
 ## 3. Burn
 
 Run from the main worktree path — once the current worktree is removed, the old cwd no longer exists, so switch first:
