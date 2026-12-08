@@ -73,6 +73,7 @@ at the end, by name, without running it:
 | `serendipity` | Answer "anything else?" — unexpected, adjacent follow-ups mined from the session: loose ends, latent bugs, quick wins, deeper "why" questions. |
 
 | `ship` | Commit changes (if any) and send a PR for review. |
+| `slackify` | Format a message for pasting into the Slack composer: `*bold*`, bare-URL links, `@name` mentions, no markdown headings or tables. |
 | `solve` | Solve an issue, bug, ticket, or task end-to-end: find it (from the branch name if not given), implement the fix, verify it, land it. Counterpart to `investigate`, which stops at a root cause. |
 | `standup` | Build a standup summary from the Obsidian agent journal, GitHub activity, and Slack, grouped by theme, with an optional focus filter. |
 
