@@ -48,6 +48,7 @@ or versioned updates. Prefer the marketplace above on Claude Code.
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, and the branch's PR (CI status, review comments open and resolved). |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
+| `find-merged-prs` | List your recently merged PRs, grouped per day and then per repo. Counterpart to `find-ready-prs`. |
 | `find-ready-prs` | Find your open PRs that are ready to merge (approved, green, no conflicts) or that need your action (changes requested, review feedback) without merging them. |
 | `gha` | Analyze GitHub Actions failures and identify root causes. |
 | `grill-me` | Interview you relentlessly about a plan or design until shared understanding. |
