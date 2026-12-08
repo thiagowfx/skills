@@ -50,6 +50,7 @@ or versioned updates. Prefer the marketplace above on Claude Code.
 | `gha` | Analyze GitHub Actions failures and identify root causes. |
 | `grill-me` | Interview you relentlessly about a plan or design until shared understanding. |
 | `handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
+| `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
 | `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification. |
