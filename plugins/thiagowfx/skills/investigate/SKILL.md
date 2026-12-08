@@ -109,7 +109,12 @@ solid evidence trail is a good outcome. A fabricated root cause is not.
 
 ## Next step
 
-When the root cause is confirmed and the fix is clear and actionable, suggest running
-`/solve` to implement it. Suggest it by name at the end of your report; do not start the
-fix yourself in the same pass. Skip the suggestion when the finding is informational
-only (no bug to fix) or when the fix needs a human decision first — say which.
+- **Fix is clear and actionable**: suggest running `/solve` to implement it. Skip the
+  suggestion when the finding is informational only (no bug to fix) or when the fix
+  needs a human decision first — say which.
+- **Report goes to others** (VIPs, postmortems, post-incident reviews): suggest running
+  `/evidence` to materialize the report's claims into checkable links and outputs.
+  Skip the suggestion for informal, chat-only findings.
+
+Suggest each skill by name at the end of your report; do not run them yourself in the
+same pass.

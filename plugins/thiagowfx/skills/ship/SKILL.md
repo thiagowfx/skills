@@ -79,3 +79,9 @@ branch or its remote ref cannot be resolved. Call the result `<default>` below.
   "<description>" --reviewer $ARGUMENTS`
 - If $ARGUMENTS is empty, omit the --reviewer flag
 - Output: "Created new PR: {url}"
+
+## Next step
+
+When a PR was created or updated, suggest running `/pr-pass` to watch CI and fix any
+failures until the checks pass. Suggest it by name in your output; do not run it
+yourself in the same pass. Skip the suggestion when there was nothing to push.
