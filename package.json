@@ -1,6 +1,6 @@
 {
   "name": "thiagowfx-skills",
-  "version": "0.2.62",
+  "version": "0.2.63",
   "private": true,
   "description": "Thiago's personal Gen-AI / Claude Code skills, also installable as a pi coding agent package.",
   "homepage": "https://github.com/thiagowfx/skills",
