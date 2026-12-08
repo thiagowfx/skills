@@ -1,0 +1,51 @@
+---
+name: slackify
+description: Format a message for copy and paste into Slack. Use when the user says "slackify", "/slackify", "format this for Slack", "make this Slack-ready", or pastes markdown or plain text and wants it to render correctly in a Slack message.
+---
+
+Convert the user's message into text that renders correctly when pasted into the Slack
+**composer** (the WYSIWYG message box). Output the converted text in a fenced code block so it is
+easy to copy.
+
+The composer is not the Slack API. Angle-bracket mrkdwn (`<url|text>`, `<@U123>`, `<#C123>`) is
+for API and webhook payloads only. Pasted into the composer, it shows up literally. Never emit it.
+
+## Composer rules
+
+Slack does not render standard markdown. Use these mappings:
+
+- Bold: `*text*` (single asterisk). Never `**text**` — it renders literally.
+- Italic: `_text_`.
+- Strikethrough: `~text~`.
+- Inline code: `` `text` ``.
+- Code block: ```` ``` ```` fences, no language tag.
+- Quote: `> text` at line start.
+- Links: write the bare URL (`https://example.com/path`); the composer auto-links it. Put a
+  plain-text label before it (`Dashboard: https://example.com/path`). Never `<url|text>` and never
+  `[text](url)` — both render literally when pasted.
+- Long URLs: put each on its own line, after the label. Do not put a long URL inside a bullet
+  mid-sentence; it wraps and can split the bullet marker from its text.
+- Headings do not exist. Use a `*bold line*` on its own line instead of `#` / `##`.
+- Tables do not render. Convert to a ```` ``` ```` code block with aligned columns, or to a
+  bullet list.
+- Bullets: a leading hyphen or "•" followed by a space. Numbered: "1." followed by a space. Slack's composer auto-formats these.
+- Horizontal rules: use a blank line or `———`; markdown `---` renders literally.
+- Emoji: `:shortcode:` (for example `:warning:`).
+- Mentions: `@displayname` (the user finishes the autocomplete after pasting). Never `<@U123ABC>`.
+  Channels: `#channel-name`. If the source has `<@U…>` IDs, keep the ID in a note or ask for
+  names; do not invent names.
+
+## Style
+
+- Keep it short. Slack messages are chat, not documents.
+- One idea per line. Use blank lines between paragraphs.
+- Lead with the point (a bold one-line summary), then details, then links.
+- Preserve all facts, URLs, and commands from the source text. Do not invent content.
+- If the source already contains API-style `<url|text>` or `<@U…>`, convert it to the composer
+  form above.
+- If the source text is long, condense it; ask only if the intent is unclear.
+
+## Output
+
+Return only the converted message inside a fenced code block, ready to paste. Add one
+sentence of commentary at most, only if a choice needs explanation.
