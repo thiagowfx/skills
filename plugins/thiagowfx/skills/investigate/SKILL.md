@@ -106,3 +106,10 @@ Write a final report with:
 
 If the root cause is not confirmed, say so plainly. "Root cause not yet determined" with a
 solid evidence trail is a good outcome. A fabricated root cause is not.
+
+## Next step
+
+When the root cause is confirmed and the fix is clear and actionable, suggest running
+`/solve` to implement it. Suggest it by name at the end of your report; do not start the
+fix yourself in the same pass. Skip the suggestion when the finding is informational
+only (no bug to fix) or when the fix needs a human decision first — say which.

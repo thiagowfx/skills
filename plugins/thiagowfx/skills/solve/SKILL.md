@@ -98,3 +98,11 @@ End with a short report:
 - **Not verified**: anything you could not check, and how the user can check it.
 - **Follow-ups**: remaining work, tickets to file or update, and anything deliberately
   left out of scope.
+
+## Next step
+
+When the task cannot be solved yet because the root cause is unknown and quick diagnosis
+did not find it, stop implementing and suggest running `/investigate` on the problem
+first, then return here with its findings. Suggest it by name in your report. Skip the
+suggestion when the fix is already done or when the blocker is access or a human
+decision — those belong in "Stop only when blocked".
