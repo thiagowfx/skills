@@ -23,6 +23,14 @@ Slack does not render standard markdown. Use these mappings:
 - Links: write the bare URL (`https://example.com/path`); the composer auto-links it. Put a
   plain-text label before it (`Dashboard: https://example.com/path`). Never `<url|text>` and never
   `[text](url)` — both render literally when pasted.
+- URL characters: the composer reads `*`, `_`, `~` and `` ` `` inside a URL as formatting, and
+  its link detection stops at `(`, `)`, `<`, `>`, `"`, `|` and spaces. In the query string and
+  fragment, percent-encode each of these before output: `*` → `%2A`, `_` → `%5F`, `~` → `%7E`,
+  `` ` `` → `%60`, `(` → `%28`, `)` → `%29`, `<` → `%3C`, `>` → `%3E`, `"` → `%22`, `|` → `%7C`,
+  space → `%20`. Splunk wildcards (`source%3D*foo*`) and SPL functions (`if(isnull(x))`) are the
+  common cases. Do not change the scheme, host, or path, and do not double-encode existing `%XX`.
+- Never put punctuation (`.`, `,`, `—`, `)`) directly after a URL. Put a space or a line break
+  after it, so the composer does not take the punctuation into the link.
 - Long URLs: put each on its own line, after the label. Do not put a long URL inside a bullet
   mid-sentence; it wraps and can split the bullet marker from its text.
 - Headings do not exist. Use a `*bold line*` on its own line instead of `#` / `##`.
