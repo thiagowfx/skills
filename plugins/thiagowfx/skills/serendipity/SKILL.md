@@ -1,6 +1,6 @@
 ---
 name: serendipity
-description: Suggest unexpected, adjacent follow-ups the user didn't ask for. Use when the user says "anything else?", "serendipity", "what else?", "any other ideas?", or has just finished a task and wants to know what else is worth doing. Surface the surprising connections — related cleanups, latent bugs, quick wins, deeper "why" questions — that came up while working but weren't part of the request.
+description: Suggest unexpected, adjacent follow-ups the user didn't ask for. Use when the user says "anything else?", "serendipity", "what else?", "any other ideas?", "what's next?", "now what?", "what should I do next?", "where should we go from here?", or has just finished a task and wants to know what else is worth doing. Surface the surprising connections — related cleanups, latent bugs, quick wins, deeper "why" questions — that came up while working but weren't part of the request.
 ---
 
 Generate serendipitous follow-up suggestions from the work just completed. This is not a summary of what was done — it is a list of things the user did NOT ask for that are now cheap, obvious, or newly visible.
