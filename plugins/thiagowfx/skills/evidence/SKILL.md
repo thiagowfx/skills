@@ -1,6 +1,6 @@
 ---
 name: evidence
-description: Materialize the claims, findings, and statements of the current session (or the ones the user names) into verifiable evidence — log query links, dashboard URLs, graphs, screenshots, exact commands with expected output, file:line references — so a human can check each claim with their own eyes. Use whenever the user says "/evidence", "show me the evidence", "prove it", "back that up", "link me to the evidence", "materialize your claims", "where can I see that", "source?", or wants claims tied to checkable sources instead of taken on trust.
+description: Materialize the claims, findings, and statements of the current session (or the ones the user names) into verifiable evidence — log query links, dashboard URLs, graphs, screenshots, exact commands with expected output, file:line references — so a human can check each claim with their own eyes. Use whenever the user says "/evidence", "materialize", "materialize this", "show me the evidence", "prove it", "back that up", "link me to the evidence", "materialize your claims", "where can I see that", "source?", or wants claims tied to checkable sources instead of taken on trust.
 ---
 
 Materialize the evidence for these claims: $ARGUMENTS
