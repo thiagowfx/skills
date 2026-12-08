@@ -31,6 +31,17 @@ Skip a source gracefully if it errors.
   (`YYYY-MM-DD HHMM - slug.md`), not only mtimes.
 - When the user names a specific day or range, honor it exactly.
 
+## Scope
+
+- Cover project work only: the work that matters to the team at standup.
+- Exclude personal and productivity affairs: dotfiles, editor and shell
+  config, personal tooling, personal repos, environment setup, and skill or
+  harness maintenance. These do not belong in the summary even when the
+  session notes and `gh` queries surface them.
+- Apply the exclusion at collection time: skip matching session notes, PRs,
+  commits, and Slack threads. Do not list them and then filter later.
+- When in doubt, leave the item out.
+
 ## Instructions
 
 1. **List session notes** in the window (filenames are chronological and
