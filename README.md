@@ -70,6 +70,7 @@ at the end, by name, without running it:
 | `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification. |
+| `safe` | Deep go/no-go assessment of whether a PR or branch is safe to merge — downtime, alert noise, blast radius, rollback, and no-op detection. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
 | `serendipity` | Answer "what's next?" / "anything else?" — unexpected, adjacent follow-ups mined from the session: loose ends, latent bugs, quick wins, deeper "why" questions. |
 
