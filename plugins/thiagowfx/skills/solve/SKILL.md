@@ -65,6 +65,11 @@ latest comments often change what "done" means.
    ticket, not from your guess. List unknowns that block implementation and resolve them
    (read code, run commands, check linked tickets) before asking the user.
 
+   If scoping shows the task is large — spans many files, needs design choices, or has
+   unclear acceptance criteria — stop before implementing and nudge the user toward
+   `/plan`, by name: `Run /plan first to design this before I implement it.` Skip the
+   nudge when the user asked for the fix directly or the change is clearly small.
+
 2. **Locate the change.** Find the code, config, or docs that must change. Read the
    relevant files fully. Identify how the change will be verified: which tests cover
    this area, which command reproduces the problem.
