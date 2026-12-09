@@ -44,10 +44,11 @@ The skills form a chain for taking a problem to a merged PR. Each one suggests t
 at the end, by name, without running it:
 
 1. `investigate` — find the root cause.
-2. `solve` — implement and verify the fix.
-3. `ship` — commit and open the PR.
-4. `pr-pass` — watch CI and fix failures until green.
-5. `find-ready-prs` — find the PR once it is approved and ready to merge.
+2. `plan` — design the fix, read-only, no changes made. Optional; skip when you want action.
+3. `solve` — implement and verify the fix.
+4. `ship` — commit and open the PR.
+5. `pr-pass` — watch CI and fix failures until green.
+6. `find-ready-prs` — find the PR once it is approved and ready to merge.
 
 ## Skills
 
@@ -68,6 +69,7 @@ at the end, by name, without running it:
 | `incident` | Search Slack threads, ticket trackers, incident platforms, and docs for precedent of an issue before filing a new one or asking for support. |
 | `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
 | `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
+| `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification. |
 | `safe` | Deep go/no-go assessment of whether a PR or branch is safe to merge — downtime, alert noise, blast radius, rollback, and no-op detection. |
