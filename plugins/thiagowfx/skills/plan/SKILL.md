@@ -87,9 +87,10 @@ End with a short report:
 - **Risks and open questions**: production touchpoints, unverified assumptions, human
   decisions needed.
 - **Follow-ups**: work deliberately left out of scope.
+- **Next**: end the report with the line `Run /solve to implement this plan.`
 
 ## Next step
 
-Suggest running `/solve` to implement the plan, by name, at the end of your report. Do
-not implement any of it yourself in the same pass. Skip the suggestion when the user
+Nudge the user toward `/solve`, by name, as the last line of your report. Do not
+implement any of the plan yourself in the same pass. Skip the nudge when the user
 asked for the plan only.
