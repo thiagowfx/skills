@@ -1,6 +1,6 @@
 ---
 name: standup
-description: Generate a standup meeting summary from recent work — the Obsidian agent journal (primary source), GitHub PR/commit activity, and optionally Slack discussions. Use whenever the user says "/standup", "summarize my sessions", "standup summary", "what did I do yesterday", "daily summary", "prep for standup", or wants a recap of the last day or 24 hours of work. Supports a focus filter (e.g. "focus on a given project").
+description: Generate a standup meeting summary from recent work — the Obsidian agent journal (primary source), GitHub PR/commit activity, and Slack discussions. Use whenever the user says "/standup", "summarize my sessions", "standup summary", "what did I do yesterday", "daily summary", "prep for standup", or wants a recap of the last day or 24 hours of work. Supports a focus filter (e.g. "focus on a given project").
 ---
 
 Build a short standup-ready summary of the user's recent work.
@@ -16,11 +16,12 @@ Build a short standup-ready summary of the user's recent work.
 2. **GitHub activity** (secondary): PRs and commits authored by the user. Adds
    merge/close events that happened after a session note was written. Honor
    `GH_HOST` for GitHub Enterprise; default to github.com.
-3. **Slack** (optional, only if Slack MCP tools are available): high-signal
+3. **Slack** (required when Slack MCP tools are available): high-signal
    messages the user sent in team channels. Skip DMs and noise ("ack", "thanks",
    "+1", emoji-only).
 
-Skip a source gracefully if it errors.
+Skip a source only when its tools are unavailable or it errors. When you skip
+one, say which source and why in the reply.
 
 ## Time window
 
@@ -61,8 +62,10 @@ Skip a source gracefully if it errors.
    authored by the user; ignore reviews/mentions of others' PRs and automated
    merge commits. Skip draft PRs (`isDraft: true`) unless the user explicitly
    asked to include drafts.
-4. **Slack** (optional): search `from:<@me> after:<START_DATE>`, group by
-   channel/thread, keep only substantive discussion or triage.
+4. **Slack** (required when Slack MCP tools are available): search
+   `from:<@me> after:<START_DATE>`, group by channel/thread, keep only
+   substantive discussion or triage. Do not skip this step when the tools
+   exist; "optional" applied only to tool availability.
 5. **Group by theme or project** (e.g. infra, alerting, docs), not
    chronologically. Merge sessions that belong to the same thread of work into
    one bullet. Lead each bullet with the theme in bold.
@@ -88,3 +91,5 @@ within that focus.
   Notes. Put URLs in parentheses.
 - Cite sources per house style: session notes are a checked source; name the
   path or the `gh` command, not memory.
+- List which sources ran (journal, GitHub, Slack). If a source was skipped,
+  name it and the reason (tools unavailable, error).
