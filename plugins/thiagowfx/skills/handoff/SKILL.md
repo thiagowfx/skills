@@ -43,6 +43,11 @@ Include only context needed to continue: relevant decisions, findings, file path
 
 Do not duplicate content already captured in artifacts such as PRDs, plans, ADRs, issues, commits, or diffs. Reference those by absolute path or URL, and summarize the context needed to understand them.
 
+One exception: an implementation plan produced in the conversation (for example by `/plan`) exists nowhere on disk.
+Embed the full plan in the handoff under `## Decisions and findings` (or as its own `## Plan` section),
+and make the `## Next task` instruct the receiving agent to run `/solve` to implement it.
+A fresh session cannot see the conversation; a plan that is only referenced is a plan that is lost.
+
 Redact sensitive information, including API keys, passwords, and personally identifiable information.
 
 ## Output
