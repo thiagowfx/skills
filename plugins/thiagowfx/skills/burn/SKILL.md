@@ -12,6 +12,9 @@ pushed. An open PR does NOT block the burn — the PR lives on the remote, so it
 and mergeable after the local copies are gone. Only the REMOTE branch deletion waits for the
 PR to be merged or closed.
 
+Hard rule: non-pushed work is never deleted. Uncommitted changes, unpushed commits, and
+branches with no upstream all stop the burn. There is no discard path.
+
 ## 1. Gather facts
 
 From the current directory, run:
@@ -29,9 +32,11 @@ Stop and report instead of deleting when any of these holds:
 
 - The current directory is the main worktree, or is not inside a git worktree at all. Report the main worktree path and stop.
 - The current branch is the default branch.
-- There are uncommitted changes. List them and ask the user to confirm the discard before continuing.
-- There are unpushed commits. They exist only locally and burning would lose them. List them and ask: push first, or discard.
-- There is no PR and no upstream. Nothing on the remote preserves the work; ask before deleting.
+- There are uncommitted changes. Non-pushed work is never deleted. List them and stop;
+  suggest committing and pushing first, then re-running the burn.
+- There are unpushed commits. Non-pushed work is never deleted. List them and stop; suggest
+  pushing first, then re-running the burn.
+- There is no PR and no upstream. Nothing on the remote preserves the work; stop.
 
 Explicitly NOT stop conditions:
 
@@ -40,7 +45,8 @@ Explicitly NOT stop conditions:
 - The branch is not merged into the default branch. Expected for open PRs; covered by the
   unpushed-commits check above, not by merge state.
 
-Never retry a failed removal with `--force` on your own; only after the user confirms the discard.
+Never retry a failed removal with `--force`. A failed `git worktree remove` means
+non-pushed work is present; go back to the safety checks instead of forcing.
 
 When the work is unfinished and should continue in another session or harness, suggest running `/handoff` first, then return here to burn.
 
