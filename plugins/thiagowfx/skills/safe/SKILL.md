@@ -1,6 +1,6 @@
 ---
 name: safe
-description: Deep go/no-go assessment of whether the current PR, branch, or local change is safe to merge — downtime risk, alert and page noise, blast radius, rollback, and whether it is secretly a no-op. Use whenever the user says "/safe", "is this safe to merge", "safe to ship", "will this cause downtime", "will this page anyone", "will this trigger alerts", "will this break prod", "is this a no-op", "go or no-go", "can I merge this", or wants a risk call before merging or deploying.
+description: Deep go/no-go assessment of whether the current PR, branch, or local change is safe to merge — downtime risk, alert and page noise, blast radius, rollback, and whether it is secretly a no-op. Use whenever the user says "/safe", "is this safe to merge", "safe to ship", "will this cause downtime", "will this page anyone", "will this trigger alerts", "will this break prod", "is this a no-op", "go or no-go", "can I merge this", or wants a risk call before merging or deploying. With no arguments or no context, assesses the current branch's PR, falling back to the local diff against the default branch.
 argument-hint: "[PR number or URL]"
 ---
 
@@ -13,10 +13,16 @@ cause trouble, and is it a no-op. The skill recommends; the user decides and mer
 
 ## 1. Resolve the target
 
+Use the first that applies:
+
 - Argument is a PR number or URL: use that PR.
-- No argument: use the current branch's PR (`gh pr view`).
+- The current session already names a change (a PR, a branch, a diff under discussion): use it.
+- Otherwise use the current branch's PR (`gh pr view`).
 - No PR: assess the local diff against the default branch (`git diff origin/HEAD...` plus
-  uncommitted changes). Say which one you assessed.
+  uncommitted changes).
+- Nothing resolvable: ask the user what to assess.
+
+Always state which target you assessed.
 
 ## 2. Gather context
 
