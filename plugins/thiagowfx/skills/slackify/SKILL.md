@@ -60,7 +60,10 @@ each wrap becomes a real newline, and Slack ends the link at that newline. So do
 copy from the terminal when the message has a line longer than about 80 characters:
 
 1. Write the converted message to a file, with no trailing whitespace on any line.
-2. Do not run a clipboard command yourself. Print the exact copy command, with the absolute
+2. Verify the file exists on disk (for example `ls -l <FILE>`) before you mention the path.
+   Never claim a file is saved unless you wrote it in this session and verified it.
+   If you did not write a file, do not name a file path in your reply at all.
+3. Do not run a clipboard command yourself. Print the exact copy command, with the absolute
    file path, for the user to run: `pbcopy < FILE` on macOS, `wl-copy < FILE` or
    `xclip -selection clipboard < FILE` on Linux.
 

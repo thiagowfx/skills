@@ -51,6 +51,7 @@ Redact sensitive information, including API keys, passwords, and personally iden
    The slug is a short lowercase description of the work (for example `fix-ssh-config`), inferred from the conversation or the user's arguments.
    Create the folder when it does not exist. When the folder already exists, extend the slug so it stays unique.
    Never save it in the current workspace: the file exists so the user can run `pbcopy < file` instead of selecting the code block with the mouse.
-2. In your final response, print the complete document inside one fenced code block, so the user can copy it in one action. Use four backticks for the outer fence when the document contains code blocks.
-3. After the code block, give the absolute path of the file. Nothing else.
-4. When the handoff means this checkout is done (the work continues elsewhere, not here), suggest running `/burn` to delete the worktree and branch and end the session. Skip the suggestion when the user still needs this checkout.
+2. Verify the file exists on disk (for example `ls -l <path>`) before you mention the path. Never claim a file is saved unless you wrote it in this session and verified it. If you did not write a file, do not name a file path in your reply at all.
+3. In your final response, print the complete document inside one fenced code block, so the user can copy it in one action. Use four backticks for the outer fence when the document contains code blocks.
+4. After the code block, give the absolute path of the file. Nothing else.
+5. When the handoff means this checkout is done (the work continues elsewhere, not here), suggest running `/burn` to delete the worktree and branch and end the session. Skip the suggestion when the user still needs this checkout.
