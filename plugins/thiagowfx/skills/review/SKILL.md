@@ -72,8 +72,8 @@ Apply each lens. Skip a lens that does not apply. Do not pad.
   pinning, maintenance).
 - **Privacy**: personal data in logs, metrics, errors, or analytics; data retention; new data
   flows to third parties; identifiers that let someone correlate users.
-- **Ergonomics**: API and CLI shape, naming that misleads, error messages that do not tell the user
-  what to do, defaults that surprise, config that is easy to get wrong.
+- **Ergonomics**: API and CLI shape, misleading names, error messages without clear recovery
+  steps, unexpected defaults, and config that is easy to get wrong.
 - **Best practices**: idioms of the language and framework, documented upstream guidance. Cite the
   docs when you rely on them.
 - **Consistency**: does the change follow the patterns already in the repo (structure, naming,

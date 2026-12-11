@@ -1,7 +1,7 @@
 ---
 name: extract-wisdom
 description: Extract knowledge from one or more sources (Quip docs, wikis, Slack threads, web pages, files) into a target the user names (a docs tree, wiki, README, ADRs, another Quip). Use when the user says "/extract-wisdom", "extract wisdom", "extract docs from X into Y", "migrate these docs", "move this Quip into the repo docs", "capture this into the README/ADRs/wiki", or wants content moved between systems with reorganization, fact-checking, and full coverage. Unlike absorb (which writes to Obsidian), this writes wherever the user asks.
-argument-hint: "from <source(s)> to <target — docs tree, wiki, README, ADRs, ...>"
+argument-hint: "from [source(s)] to [target — docs tree, wiki, README, ADRs, ...]"
 ---
 
 Move knowledge from a source into a named target, reorganized for the reader. The usual
