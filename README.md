@@ -70,12 +70,12 @@ at the end, by name, without running it:
 | `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
 | `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
+| `precedent` | Search for prior art of a change or approach before building it — shipped work, reverted merges, rejected PRs, never-built designs, and stale drafts, with the reason each ended the way it did. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification. |
 | `safe` | Deep go/no-go assessment of whether a PR or branch is safe to merge — downtime, alert noise, blast radius, rollback, and no-op detection. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
 | `serendipity` | Answer "what's next?" / "anything else?" — unexpected, adjacent follow-ups mined from the session: loose ends, latent bugs, quick wins, deeper "why" questions. |
-
 | `ship` | Commit changes (if any) and send a PR for review. |
 | `slackify` | Format a message for pasting into the Slack composer: `*bold*`, bare-URL links, `@name` mentions, no markdown headings or tables. |
 | `solve` | Solve an issue, bug, ticket, or task end-to-end: find it (from the branch name if not given), implement the fix, verify it, land it. Counterpart to `investigate`, which stops at a root cause. |
