@@ -1,6 +1,6 @@
 ---
 name: review
-description: Comprehensive, high-signal code review of a pull request or local diff — design, security, privacy, ergonomics, best practices, consistency, tests, and verification. Reports only findings that matter, skips nitpicks, but is strict on verification evidence and formal methods. Use whenever the user says "/review", "review this PR", "review my changes", "code review", "what's wrong with this PR", "is this ready to merge", "check this diff", or pastes a PR URL and asks for feedback.
+description: Comprehensive, high-signal code review of a pull request or local diff — value first, then design, security, privacy, ergonomics, best practices, consistency, tests, and verification. Pushes back hard when a change adds no value. Reports only findings that matter, skips nitpicks, but is strict on verification evidence and formal methods. Use whenever the user says "/review", "review this PR", "review my changes", "code review", "what's wrong with this PR", "is this ready to merge", "check this diff", or pastes a PR URL and asks for feedback.
 argument-hint: "[PR number or URL]"
 ---
 
@@ -31,7 +31,34 @@ Read beyond the diff. For each changed symbol, read the full file, its callers, 
 one or two sibling implementations. Most real defects sit at the boundary between changed and
 unchanged code. A large or generated diff (lockfiles, vendored code, snapshots): skim it, and say so.
 
-## 3. Review lenses
+## 3. Value: answer this before anything else
+
+Does the change add value? State the value in one sentence. If you cannot, that is the review.
+
+**The value test:** the change must make something better for a user, an operator, or a future
+reader — a fix, a feature, a removal of a real risk, a cost reduction, a readability gain with a
+named beneficiary. "Cleaner", "more consistent", or "best practice" without a concrete beneficiary
+does not pass.
+
+**Changes that fail the test:**
+
+- Pure churn: renames, moves, or reformats with no readability or behavior gain.
+- Refactors with no stated goal, or speculative abstractions for one caller.
+- Code added "for later", "just in case", or because a tool suggested it.
+- Duplication added where a call to the existing code works.
+- Changes that undo and redo the same thing across files (A to B, B to A style).
+- No-op diffs: the merged result equals the base, or the change only touches dead code.
+
+**When the value is missing, push back hard.** Do not soften it with praise. A no-value PR still
+costs review time, CI time, and maintenance surface. Say so. Recommend that the author close the PR
+or restate it around the actual problem. Then stop: do not run the full lens review on a change
+that should not merge. Move to the output with the verdict "No value".
+
+**Low value is not no value.** A typo fix or a one-line comment correction has small but real
+value. Note it under Low value and keep the review proportionate: do not spend ten findings on a
+one-line change.
+
+## 4. Review lenses
 
 Apply each lens. Skip a lens that does not apply. Do not pad.
 
@@ -57,7 +84,7 @@ Apply each lens. Skip a lens that does not apply. Do not pad.
   deleted or weakened tests and new skips. If the repo has a test precedent and the PR adds no
   test, that is a finding.
 
-## 4. Verification: be strict here
+## 5. Verification: be strict here
 
 This is the one area where small gaps count. Report each gap, even a minor one.
 
@@ -85,35 +112,35 @@ contracts, static analyzers):
   implied.
 - A change to verified code keeps the proof or check in sync. A stale proof is a finding.
 
-## 5. Check each finding before you report it
+## 6. Check each finding before you report it
 
 - Confirm the claim against the code: read the file, `rg` for callers, check the types.
 - Run cheap local checks (tests, type checker, linter) when the checkout is the user's own code.
   Do not execute code from a PR by an untrusted author. Never run anything against production.
 - If you cannot confirm a finding, drop it or label it as a question.
 
-## 6. Filter: what not to report
+## 7. Filter: what not to report
 
 - Formatting, import order, and style issues that a linter or formatter catches.
 - Personal preferences in naming or structure when the code is clear and consistent with the repo.
 - Hypothetical problems with no plausible path to happen.
-- Praise, and walkthroughs of what the diff does. The author knows. (The one-line intent in the
-  executive summary is the exception: it shows what you understood.)
+- Praise, and walkthroughs of what the diff does. The author knows. (The one-line Value statement
+  in the executive summary is the exception: it shows what you understood.)
 - Out-of-scope refactors. Mention a pre-existing bug only if the change makes it worse or it is
   severe.
 
-When in doubt, leave it out — except for verification (section 4).
+When in doubt, leave it out — except for verification (section 5).
 
-## 7. Output
+## 8. Output
 
 Use this structure. Omit an empty section, except the executive summary and scope.
 
 ```markdown
 ## Executive summary
 
-**Verdict:** Ready | Ready after fixes | Needs rework — main reason in one clause.
+**Verdict:** Ready | Ready after fixes | Needs rework | No value — main reason in one clause.
 
-- **Intent:** what the change does, in one sentence, as you understood it.
+- **Value:** what the change adds, in one sentence, or "None — recommend close" if it adds nothing.
 - **Top issues:** the 1-3 findings that drive the verdict, one line each. "None" if none.
 - **Verification:** Sufficient | Partial | Missing — one clause why.
 - **Counts:** N blocker, N should fix, N verification.
@@ -123,6 +150,8 @@ Use this structure. Omit an empty section, except the executive summary and scop
 ## Should fix
 
 ## Verification
+
+## Low value
 
 ## Scope
 ```
@@ -135,7 +164,7 @@ Severities:
 - **Blocker**: defect, security or privacy issue, data loss, broken contract, or a claim with no
   verification.
 - **Should fix**: real risk or clear deviation from repo practice, not an immediate defect.
-- **Verification**: gaps from section 4, any size.
+- **Verification**: gaps from section 5, any size.
 
 In each section, order findings by impact. Number them across sections (1, 2, 3, ...) so the user
 can refer to them, for example "fix 2 and 4". Each finding:
@@ -149,10 +178,13 @@ can refer to them, for example "fix 2 and 4". Each finding:
 Scope: one or two lines on what you did not review and why (for example, generated files, or a
 check that you could not run).
 
+If the verdict is No value, the executive summary and scope are the whole review. List the failed
+value claims as the findings, recommend close or restate, and stop.
+
 If there are no findings, write the executive summary (counts all zero) and the scope only. Do not
 invent findings to fill the sections.
 
-## 8. Post on request only
+## 9. Post on request only
 
 Do not post to GitHub unless the user asks. When asked, create one **pending** review with inline
 comments (`gh api repos/{owner}/{repo}/pulls/{number}/reviews` with `comments[]`, no `event`), so the
