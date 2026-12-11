@@ -1,6 +1,14 @@
 ---
 name: plan
-description: Plan the solution to an issue, bug, ticket, or task without changing anything — find the task, understand the problem, locate the change, and write a concrete, verifiable implementation plan. Use whenever the user says "/plan", "plan this", "plan it" (with no further context), "make a plan", "how would you fix this", "give me an implementation plan", "don't change anything yet", or names a ticket (radar, JIRA, GitHub issue) or pastes a problem and wants a plan, not the fix itself. Like /solve, but read-only: no file edits, no commits, no PRs, no system changes. With no arguments or no context, infers the ticket from the current branch name.
+description: >-
+  Plan the solution to an issue, bug, ticket, or task without changing anything —
+  find the task, understand the problem, locate the change, and write a concrete, verifiable implementation plan.
+  Use whenever the user says "/plan", "plan this", "plan it" (with no further context), "make a plan",
+  "how would you fix this", "give me an implementation plan", "don't change anything yet",
+  or names a ticket (radar, JIRA, GitHub issue) or pastes a problem
+  and wants a plan, not the fix itself. Like /solve, but read-only: no file edits,
+  no commits, no PRs, no system changes. With no arguments or no context,
+  infers the ticket from the current branch name.
 ---
 
 Plan this: $ARGUMENTS
