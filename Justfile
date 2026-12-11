@@ -12,12 +12,23 @@ default:
 version:
     @jq -r .version {{ claude_manifest }}
 
-# List skill names
+# List skill names and descriptions
 [group('info')]
 list-skills:
-    @for skill in "{{ skills_dir }}"/*/SKILL.md; do \
-      awk '/^name:/{print $2; exit}' "$skill"; \
-    done | sort
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cols=$(tput cols 2>/dev/null || echo 100)
+    max=$(( cols > 40 ? cols - 28 : 72 ))
+    for skill in "{{ skills_dir }}"/*/SKILL.md; do
+      awk -v max="$max" '/^name:/{name=$2} /^description:/{
+        $1=""; sub(/^ /, "")
+        i = index($0, ". ")
+        if (i) { j = index(substr($0, i + 2), "."); if (j) $0 = substr($0, 1, i + 1 + j) }
+        if (length($0) > max) { $0 = substr($0, 1, max); sub(/ +[^ ]*$/, ""); $0 = $0 "…" }
+        print name "\t" $0
+        exit
+      }' "$skill"
+    done | sort | column -t -s $'\t'
 
 alias list := list-skills
 
