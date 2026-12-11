@@ -5,7 +5,7 @@ model: sonnet
 allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git merge-base:*), Bash(git remote:*), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh api:*), Bash(ls:*), Bash(test:*)
 ---
 
-Re-orient on the current context only: the current branch, its staging area, and its PR. Do NOT survey the whole repo — no other PRs, no worktrees, no stashes.
+Re-orient on the current context only: the current branch, its staging area, and its PR. Do NOT survey the whole repo — no other PRs, no worktrees, no stashes. Stay read-only. Recommend follow-up skills by name, but do not invoke them.
 
 ## Instructions
 
@@ -17,10 +17,11 @@ Gather the following in parallel where possible. Skip any that don't apply.
    For `<base>`, prefer the PR's `baseRefName` when known; otherwise use `origin/HEAD` (no network, unlike `git remote show origin`).
    In fork setups (upstream `origin`, fork remote `fork`), always diff against origin's default branch, not the branch's tracked upstream.
    If there is no upstream or the branch is the default branch, fall back to `git log --oneline -10`.
-4. **Current branch's PR**: try `gh pr view --json number,title,state,url,body,headRefName,baseRefName,isDraft,mergeable,reviewDecision,reviews,comments,statusCheckRollup`. If no PR exists for this branch, say so and skip the rest of this step. If a PR exists:
+4. **Current branch's PR**: try `gh pr view --json number,title,state,url,body,headRefName,baseRefName,isDraft,mergeable,reviewDecision,reviews,comments,statusCheckRollup`.
+   If no PR exists for this branch, say so and skip the rest of this step. If lookup fails for another reason, report that PR status is unavailable. If a PR exists:
    - Summarize title, state, draft status, base branch, mergeable status, review decision.
    - Summarize the PR body (intent of the change).
-   - **CI status**: summarize `statusCheckRollup` (passing / failing / pending; note `NEUTRAL` conclusions explicitly — they are not failures). Use `gh pr checks` for details on failing or pending checks.
+   - **CI status**: summarize `statusCheckRollup` (passing / failing / cancelled / pending; note `NEUTRAL` conclusions explicitly — they are not failures). Use `gh pr checks` for details on failing, cancelled, or pending checks. Distinguish no reported checks from passing checks.
    - **Reviews and conversation comments**: summarize `reviews` (who approved or requested changes, and any prose body — a changes-requested review with no inline comments would otherwise be missed) and `comments` (top-level conversation, including bot comments, briefly).
    - **Review comments, open and resolved**: fetch review threads via GraphQL:
 
@@ -51,9 +52,15 @@ Gather the following in parallel where possible. Skip any that don't apply.
 Concise summary of the current context. Lead with what needs attention:
 
 - Uncommitted changes to commit or stash
-- Failing or pending CI checks
-- Unresolved review threads (and what each asks for)
+- PR follow-up, when the PR is open (see below)
 - Merge conflicts or unmergeable state
 - Next step from HANDOFF.md / plan files, if any
 
-Brief and actionable — shortest path back to productive in this context.
+For an open PR, group these two lines under **PR follow-up**. Include both when both need action; do not let one hide the other.
+
+- **CI**: Name failing, cancelled, or pending checks. Suggest `/pr-pass` to fix or wait for them. If checks pass, none are reported, or status is unavailable, state that without a command.
+- **Review**: Say what each actionable unresolved thread or current changes-requested review asks for, including requests made only in the review body. Suggest `/address-pr-comments` for actionable feedback.
+  Do not suggest it for resolved or superseded feedback, approval, or a review that is still pending. If feedback has been addressed and is waiting on re-review, say so.
+  If threads could not be fetched, report that gap instead of claiming there is no feedback.
+
+For closed or merged PRs, summarize the state without recommending either follow-up skill. Do not add a PR follow-up section when no PR exists or lookup failed.
