@@ -99,6 +99,9 @@ End with a short report:
 
 ## Next step
 
+When the plan has real design decisions or unresolved trade-offs, offer `/grill-me`
+first to stress-test it before implementation.
+
 Nudge the user toward `/solve`, by name, as the last line of your report. Do not
 implement any of the plan yourself in the same pass. Skip the nudge when the user
 asked for the plan only.
