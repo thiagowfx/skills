@@ -142,7 +142,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `slackify` | Format a message for pasting into the Slack composer: `*bold*`, bare-URL links, `@name` mentions, no markdown headings or tables. |
 | `solve` | Solve an issue, bug, ticket, or task end-to-end: find it (from the branch name if not given), implement the fix, verify it, land it. Counterpart to `investigate`, which stops at a root cause. |
 | `standup` | Build a standup summary from the Obsidian agent journal, GitHub activity, and Slack, grouped by theme, with an optional focus filter. |
-| `verify` | Prove a change, fix, or feature works by exercising it — before/after runs, edge cases, a check shown to fail on broken code — and report a verdict with a ready-to-paste Verification section. |
+| `verify` | Prove a change, fix, or feature works by exercising it — before/after runs, edge cases, formal methods when feasible, screenshots and UI tests, a checklist for steps only you can run — and report a verdict with a ready-to-paste Verification section. |
 | `whats-next` | Pick and do the next impactful task for the repo (or the current directory, when not in a repo) — the next `PROMPT.md` queue item when present, else a forward-looking improvement that passes the "boss test". One item at a time; no refactoring for its own sake. |
 
 ## Layout

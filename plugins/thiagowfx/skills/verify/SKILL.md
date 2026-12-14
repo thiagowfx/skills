@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove that a change, fix, feature, or setup actually works by exercising it — run it the way a user would, show it failing before and passing after, try the edge cases, and report a verdict with reproducible commands and their real output. Use whenever the user says "/verify", "verify this", "verify it works", "prove it works", "does it work", "make sure it works", "test it end to end", "smoke test this", "did the fix work", "check that X works", or wants hard proof that something behaves as intended instead of "it compiles" or "tests pass". With no arguments or no context, verifies the current branch's change against the default branch.
+description: Prove that a change, fix, feature, or setup actually works by exercising it — run it the way a user would, show it failing before and passing after, try the edge cases, use formal methods (model checks, proofs, property tests) when feasible, capture screenshots and run UI tests for visible changes, and hand the user a step-by-step checklist for checks the agent cannot run itself. Reports a verdict with reproducible commands and their real output. Use whenever the user says "/verify", "verify this", "verify it works", "prove it works", "does it work", "make sure it works", "test it end to end", "smoke test this", "did the fix work", "check that X works", "formally verify", "screenshot it", "run the UI tests", "what should I check", or wants hard proof that something behaves as intended instead of "it compiles" or "tests pass". With no arguments or no context, verifies the current branch's change against the default branch.
 argument-hint: "[what to verify: a PR, a commit, a feature, a claim]"
 ---
 
@@ -60,6 +60,31 @@ For each criterion, climb this ladder as high as is safe and practical:
 Report the rung you reached for each criterion. A lower rung is fine when a higher one is
 impossible; say why, and do not present it as a higher one.
 
+### Formal verification, when feasible
+
+Tests check the inputs you thought of. Formal methods check all inputs of a model. Use them
+when the property is a rule over all inputs or all interleavings: concurrency, state
+machines, protocols, parsers, access rules, money, data migrations. Skip them when no
+tool fits or the cost is out of proportion to the change; say that you skipped them and why.
+
+- **Use what the repo already has first**: an existing spec (TLA+, Alloy, P), a proof
+  (Lean, Coq, Isabelle, Dafny), contracts, refinement types, or a static analyzer
+  configured in CI. Run it on the final code.
+- **Else pick the lightest tool that states the property**: a property-based test
+  (Hypothesis, QuickCheck, fast-check, proptest), exhaustive checks over a small finite
+  domain, an SMT query (Z3), a bounded model checker (CBMC, Kani), or a schema or policy
+  validator.
+- **State the property in words, then in the tool.** Check that the formal statement
+  says what the words say, not a weaker property.
+- **State the bounds.** A model check with 3 processes and depth 20 is a bounded result.
+  Property tests are sampling, not proof. Never describe either as a full proof.
+- **No holes.** List every `sorry`, `admit`, `assume`, `axiom`, suppressed warning, or
+  disabled check in scope. Each one weakens the result.
+- **Show it can find a bug.** Plant a known bug in the model or the code and confirm the
+  tool reports a counterexample. A spec that accepts the bug is vacuous.
+- **Model versus code.** A proof about a model proves nothing about code that differs
+  from it. Say how the model maps to the code, and where it does not.
+
 ## 4. Prove the check discriminates
 
 A check that passes on broken code proves nothing. For at least the main criterion, show
@@ -90,21 +115,64 @@ When neither is feasible, state that the check is not shown to discriminate.
   directory (follow the user's instructions on where). When a check deserves to be a
   permanent test, say so and propose it; do not add it unless the user asks.
 - **Never touch production.** Do not run any command against production, read-only
-  included. Print the exact command for the user to run, with the expected output, and
-  mark that criterion as pending the user.
+  included. Hand that check to the user (step 7).
 - **Permission failures are information.** Report the exact error and the command that
   would unblock you, then continue with the other checks.
 
-## 6. Verdict
+## 6. UI and visual changes
+
+When the change has a visible surface (a web page, an app screen, a terminal UI, a
+rendered document, a chart), look at it. Code review of a UI change is not proof that it
+looks or behaves right.
+
+- **Run the existing UI tests first**: Playwright, Cypress, Selenium, XCUITest, Espresso,
+  snapshot or visual-regression suites. Run them on the final code and note which ones
+  cover the change.
+- **Drive the UI yourself when you can**: a headless browser script (for example
+  Playwright) that loads the page, does the flow, and takes screenshots; a simulator or
+  emulator for mobile; a terminal recorder or pane capture for TUIs.
+- **Before and after screenshots.** Capture the same view, same size, same data, on the
+  base and on the target. When a visual diff tool is available, attach the diff.
+- **Open every screenshot and describe what it shows.** Never claim a screenshot proves
+  something you did not look at. Name the element, the text, or the state that proves the
+  criterion.
+- **Cover the states that break**: empty, loading, error, long text, narrow and wide
+  viewports, dark mode, keyboard-only navigation, the accessibility tree when relevant.
+- **Reproducible.** Save the screenshots to files and give their paths. Give the script
+  or the exact steps that regenerate them, with viewport, data, and revision.
+
+When you cannot render the UI (no browser, no simulator, no display, login you cannot
+do), hand the visual checks to the user (step 7) and ask for screenshots back.
+
+## 7. Hand off what you cannot run
+
+Some checks need the user: production, physical devices, hardware keys or biometrics,
+logins or accounts you do not have, a real UI you cannot render, paid or rate-limited
+systems, actions with side effects that need approval. Do not skip them and do not guess
+their result. Give the user a checklist:
+
+- Number the steps. One action per step, in the order to run them.
+- For each step: the exact command or UI action (no placeholders), the expected result,
+  and what a failure looks like.
+- Say which criterion each step proves.
+- Say what to send back: the output, an exit code, a screenshot of a named view.
+- Put the cheapest, most decisive step first.
+- If the user asked to go step by step, give one step per turn and wait for the result.
+
+Mark those criteria **PENDING USER** until the results arrive. When they arrive, check
+them against the oracle yourself, then update the criteria and the verdict.
+
+## 8. Verdict
 
 One verdict for the whole target:
 
 - **WORKS** — every criterion passed at a useful rung, and the main check discriminates.
+  No criterion is PENDING USER.
 - **WORKS WITH GAPS** — the main behavior is proven, but some criteria are unverified or
   only checked at a low rung. List the gaps.
 - **DOES NOT WORK** — at least one criterion failed. Lead with the failure.
 - **CANNOT VERIFY** — you could not exercise the behavior. State exactly what is needed:
-  access, an environment, a human action.
+  access, an environment, a human action. Give the step 7 checklist.
 
 Do not round up. When in doubt between two verdicts, pick the lower one and say why.
 
@@ -115,12 +183,15 @@ Do not round up. When in doubt between two verdicts, pick the lower one and say 
    - the criterion and its oracle,
    - the rung reached,
    - the command(s) run, with exit code and the smallest output span that matters,
-   - **PASS**, **FAIL**, or **UNVERIFIED**, plus whether the check was shown to
-     discriminate.
+   - **PASS**, **FAIL**, **PENDING USER**, or **UNVERIFIED**, plus whether the check was
+     shown to discriminate,
+   - for formal checks: the property, the tool, the bounds, and any holes,
+   - for UI checks: the screenshot paths and what each one shows.
 3. **Failures**: for each FAIL, what happened versus what was expected, and the shortest
    reproduction.
-4. **Not verified**: each gap, why, and the exact step the user can take to close it.
-5. **Verification section**: a ready-to-paste block for a PR body — commands, expected
+4. **Your steps**: the step 7 checklist, when any criterion is PENDING USER.
+5. **Not verified**: each gap, why, and what would close it.
+6. **Verification section**: a ready-to-paste block for a PR body — commands, expected
    results, and what was already checked — so a reviewer can rerun it.
 
 ## Next step
