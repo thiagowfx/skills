@@ -1,6 +1,6 @@
 ---
 name: whats-next
-description: Pick the next thing worth working on in the current repo — or in the current directory when there is no repo — and do it. Use when the user says "/whats-next", "whats-next", "what should I work on next", "move this repo forward", "pick the next task", "work on the next thing", "take the next PROMPT.md item", or wants one well-justified, forward-looking improvement — not a list of suggestions (that is serendipity), and not refactoring for its own sake. If a PROMPT.md is present, takes the next queue item, one at a time, and deletes it or marks it done (`- [x]`) once fully addressed.
+description: Pick the next thing worth working on in the current repo — or in the current directory when there is no repo — and do it. Use when the user says "/whats-next", "whats-next", "what should I work on next", "move this repo forward", "pick the next task", "work on the next thing", "take the next PROMPT.md item", or wants one well-justified, forward-looking improvement — not a list of suggestions (that is serendipity), and not refactoring for its own sake. If a PROMPT.md is present, takes the next queue item, one at a time, and marks it done (`- [x]`) once fully addressed. Entries are never deleted.
 ---
 
 Find one thing to work on in the current repo — or in the current
@@ -36,10 +36,10 @@ for future sessions.
   else remains for the agent to do in the repo. Work handed off for review
   counts: once the PRs are created and pushed, the agent's part is done. Do
   not keep an entry waiting on merges, deploys, or other people's actions.
-  - Default: delete the entry. Do this in the same commit as the work (or
-    the working tree, if the repo does not commit such files).
-  - If the file uses Markdown task lists (`- [ ]`), mark the entry `- [x]`
-    instead, the way Obsidian tasks work, so the file keeps a record.
+  - Mark the entry `- [x]`, the way Obsidian tasks work, so the file keeps
+    a record. If the entry is not yet a task-list item, prepend `- [x]` to
+    its line. Never delete an entry. Do this in the same commit as the work
+    (or the working tree, if the repo does not commit such files).
 - When an entry is only partly addressed and more agent work remains,
   rewrite it to state what is left, so the next session picks up the
   remainder.
