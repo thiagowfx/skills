@@ -58,7 +58,7 @@ at the end, by name, without running it:
 | `address-pr-comments` | Fetch PR review comments and resolve them via code fixes or thread replies. |
 | `bloggify` | Draft a blog post for perrotta.dev in the existing house style. |
 | `burn` | Delete the current worktree (when not the main one) and its branch once the work is done, then end the session. |
-| `catchup` | Refresh context on the current checkout — staging area, branch commits, and the branch's PR (CI status, review comments open and resolved). |
+| `catchup` | Refresh context on the current checkout — staging area, branch commits, the branch's PR (CI status, review comments open and resolved), and the `PROMPT.md` queue when present. |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
 | `find-merged-prs` | List your recently merged PRs, grouped per day and then per repo. Counterpart to `find-ready-prs`. |

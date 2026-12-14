@@ -1,6 +1,6 @@
 ---
 name: catchup
-description: Refresh context on the current checkout — the current branch, its staging area and uncommitted changes, its commits vs the base branch, and its PR (CI status, body, review comments open and resolved). Use when the user asks to catch up, reorient, resume work, or inspect the state of the current context.
+description: Refresh context on the current checkout — the current branch, its staging area and uncommitted changes, its commits vs the base branch, its PR (CI status, body, review comments open and resolved), and the PROMPT.md queue when present. Use when the user asks to catch up, reorient, resume work, or inspect the state of the current context.
 model: sonnet
 allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git merge-base:*), Bash(git remote:*), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh api:*), Bash(ls:*), Bash(test:*)
 ---
@@ -45,7 +45,8 @@ Gather the following in parallel where possible. Skip any that don't apply.
      ```
 
      Summarize every thread: unresolved threads in full (file, line, author, what is asked), resolved/outdated threads briefly (one line each) so the user knows what was already addressed.
-5. **Handoff and plans**: if `HANDOFF.md`, `plans/`, or `.plans/` exists at the repo root and relates to this branch or PR, read and summarize.
+5. **Handoff, plans, and prompt queue**: if `HANDOFF.md`, `plans/`, or `.plans/` exists at the repo root and relates to this branch or PR, read and summarize.
+   If `PROMPT.md` exists at the repo root, summarize it: the number of entries and the next item. It is the user's queue of prompts and TODOs for future sessions. It is usually untracked (globally gitignored), so `git status` will not show it — check for it directly.
 
 ## Output
 
@@ -54,7 +55,7 @@ Concise summary of the current context. Lead with what needs attention:
 - Uncommitted changes to commit or stash
 - PR follow-up, when the PR is open (see below)
 - Merge conflicts or unmergeable state
-- Next step from HANDOFF.md / plan files, if any
+- Next step from HANDOFF.md / plan files, if any. When `PROMPT.md` has entries, name the next queue item and suggest `/whats-next` to take it.
 
 For an open PR, group these two lines under **PR follow-up**. Include both when both need action; do not let one hide the other.
 
