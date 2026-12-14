@@ -28,6 +28,12 @@ Fetch unresolved review comments on the current branch's PR, turn them into trac
   gh api repos/{owner}/{repo}/pulls/{number}/reviews --paginate
   ```
 
+- Also fetch top-level conversation comments (these are issue comments, not review comments):
+
+  ```bash
+  gh api repos/{owner}/{repo}/issues/{number}/comments --paginate
+  ```
+
 - Filter to unresolved comments (not outdated, not resolved). Ignore bot comments.
 - Group comments by file and thread (use `in_reply_to_id` to reconstruct threads)
 
@@ -62,6 +68,12 @@ For a thread reply, reply in the comment thread:
 
 ```bash
 gh api repos/{owner}/{repo}/pulls/{number}/comments -f body="<reply>" -F in_reply_to=<comment_id>
+```
+
+`in_reply_to` works only for inline review comments. For a top-level conversation comment, post a new top-level comment instead:
+
+```bash
+gh api repos/{owner}/{repo}/issues/{number}/comments -f body="<reply>"
 ```
 
 Keep replies short. State what the code does and why, or answer the question directly. Show the reply to the user before posting it.
