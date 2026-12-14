@@ -63,6 +63,8 @@ gh pr checks <number> --json name,state,bucket,link
 
 ### 4. Diagnose and Fix
 
+When the `gha` skill is available, delegate the root-cause analysis of each failed workflow run to it. Otherwise diagnose by hand:
+
 For each failed workflow run, extract run ID from check link and inspect failed logs:
 
 ```bash
