@@ -6,6 +6,8 @@ argument-hint: "optional: which findings to absorb (default: all of this session
 
 Persist what this session learned into the user's Obsidian vault. Knowledge goes to the note where a future reader would look for it — not into a single dump file.
 
+When the user names a target outside the vault (a docs tree, wiki, README, ADRs), use `extract-wisdom` instead; it writes wherever the user asks.
+
 ## Prime directive: write directly
 
 Do not ask for permission or review before writing to the vault. Apply the changes. Report what you did afterwards.
