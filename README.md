@@ -80,7 +80,7 @@ at the end, by name, without running it:
 | `slackify` | Format a message for pasting into the Slack composer: `*bold*`, bare-URL links, `@name` mentions, no markdown headings or tables. |
 | `solve` | Solve an issue, bug, ticket, or task end-to-end: find it (from the branch name if not given), implement the fix, verify it, land it. Counterpart to `investigate`, which stops at a root cause. |
 | `standup` | Build a standup summary from the Obsidian agent journal, GitHub activity, and Slack, grouped by theme, with an optional focus filter. |
-| `whats-next` | Pick and do the next impactful task for the repo — the next `PROMPT.md` queue item when present, else a forward-looking improvement that passes the "boss test". One item at a time; no refactoring for its own sake. |
+| `whats-next` | Pick and do the next impactful task for the repo (or the current directory, when not in a repo) — the next `PROMPT.md` queue item when present, else a forward-looking improvement that passes the "boss test". One item at a time; no refactoring for its own sake. |
 
 ## Layout
 
