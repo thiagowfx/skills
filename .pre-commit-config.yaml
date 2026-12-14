@@ -82,6 +82,11 @@ repos:
       - id: zizmor
   - repo: local
     hooks:
+      - id: check-skill-descriptions
+        name: Check SKILL.md descriptions fit the 1024-char limit
+        entry: scripts/check-skill-descriptions.sh
+        language: script
+        files: ^plugins/thiagowfx/skills/.*/SKILL\.md$
       - id: check-version-match
         name: Check plugin.json and package.json versions match
         entry: "sh -c 'a=$(jq -r .version plugins/thiagowfx/.claude-plugin/plugin.json); b=$(jq -r .version package.json); if [ \"$a\" != \"$b\" ]; then echo \"version mismatch: plugin.json=$a package.json=$b (run: just bump)\" >&2; exit 1; fi'"
