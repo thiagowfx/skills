@@ -1,6 +1,6 @@
 ---
 name: find-ready-prs
-description: Find the user's open pull requests that are ready to merge, without merging them, plus PRs that need the user's action (changes requested, review comments to address). Use whenever the user says "/find-ready-prs", "which PRs are ready", "find PRs ready to merge", "what can I merge", "which PRs need my attention", "any review feedback to address", or wants to know which of their open PRs are green and approved or waiting on a follow-up from them.
+description: Find the user's open pull requests that are ready to merge, without merging them, plus PRs that need the user's action (changes requested, review comments to address). Use whenever the user says "/find-ready-prs", "which PRs are ready", "find PRs ready to merge", "what can I merge", "which PRs need my attention", "any review feedback to address", or wants to know which of their open PRs are green and approved or waiting on a follow-up from them. Counterpart to find-merged-prs (which lists merged PRs).
 model: sonnet
 allowed-tools: Bash(pr_dash:*), Bash(command -v:*), Bash(gh search prs:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh repo view:*), Bash(git remote:*)
 ---
