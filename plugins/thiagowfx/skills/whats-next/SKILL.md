@@ -1,6 +1,6 @@
 ---
 name: whats-next
-description: Pick the next thing worth working on in the current repo — or in the current directory when there is no repo — and do it. Use when the user says "/whats-next", "whats-next", "what should I work on next", "move this repo forward", "pick the next task", "work on the next thing", "take the next PROMPT.md item", or wants one well-justified, forward-looking improvement — not a list of suggestions (that is serendipity), and not refactoring for its own sake. If a PROMPT.md is present, takes the next queue item, one at a time, and removes it once completed.
+description: Pick the next thing worth working on in the current repo — or in the current directory when there is no repo — and do it. Use when the user says "/whats-next", "whats-next", "what should I work on next", "move this repo forward", "pick the next task", "work on the next thing", "take the next PROMPT.md item", or wants one well-justified, forward-looking improvement — not a list of suggestions (that is serendipity), and not refactoring for its own sake. If a PROMPT.md is present, takes the next queue item, one at a time, and deletes it or marks it done (`- [x]`) once fully addressed.
 ---
 
 Find one thing to work on in the current repo — or in the current
@@ -32,8 +32,17 @@ for future sessions.
   that session for context instead of starting cold.
 - Iterate with the user as needed: confirm the reading of the entry when it
   is ambiguous, and check in before large or irreversible changes.
-- When the task is completed, remove its entry from `PROMPT.md` in the same
-  commit (or the working tree, if the repo does not commit such files).
+- Close out the entry in `PROMPT.md` once it is fully addressed and nothing
+  else remains for the agent to do in the repo. Work handed off for review
+  counts: once the PRs are created and pushed, the agent's part is done. Do
+  not keep an entry waiting on merges, deploys, or other people's actions.
+  - Default: delete the entry. Do this in the same commit as the work (or
+    the working tree, if the repo does not commit such files).
+  - If the file uses Markdown task lists (`- [ ]`), mark the entry `- [x]`
+    instead, the way Obsidian tasks work, so the file keeps a record.
+- When an entry is only partly addressed and more agent work remains,
+  rewrite it to state what is left, so the next session picks up the
+  remainder.
 
 ## Step 2 — No PROMPT.md: find a candidate
 
