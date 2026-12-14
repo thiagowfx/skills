@@ -14,6 +14,10 @@ code, and that would fail if the behavior were broken.
 This skill verifies; it does not fix. When a check fails, report the failure. Do not edit
 the code under test to make a check pass.
 
+It never mutates production state: no writes, no restarts, no config changes, no fault
+injection, no command at all against production, read-only included. Checks that need
+production go to the user (step 8).
+
 ## 1. Resolve the target
 
 Use the first that applies:
@@ -166,7 +170,8 @@ Rules:
   directory (follow the user's instructions on where). When a check deserves to be a
   permanent test, say so and propose it; do not add it unless the user asks.
 - **Never touch production.** Do not run any command against production, read-only
-  included. Hand that check to the user (step 8).
+  included. Never mutate production state: no writes, restarts, config changes, or fault
+  injection. Hand that check to the user (step 8).
 - **Permission failures are information.** Report the exact error and the command that
   would unblock you, then continue with the other checks.
 
