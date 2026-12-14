@@ -50,6 +50,66 @@ at the end, by name, without running it:
 5. `pr-pass` — watch CI and fix failures until green.
 6. `find-ready-prs` — find the PR once it is approved and ready to merge.
 
+The wider map, with the satellite skills around the chain:
+
+```mermaid
+flowchart TD
+  subgraph Research
+    scout
+    precedent
+    incident
+  end
+
+  subgraph Planning
+    plan
+    grill-me
+  end
+
+  subgraph Shipping["Ship"]
+    ship
+    safe
+  end
+
+  subgraph CI["CI / review"]
+    pr-pass
+    gha
+    review
+    address-pr-comments
+  end
+
+  subgraph Outputs
+    standup
+    evidence
+    bloggify
+    slackify
+    absorb
+    extract-wisdom
+  end
+
+  subgraph Session
+    catchup
+    whats-next
+    serendipity
+    handoff <--> burn
+  end
+
+  incident --> investigate
+  investigate --> plan
+  scout --> plan
+  precedent --> plan
+  grill-me -.-> plan
+  plan --> solve --> ship --> pr-pass --> find-ready-prs
+  safe -.-> ship
+  gha -.-> pr-pass
+  review -.-> ship
+  ship --> address-pr-comments --> pr-pass
+  find-ready-prs --> find-merged-prs --> standup
+  Research -.-> absorb
+  Research -.-> extract-wisdom
+```
+
+Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stands alone.
+
 ## Skills
 
 | Skill | Description |
