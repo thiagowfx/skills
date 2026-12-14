@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove that a change, fix, feature, or setup actually works by exercising it — run it the way a user would, show it failing before and passing after, try the edge cases, use formal methods (model checks, proofs, property tests) when feasible, capture screenshots and run UI tests for visible changes, and hand the user a step-by-step checklist for checks the agent cannot run itself. Reports a verdict with reproducible commands and their real output. Use whenever the user says "/verify", "verify this", "verify it works", "prove it works", "does it work", "make sure it works", "test it end to end", "smoke test this", "did the fix work", "check that X works", "formally verify", "screenshot it", "run the UI tests", "what should I check", or wants hard proof that something behaves as intended instead of "it compiles" or "tests pass". With no arguments or no context, verifies the current branch's change against the default branch.
+description: Prove that a change, fix, feature, or setup actually works by exercising it — run it the way a user would, show it failing before and passing after, try the edge cases, attack the change with adversarial security probes and chaos faults, use formal methods (model checks, proofs, property tests) when feasible, capture screenshots and run UI tests for visible changes, and hand the user a step-by-step checklist for checks the agent cannot run itself. Reports a verdict with reproducible commands and their real output. Use whenever the user says "/verify", "verify this", "verify it works", "prove it works", "does it work", "make sure it works", "test it end to end", "smoke test this", "did the fix work", "check that X works", "chaos test this", "adversarial review", "try to break it", "attack this change", "formally verify", "screenshot it", "run the UI tests", "what should I check", or wants hard proof that something behaves as intended instead of "it compiles" or "tests pass". With no arguments or no context, verifies the current branch's change against the default branch.
 argument-hint: "[what to verify: a PR, a commit, a feature, a claim]"
 ---
 
@@ -99,7 +99,51 @@ that the check can fail:
 
 When neither is feasible, state that the check is not shown to discriminate.
 
-## 5. Run the checks
+## 5. Attack the target
+
+Edges and failure paths you thought of are not enough. Spend one pass trying to break the
+change on purpose. Two angles: adversarial review for security, chaos for resilience.
+
+### Adversarial review (security)
+
+Read the diff as an attacker. Look for:
+
+- Untrusted input that crosses a trust boundary: injection (shell, SQL, template, path),
+  unsafe deserialization, SSRF, missing validation on new endpoints or flags.
+- Missing or weakened authentication or authorization on new code paths; permissions
+  broader than the change needs.
+- Secrets, tokens, or PII that reach logs, error messages, or output.
+- Race conditions and TOCTOU on the shared state the change touches.
+
+When you find a plausible attack, prove it with a reproduction against the real code. A
+finding without a reproduction is a hypothesis; label it as one.
+
+### Chaos (break the app)
+
+Inject faults into the environment the change runs in, one at a time:
+
+- Kill the process mid-operation. Restart it. Is the state consistent?
+- Take a dependency down, make it slow, or make it return garbage.
+- Fill the disk, exhaust memory, skew the clock.
+- Run it twice at the same time. Interrupt a first run and rerun it: partial state,
+  duplicate work.
+- Feed it huge, malformed, or hostile input. Fuzz the parser or the input path when one
+  exists.
+
+For each fault the question is the same: does the change fail safe (clear error, rollback,
+retry, alert) or fail open (corruption, silent data loss, hang, silent skip)? Failing open
+on a path the change claims to handle is a failure of the change, not of the test.
+
+Rules:
+
+- **Local and test environments only.** Never inject faults into production. The same rule
+  as every other check applies.
+- **Restore after each fault.** Confirm the tree and the environment are clean before the
+  next fault.
+- **Report, do not fix.** An attack that breaks the target is a finding. Add it to the
+  report with its reproduction. This skill verifies.
+
+## 6. Run the checks
 
 - **Final code only.** Run against the exact revision you named in step 1. Evidence from
   an earlier revision does not count.
@@ -115,11 +159,11 @@ When neither is feasible, state that the check is not shown to discriminate.
   directory (follow the user's instructions on where). When a check deserves to be a
   permanent test, say so and propose it; do not add it unless the user asks.
 - **Never touch production.** Do not run any command against production, read-only
-  included. Hand that check to the user (step 7).
+  included. Hand that check to the user (step 8).
 - **Permission failures are information.** Report the exact error and the command that
   would unblock you, then continue with the other checks.
 
-## 6. UI and visual changes
+## 7. UI and visual changes
 
 When the change has a visible surface (a web page, an app screen, a terminal UI, a
 rendered document, a chart), look at it. Code review of a UI change is not proof that it
@@ -142,9 +186,9 @@ looks or behaves right.
   or the exact steps that regenerate them, with viewport, data, and revision.
 
 When you cannot render the UI (no browser, no simulator, no display, login you cannot
-do), hand the visual checks to the user (step 7) and ask for screenshots back.
+do), hand the visual checks to the user (step 8) and ask for screenshots back.
 
-## 7. Hand off what you cannot run
+## 8. Hand off what you cannot run
 
 Some checks need the user: production, physical devices, hardware keys or biometrics,
 logins or accounts you do not have, a real UI you cannot render, paid or rate-limited
@@ -162,17 +206,18 @@ their result. Give the user a checklist:
 Mark those criteria **PENDING USER** until the results arrive. When they arrive, check
 them against the oracle yourself, then update the criteria and the verdict.
 
-## 8. Verdict
+## 9. Verdict
 
 One verdict for the whole target:
 
 - **WORKS** — every criterion passed at a useful rung, and the main check discriminates.
-  No criterion is PENDING USER.
+  No criterion is PENDING USER, and no attack from step 5 broke the target in the scope of
+  the change.
 - **WORKS WITH GAPS** — the main behavior is proven, but some criteria are unverified or
-  only checked at a low rung. List the gaps.
+  only checked at a low rung, or the attack pass was skipped. List the gaps.
 - **DOES NOT WORK** — at least one criterion failed. Lead with the failure.
 - **CANNOT VERIFY** — you could not exercise the behavior. State exactly what is needed:
-  access, an environment, a human action. Give the step 7 checklist.
+  access, an environment, a human action. Give the step 8 checklist.
 
 Do not round up. When in doubt between two verdicts, pick the lower one and say why.
 
@@ -187,11 +232,13 @@ Do not round up. When in doubt between two verdicts, pick the lower one and say 
      shown to discriminate,
    - for formal checks: the property, the tool, the bounds, and any holes,
    - for UI checks: the screenshot paths and what each one shows.
-3. **Failures**: for each FAIL, what happened versus what was expected, and the shortest
+3. **Attacks**: each probe or fault from step 5, what it did to the target, and **HELD**
+   or **BROKE** (with the reproduction). State when the attack pass was skipped and why.
+4. **Failures**: for each FAIL, what happened versus what was expected, and the shortest
    reproduction.
-4. **Your steps**: the step 7 checklist, when any criterion is PENDING USER.
-5. **Not verified**: each gap, why, and what would close it.
-6. **Verification section**: a ready-to-paste block for a PR body — commands, expected
+5. **Your steps**: the step 8 checklist, when any criterion is PENDING USER.
+6. **Not verified**: each gap, why, and what would close it.
+7. **Verification section**: a ready-to-paste block for a PR body — commands, expected
    results, and what was already checked — so a reviewer can rerun it.
 
 ## Next step
