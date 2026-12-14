@@ -10,6 +10,8 @@ If $ARGUMENTS is empty, use the claims and findings from the current session.
 Your job: for each claim, produce evidence a human can verify on their own — a link
 to click, a command to run, a file to open. The human must not have to trust you.
 
+To prove that a change or feature works by running it, use `verify` instead.
+
 ## Rules
 
 - **One claim, at least one piece of evidence.** Every claim gets evidence. A claim
