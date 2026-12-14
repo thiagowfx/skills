@@ -9,7 +9,8 @@ Assess this change: $ARGUMENTS
 Produce one recommendation: **GO**, **GO WITH CONDITIONS**, or **NO-GO**. Answer the four
 questions the user always asks: will it cause downtime, will it emit alerts or pages, will it
 cause trouble, and is it a no-op. The skill recommends; the user decides and merges. Never run
-`gh pr merge` or deploy anything.
+`gh pr merge` or deploy anything. Never run commands against production, not even read-only
+ones; print the exact command for the user to run by hand.
 
 ## 1. Resolve the target
 
