@@ -1,12 +1,13 @@
 ---
 name: whats-next
-description: Pick the next thing worth working on in the current repo and do it. Use when the user says "/whats-next", "whats-next", "what should I work on next", "move this repo forward", "pick the next task", "work on the next thing", "take the next PROMPT.md item", or wants one well-justified, forward-looking improvement — not a list of suggestions (that is serendipity), and not refactoring for its own sake. If the repo root has a PROMPT.md, takes the next queue item, one at a time, and removes it once completed.
+description: Pick the next thing worth working on in the current repo — or in the current directory when there is no repo — and do it. Use when the user says "/whats-next", "whats-next", "what should I work on next", "move this repo forward", "pick the next task", "work on the next thing", "take the next PROMPT.md item", or wants one well-justified, forward-looking improvement — not a list of suggestions (that is serendipity), and not refactoring for its own sake. If a PROMPT.md is present, takes the next queue item, one at a time, and removes it once completed.
 ---
 
-Find one thing to work on in the current repo and do it. The goal is to move
-the repo toward its next step: forward-looking, generally useful, justified.
-Not refactoring for the sake of refactoring, and not churn without a clear
-improvement.
+Find one thing to work on in the current repo — or in the current
+directory, when it is not inside a repo — and do it. The goal is to move
+the work toward its next step: forward-looking, generally useful,
+justified. Not refactoring for the sake of refactoring, and not churn
+without a clear improvement.
 
 ## The bar
 
@@ -22,8 +23,9 @@ Every candidate must pass both tests before any work starts:
 
 ## Step 1 — PROMPT.md first
 
-Check for a `PROMPT.md` at the repo root. It is the user's queue of prompts,
-questions, and TODOs for future sessions.
+Check for a `PROMPT.md` at the repo root, or in the current directory when
+there is no repo. It is the user's queue of prompts, questions, and TODOs
+for future sessions.
 
 - If it exists, take the next item. One item at a time, never several.
 - An entry can reference a past session, e.g. `pi --session <id>`. Resume
@@ -35,7 +37,7 @@ questions, and TODOs for future sessions.
 
 ## Step 2 — No PROMPT.md: find a candidate
 
-Look for the repo's own forward signals, in rough priority order:
+In a repo, look for its own forward signals, in rough priority order:
 
 1. A roadmap, backlog, or "next steps" section in the README or docs.
 2. Open issues or tickets labeled as planned or high-value.
@@ -43,17 +45,23 @@ Look for the repo's own forward signals, in rough priority order:
    fixable root cause.
 4. An obvious missing capability the repo's own docs imply but do not deliver.
 
+In a plain directory, the signals are humbler: a README or notes file with
+open questions, a script with a TODO that blocks its use, data or drafts
+left mid-processing, an unfinished scaffold. The bar still applies in
+full.
+
 Weigh candidates against the bar. Present the top one with its
 justification; when several plausible candidates tie, ask the user to pick
 rather than guessing.
 
 ## Doing the work
 
-- Follow the repo's conventions: AGENTS.md, tests, lint, commit style.
-  Run the checks the repo provides before committing.
+- Follow the context's conventions: AGENTS.md, tests, lint, commit style.
+  Run the checks the repo provides before committing. Outside a repo there
+  is nothing to commit — leave the work verified and say so.
 - Verify the improvement is real: tests, a before/after command, a build.
   Impact claimed without evidence does not pass the bar.
-- Commit per the repo's conventions. Never push unless the user asks.
+- In a repo, commit per its conventions. Never push unless the user asks.
 
 ## Rules
 
