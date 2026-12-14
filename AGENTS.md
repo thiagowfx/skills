@@ -19,6 +19,9 @@ Personal Claude Code skills, shipped as a plugin marketplace.
 3. Add a row to the README skills table. When the skill joins a cluster in the Typical flow
    mermaid diagram, update the diagram too.
 4. Follow the release rule below.
+5. Field-test the skill on a real task as soon as possible. A skill without a field test is
+   unproven; keep it as an open item until it has been exercised once. The same applies to
+   a substantial behavior change in an existing skill.
 
 ## Release changes
 

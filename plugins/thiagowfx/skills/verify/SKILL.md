@@ -138,10 +138,16 @@ Rules:
 
 - **Local and test environments only.** Never inject faults into production. The same rule
   as every other check applies.
+- **The run rules apply.** Final code only, clean state, real entry points, every command
+  and output captured (step 6).
 - **Restore after each fault.** Confirm the tree and the environment are clean before the
   next fault.
 - **Report, do not fix.** An attack that breaks the target is a finding. Add it to the
   report with its reproduction. This skill verifies.
+- **Scope decides the verdict.** A break on a path the change claims to handle fails the
+  target. A break outside that scope is a latent bug the attack uncovered: report it as a
+  finding (a ticket, or a hand-off to the user), not as a verdict change. Say which one
+  each break is.
 
 ## 6. Run the checks
 
@@ -153,6 +159,7 @@ Rules:
   verify.
 - **Edges and failure paths.** Empty input, bad input, missing permissions, a second run
   (idempotency), concurrent runs when relevant, the upgrade path from the old version.
+  These are the planned edges; hostile input and environment faults are step 5.
 - **Capture everything.** For each check, keep the exact command, the exit code, and the
   smallest output span that shows the result. Note the time and the environment.
 - **Scratch work stays out of the repo.** Put throwaway scripts and fixtures in a scratch
@@ -233,7 +240,8 @@ Do not round up. When in doubt between two verdicts, pick the lower one and say 
    - for formal checks: the property, the tool, the bounds, and any holes,
    - for UI checks: the screenshot paths and what each one shows.
 3. **Attacks**: each probe or fault from step 5, what it did to the target, and **HELD**
-   or **BROKE** (with the reproduction). State when the attack pass was skipped and why.
+   or **BROKE** (with the reproduction, and whether the break is in the scope of the
+   change). State when the attack pass was skipped and why.
 4. **Failures**: for each FAIL, what happened versus what was expected, and the shortest
    reproduction.
 5. **Your steps**: the step 8 checklist, when any criterion is PENDING USER.
