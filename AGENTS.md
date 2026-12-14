@@ -15,7 +15,8 @@ Personal Claude Code skills, shipped as a plugin marketplace.
 1. `mkdir plugins/thiagowfx/skills/<name>` and write `SKILL.md`.
 2. `SKILL.md` frontmatter requires `name:` and `description:`. The `description` is what Claude
    matches against to decide when to invoke — make it trigger-rich (mention the phrases a user
-   would say).
+   would say). Skill loaders reject descriptions over 1024 characters; the
+   `check-skill-descriptions` prek hook enforces the limit at commit time.
 3. Add a row to the README skills table. When the skill joins a cluster in the Typical flow
    mermaid diagram, update the diagram too.
 4. Follow the release rule below.
