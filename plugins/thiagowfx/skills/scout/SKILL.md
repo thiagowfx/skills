@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Deep research on a topic or question across every source the harness can reach — public web, internal docs and wikis, MCP servers, Slack and chat, ticket trackers, code, and personal notes (Obsidian, second brain) — then write a cited report with a short executive summary, a structured breakdown, options, and actionable next steps. Use whenever the user says "/scout", "research this", "deep dive", "dig into", "investigate options for", "what do we know about", "help me decide between", "prior art for", or needs background before a decision or before writing a design or implementation one-pager.
+description: Deep research on a topic or question across every source the harness can reach — public web, internal docs and wikis, MCP servers, Slack and chat, ticket trackers, code, and personal notes (Obsidian, second brain) — then write a cited report with a short executive summary, a structured breakdown, options, and actionable next steps. Use whenever the user says "/scout", "research", "research this", "deep dive", "dig into", "investigate options for", "what do we know about", "help me decide between", "prior art for", or needs background before a decision or before writing a design or implementation one-pager.
 argument-hint: "topic or question to research"
 ---
 
