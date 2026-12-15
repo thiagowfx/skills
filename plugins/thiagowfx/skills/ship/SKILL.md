@@ -71,6 +71,14 @@ branch or its remote ref cannot be resolved. Call the result `<default>` below.
 
 - Analyze all commits and changes to create a concise PR description
 - If a template was found in Step 6, follow its structure and fill in all sections
+- Include a "Verification" section in the PR description:
+  - When the session context has verification evidence (test runs, builds, lint
+    checks, manual smoke tests, commands with their observed output), list the
+    exact commands that were run and their results
+  - When the session has no verification evidence, give the reviewer concrete
+    steps to verify the change themselves (commands to run, expected results)
+  - Skip the section only when verification does not apply (e.g. pure docs or
+    comment changes)
 - When the remote is on GitHub and the changes involve more than file renames or single-line edits, include a
   Mermaid diagram in the PR description to visually illustrate the change
   (e.g., flowchart of new logic, architecture of added components, before/after
