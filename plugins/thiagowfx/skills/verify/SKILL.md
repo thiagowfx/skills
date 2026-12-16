@@ -16,7 +16,7 @@ the code under test to make a check pass.
 
 It never mutates production state: no writes, no restarts, no config changes, no fault
 injection, no command at all against production, read-only included. Checks that need
-production go to the user (step 8).
+production go to the user (step 10).
 
 ## 1. Resolve the target
 
@@ -44,6 +44,10 @@ means fail.
 
 Include the negative cases: what must still fail, be rejected, or stay unchanged. A change
 that "works" by accepting everything does not work.
+
+When the target is a PR, read its body as a list of claims. Each claim about behavior
+becomes a criterion. In the report, map every claim to the check that proves it, or mark
+it **NO EVIDENCE**. A claim with no check is a gap, whatever the verdict.
 
 When the intent is ambiguous and the sources do not settle it, ask the user before you
 spend effort on checks against a guess.
@@ -143,7 +147,7 @@ Rules:
 - **Local and test environments only.** Never inject faults into production. The same rule
   as every other check applies.
 - **The run rules apply.** Final code only, clean state, real entry points, every command
-  and output captured (step 6).
+  and output captured (step 8).
 - **Restore after each fault.** Confirm the tree and the environment are clean before the
   next fault.
 - **Report, do not fix.** An attack that breaks the target is a finding. Add it to the
@@ -153,7 +157,41 @@ Rules:
   finding (a ticket, or a hand-off to the user), not as a verdict change. Say which one
   each break is.
 
-## 6. Run the checks
+## 6. Measure the cost
+
+Correct behavior at a cost the system cannot pay does not work. When the change touches a
+hot path, a query, a loop over data, a build, or an artifact:
+
+- **Pick the dimensions the change can plausibly move**: latency (median and tail),
+  throughput, memory, CPU, allocations, query or request count (N+1), artifact size
+  (bundle, binary, image), build time.
+- **Measure base versus target.** Same workload, same input, same machine. Use the base
+  worktree from step 4. Repeat enough runs to separate signal from noise, and report the
+  spread, not one number.
+- **Judge against the criterion.** A regression the change does not justify is a FAIL of
+  the criterion it affects. Report the delta with numbers, never "it feels slower".
+
+When the change cannot plausibly move any cost dimension, say so and skip the pass.
+
+## 7. Prove it is observable
+
+A behavior nobody can see is not operable. For each criterion, ask what shows up when it
+runs and when it fails:
+
+- **Happy path.** Show the metric, log line, trace span, or event the change claims to
+  emit. Query the real backend (Mosaic, Splunk, the local run's logs) and show the
+  record. "The code logs it" is not proof; the emitted record is.
+- **Failure path.** Provoke the failure and confirm it is visible: an error log, a metric
+  that moves, an alert rule that evaluates. A silent failure on a path the change claims
+  to handle is a FAIL.
+- **Alert rules.** When the diff adds or changes an alert, evaluate the rule in both
+  directions: it fires on the bad condition, it stays quiet on the good one.
+
+Read-only queries against telemetry backends observe production; they do not act on it.
+They are in scope. The step 8 run rules apply: final code, clean state, capture the query
+and its result.
+
+## 8. Run the checks
 
 - **Final code only.** Run against the exact revision you named in step 1. Evidence from
   an earlier revision does not count.
@@ -164,6 +202,9 @@ Rules:
 - **Edges and failure paths.** Empty input, bad input, missing permissions, a second run
   (idempotency), concurrent runs when relevant, the upgrade path from the old version.
   These are the planned edges; hostile input and environment faults are step 5.
+- **Docs and help text.** When the change touches docs, a README, or CLI help, run the
+  commands they tell the user to run, on the final code. A documented command that fails
+  or behaves differently is a FAIL of the change, not of the doc.
 - **Capture everything.** For each check, keep the exact command, the exit code, and the
   smallest output span that shows the result. Note the time and the environment.
 - **Scratch work stays out of the repo.** Put throwaway scripts and fixtures in a scratch
@@ -171,11 +212,11 @@ Rules:
   permanent test, say so and propose it; do not add it unless the user asks.
 - **Never touch production.** Do not run any command against production, read-only
   included. Never mutate production state: no writes, restarts, config changes, or fault
-  injection. Hand that check to the user (step 8).
+  injection. Hand that check to the user (step 10).
 - **Permission failures are information.** Report the exact error and the command that
   would unblock you, then continue with the other checks.
 
-## 7. UI and visual changes
+## 9. UI and visual changes
 
 When the change has a visible surface (a web page, an app screen, a terminal UI, a
 rendered document, a chart), look at it. Code review of a UI change is not proof that it
@@ -198,9 +239,9 @@ looks or behaves right.
   or the exact steps that regenerate them, with viewport, data, and revision.
 
 When you cannot render the UI (no browser, no simulator, no display, login you cannot
-do), hand the visual checks to the user (step 8) and ask for screenshots back.
+do), hand the visual checks to the user (step 10) and ask for screenshots back.
 
-## 8. Hand off what you cannot run
+## 10. Hand off what you cannot run
 
 Some checks need the user: production, physical devices, hardware keys or biometrics,
 logins or accounts you do not have, a real UI you cannot render, paid or rate-limited
@@ -218,7 +259,7 @@ their result. Give the user a checklist:
 Mark those criteria **PENDING USER** until the results arrive. When they arrive, check
 them against the oracle yourself, then update the criteria and the verdict.
 
-## 9. Verdict
+## 11. Verdict
 
 One verdict for the whole target:
 
@@ -226,10 +267,10 @@ One verdict for the whole target:
   No criterion is PENDING USER, and no attack from step 5 broke the target in the scope of
   the change.
 - **WORKS WITH GAPS** — the main behavior is proven, but some criteria are unverified or
-  only checked at a low rung, or the attack pass was skipped. List the gaps.
+  only checked at a low rung, or the attack, cost, or observability pass was skipped. List the gaps.
 - **DOES NOT WORK** — at least one criterion failed. Lead with the failure.
 - **CANNOT VERIFY** — you could not exercise the behavior. State exactly what is needed:
-  access, an environment, a human action. Give the step 8 checklist.
+  access, an environment, a human action. Give the step 10 checklist.
 
 Do not round up. When in doubt between two verdicts, pick the lower one and say why.
 
@@ -244,14 +285,16 @@ Do not round up. When in doubt between two verdicts, pick the lower one and say 
      shown to discriminate,
    - for formal checks: the property, the tool, the bounds, and any holes,
    - for UI checks: the screenshot paths and what each one shows.
-3. **Attacks**: each probe or fault from step 5, what it did to the target, and **HELD**
+3. **Claims**: for a PR target, each claim in the PR body mapped to the check that proves
+   it, or marked **NO EVIDENCE**. Skip when the target is not a PR.
+4. **Attacks**: each probe or fault from step 5, what it did to the target, and **HELD**
    or **BROKE** (with the reproduction, and whether the break is in the scope of the
    change). State when the attack pass was skipped and why.
-4. **Failures**: for each FAIL, what happened versus what was expected, and the shortest
+5. **Failures**: for each FAIL, what happened versus what was expected, and the shortest
    reproduction.
-5. **Your steps**: the step 8 checklist, when any criterion is PENDING USER.
-6. **Not verified**: each gap, why, and what would close it.
-7. **Verification section**: a ready-to-paste block for a PR body — commands, expected
+6. **Your steps**: the step 10 checklist, when any criterion is PENDING USER.
+7. **Not verified**: each gap, why, and what would close it.
+8. **Verification section**: a ready-to-paste block for a PR body — commands, expected
    results, and what was already checked — so a reviewer can rerun it.
 
 ## Next step
