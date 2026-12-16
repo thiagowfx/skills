@@ -275,6 +275,24 @@ One verdict for the whole target:
 
 Do not round up. When in doubt between two verdicts, pick the lower one and say why.
 
+## 12. Update the PR description
+
+When the target is a PR — or the current branch has one — update its description with the
+findings. This is part of the report, not an optional extra. Do it by default; do not ask
+first.
+
+- Fetch the live body first (`gh pr view <n> --json body -q .body`). The user may have
+  edited it in the GitHub UI. Never overwrite the body from a local file.
+- Add a `## Verification` section, or replace the one already there. Never append a second
+  one. Change only that section; keep the rest of the body untouched.
+- The section content is the Output item 8 block, expanded with: the verdict, the revision
+  verified (commit SHA), the criteria results in one line each, attacks **HELD** or
+  **BROKE**, and the gaps. Keep it terse — a reviewer reruns it, they do not read a log.
+- State the revision in the section. A Verification section for an old SHA is worse than
+  none; when you re-verify a newer revision, update the section to match.
+- Only edit PRs the user authored. For PRs by others, offer the block as text instead.
+- No PR exists: skip this step and keep the block in the report for later.
+
 ## Output
 
 1. **Verdict** and the target with its revision, in two lines.
@@ -300,8 +318,7 @@ Do not round up. When in doubt between two verdicts, pick the lower one and say 
 
 ## Next step
 
-- **WORKS** and not yet in a PR: suggest `/ship`. Already in a PR whose body lacks this
-  proof: offer the Verification section for the PR body.
+- **WORKS** and not yet in a PR: suggest `/ship`.
 - **WORKS** and the user also wants design or code-quality judgment: suggest `/review`.
 - **DOES NOT WORK**: suggest `/solve` with the failing reproduction, or `/investigate` when
   the cause is unclear.
