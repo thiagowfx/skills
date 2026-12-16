@@ -108,6 +108,26 @@ that the check can fail:
 
 When neither is feasible, state that the check is not shown to discriminate.
 
+### Audit the tests the change adds
+
+When the diff adds tests (unit, integration, end to end), they are checks like any other,
+and the discrimination rule applies to them in full. Passing is not enough; a test that
+cannot fail proves nothing.
+
+- **Run them against the base revision.** A test added by the change must fail on the base
+  and pass on the target. A new test that already passes on the base tests nothing the
+  change introduced; say so.
+- **Read what each test asserts.** Report as trivial any test that mocks the unit under
+  test and asserts on the mock, asserts a tautology or a condition the input always
+  satisfies, only checks "does not throw", or re-implements the code under test in the
+  expectation. Name the trivial tests in the report and count them as no coverage.
+- **Mutation check when cheap.** Break one line of the changed code in a scratch copy and
+  show at least one added test fails. Restore after, and confirm the tree is clean. If the
+  suite stays green on the broken code, the added tests do not cover the change.
+- **Coverage of the criteria.** Map each added test to the criterion it covers (step 2).
+  Behavior the change claims, that no added test touches, is a gap: list it under
+  **Not verified**.
+
 ## 5. Attack the target
 
 Edges and failure paths you thought of are not enough. Spend one pass trying to break the
