@@ -66,7 +66,7 @@ For each criterion, climb this ladder as high as is safe and practical:
 5. **Target environment**: the behavior is observed where it must work (staging, a test
    cluster, a fresh machine, the real shell).
 
-Report the rung you reached for each criterion. A lower rung is fine when a higher one is
+Report the level you reached for each criterion. A lower level is fine when a higher one is
 impossible; say why, and do not present it as a higher one.
 
 ### Formal verification, when feasible
@@ -264,11 +264,11 @@ them against the oracle yourself, then update the criteria and the verdict.
 
 One verdict for the whole target:
 
-- **WORKS** — every criterion passed at a useful rung, and the main check discriminates.
+- **WORKS** — every criterion passed at a useful level, and the main check discriminates.
   No criterion is PENDING USER, and no attack from step 5 broke the target in the scope of
   the change.
 - **WORKS WITH GAPS** — the main behavior is proven, but some criteria are unverified or
-  only checked at a low rung, or the attack, cost, or observability pass was skipped. List the gaps.
+  only checked at a low level, or the attack, cost, or observability pass was skipped. List the gaps.
 - **DOES NOT WORK** — at least one criterion failed. Lead with the failure.
 - **CANNOT VERIFY** — you could not exercise the behavior. State exactly what is needed:
   access, an environment, a human action. Give the step 10 checklist.
@@ -298,7 +298,7 @@ first.
 1. **Verdict** and the target with its revision, in two lines.
 2. **Criteria**: one entry per criterion:
    - the criterion and its oracle,
-   - the rung reached,
+   - the level reached,
    - the command(s) run, with exit code and the smallest output span that matters,
    - **PASS**, **FAIL**, **PENDING USER**, or **UNVERIFIED**, plus whether the check was
      shown to discriminate,
