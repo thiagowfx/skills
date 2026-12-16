@@ -1,6 +1,6 @@
 ---
 name: review
-description: Comprehensive, high-signal code review of a pull request or local diff — value first, then design, security, privacy, ergonomics, best practices, consistency, tests, and verification. Pushes back hard when a change adds no value. Reports only findings that matter, skips nitpicks, but is strict on verification evidence and formal methods. Use whenever the user says "/review", "review this PR", "review my changes", "code review", "what's wrong with this PR", "is this ready to merge", "check this diff", or pastes a PR URL and asks for feedback.
+description: Comprehensive, high-signal code review of a pull request or local diff — value first, then design, security, privacy, ergonomics, best practices, consistency, tests, and verification. Pushes back hard when a change adds no value. Reports only findings that matter, skips nitpicks, but is strict on verification evidence and formal methods. Static judgment of the diff — to prove the change works by running it (before/after, attacks, chaos, UI), use verify. Use whenever the user says "/review", "review this PR", "review my changes", "code review", "what's wrong with this PR", "is this ready to merge", "check this diff", or pastes a PR URL and asks for feedback.
 argument-hint: "[PR number or URL]"
 ---
 
@@ -69,7 +69,8 @@ Apply each lens. Skip a lens that does not apply. Do not pad.
   null or empty input, idempotency, backward compatibility of APIs, data, and config.
 - **Security**: injection, authn and authz gaps, secrets in code or logs, unsafe deserialization,
   path traversal, SSRF, weak crypto, overly broad permissions, new dependencies (provenance,
-  pinning, maintenance).
+  pinning, maintenance). Findings here are static readings: a plausible exploit that needs a
+  reproduction is a hypothesis — label it as one and hand it to `/verify`.
 - **Privacy**: personal data in logs, metrics, errors, or analytics; data retention; new data
   flows to third parties; identifiers that let someone correlate users.
 - **Ergonomics**: API and CLI shape, misleading names, error messages without clear recovery
@@ -88,6 +89,10 @@ Apply each lens. Skip a lens that does not apply. Do not pad.
 
 This is the one area where small gaps count. Report each gap, even a minor one.
 
+This section audits evidence; it does not execute the change. The only execution allowed in a
+review is §6's cheap local checks, and only to confirm a finding. When evidence is missing or
+doubted, name the gap and suggest `/verify`; do not run end-to-end checks here.
+
 **Evidence in the PR:**
 
 - The PR body has a Verification section. Each claim maps to a command or step and a result.
@@ -99,24 +104,25 @@ This is the one area where small gaps count. Report each gap, even a minor one.
 - Rollout and rollback are verifiable for risky changes (flags, migrations, infra).
 
 **Formal methods, where present** (proofs, specs, model checks, property tests, refinement types,
-contracts, static analyzers):
+contracts, static analyzers) — audit the artifacts only:
 
-- The spec states the property that matters, not a weaker one. The implementation matches the spec.
-- No holes: `sorry`, `admit`, `Admitted`, `assume`, `axiom`, `@ts-ignore`, `# type: ignore`,
-  `unsafe`, `nolint`, `@SuppressWarnings`, disabled checks. Each one needs a justification.
-- Model-checking bounds (state space, depth, number of processes) are stated and large enough
-  for the claim. Bounded results are not described as full proofs.
-- Property tests: generators cover the edge cases, not only easy inputs. Seeds and run counts are
-  sensible. Shrinking works.
-- Invariants that the code relies on are written down (assertion, type, or contract), not only
-  implied.
+- No unexplained holes: `sorry`, `admit`, `Admitted`, `assume`, `axiom`, `@ts-ignore`,
+  `# type: ignore`, `unsafe`, `nolint`, `@SuppressWarnings`, disabled checks. Each one needs a
+  justification.
+- Model-checking bounds (state space, depth, number of processes) are stated and match the claim.
+  Bounded results are not described as full proofs.
 - A change to verified code keeps the proof or check in sync. A stale proof is a finding.
+
+Running the spec, planting a bug to show the check discriminates, and checking model-versus-code
+mapping are `/verify`'s job.
 
 ## 6. Check each finding before you report it
 
 - Confirm the claim against the code: read the file, `rg` for callers, check the types.
-- Run cheap local checks (tests, type checker, linter) when the checkout is the user's own code.
-  Do not execute code from a PR by an untrusted author. Never run anything against production.
+- Run cheap local checks (tests, type checker, linter) only to confirm or kill a specific
+  finding, when the checkout is the user's own code — never to prove the change works; that is
+  `/verify`. Do not execute code from a PR by an untrusted author. Never run anything against
+  production.
 - If you cannot confirm a finding, drop it or label it as a question.
 
 ## 7. Filter: what not to report
@@ -190,3 +196,11 @@ Do not post to GitHub unless the user asks. When asked, create one **pending** r
 comments (`gh api repos/{owner}/{repo}/pulls/{number}/reviews` with `comments[]`, no `event`), so the
 user can edit and submit it. Never approve or request changes on the user's behalf. Do not post on
 a PR the user does not own without explicit confirmation.
+
+## 10. Next step
+
+Suggest by name; do not run the next skill yourself.
+
+- Verification evidence Missing or Partial: suggest `/verify` on the same target.
+- Blockers found: suggest `/solve` to fix them.
+- Verdict Ready but the user still wants behavioral proof: suggest `/verify`.

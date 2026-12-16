@@ -104,6 +104,8 @@ flowchart TD
   verify -.-> ship
   gha -.-> pr-pass
   review -.-> ship
+  review -.-> verify
+  verify -.-> review
   ship --> address-pr-comments --> pr-pass
   find-ready-prs --> find-merged-prs --> standup
   Research -.-> absorb
@@ -134,7 +136,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
 | `precedent` | Search for prior art of a change or approach before building it — shipped work, reverted merges, rejected PRs, never-built designs, and stale drafts, with the reason each ended the way it did. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
-| `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification. |
+| `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification evidence. Audits evidence; hands proof-by-running to `verify`. |
 | `safe` | Deep go/no-go assessment of whether a PR or branch is safe to merge — downtime, alert noise, blast radius, rollback, and no-op detection. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
 | `serendipity` | Answer "what's next?" / "anything else?" — unexpected, adjacent follow-ups mined from the session: loose ends, latent bugs, quick wins, deeper "why" questions. |

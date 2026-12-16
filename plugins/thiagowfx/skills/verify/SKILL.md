@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove that a change, fix, feature, or setup actually works by exercising it — run it the way a user would, show it failing before and passing after, try the edge cases, attack the change with adversarial security probes and chaos faults, use formal methods (model checks, proofs, property tests) when feasible, capture screenshots and run UI tests for visible changes, and hand the user a checklist for checks the agent cannot run itself. Reports a verdict with reproducible commands and their real output. Use whenever the user says "/verify", "verify this", "verify it works", "prove it works", "does it work", "test it end to end", "smoke test this", "did the fix work", "chaos test this", "adversarial review", "try to break it", "attack this change", "formally verify", "run the UI tests", or wants hard proof that something behaves as intended instead of "it compiles" or "tests pass". With no arguments, verifies the current branch's change against the default branch.
+description: Prove that a change, fix, feature, or setup actually works by exercising it — run it the way a user would, show it failing before and passing after, try the edge cases, attack the change with adversarial security probes and chaos faults, use formal methods (model checks, proofs, property tests) when feasible, capture screenshots and run UI tests for visible changes, and hand the user a checklist for checks the agent cannot run itself. Reports a verdict with reproducible commands and their real output. Use whenever the user says "/verify", "verify this", "verify it works", "prove it works", "does it work", "test it end to end", "smoke test this", "did the fix work", "chaos test this", "adversarial review", "try to break it", "attack this change", "formally verify", "run the UI tests", or wants hard proof that something behaves as intended instead of "it compiles" or "tests pass". With no arguments, verifies the current branch's change against the default branch. Design judgment belongs to review.
 argument-hint: "[what to verify: a PR, a commit, a feature, a claim]"
 ---
 
@@ -12,7 +12,8 @@ own. Proof is a check that exercises the behavior, that you ran yourself on the 
 code, and that would fail if the behavior were broken.
 
 This skill verifies; it does not fix. When a check fails, report the failure. Do not edit
-the code under test to make a check pass.
+the code under test to make a check pass. It also does not judge design or whether the change
+should exist — that is `/review`.
 
 It never mutates production state: no writes, no restarts, no config changes, no fault
 injection, no command at all against production, read-only included. Checks that need
@@ -301,6 +302,7 @@ Do not round up. When in doubt between two verdicts, pick the lower one and say 
 
 - **WORKS** and not yet in a PR: suggest `/ship`. Already in a PR whose body lacks this
   proof: offer the Verification section for the PR body.
+- **WORKS** and the user also wants design or code-quality judgment: suggest `/review`.
 - **DOES NOT WORK**: suggest `/solve` with the failing reproduction, or `/investigate` when
   the cause is unclear.
 - The user wants claims tied to sources rather than behavior exercised: suggest
