@@ -123,11 +123,16 @@ def main():
                 if age > args.stale_days:
                     findings["stale_active"].append({"note": rel, "detail": f"last session {last} ({age}d)"})
 
+    reports_dir = agents / "reports"
+    reports = {q.stem.lower() for q in reports_dir.rglob("*.md")} if reports_dir.is_dir() else set()
     if sessions_dir.is_dir():
         for p in sorted(sessions_dir.rglob("*.md")):
             rel = str(p.relative_to(vault))
             fm, _ = split_frontmatter(texts[p])
             topic = fm_value(fm, "topic")
+            # A research session that links its report needs no topic.
+            if topic is None and any(l.split("/")[-1].lower() in reports for l in links_in(texts[p])):
+                continue
             if fm_value(fm, "topics") is not None:
                 findings["session_topic"].append({"note": rel, "detail": "uses topics: instead of topic:"})
             elif not topic or "[[" not in topic:

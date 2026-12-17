@@ -37,7 +37,7 @@ Read-only. It reports, per check:
 | --- | --- | --- |
 | `junk_file` | Empty note, or a non-markdown file in the topics folder | Delete when clearly accidental (0 bytes, no links to it) |
 | `frontmatter` | Topic note breaks the template (`type`, `status`, `tags`) | Fix to match the template |
-| `session_topic` | Session note has no `topic:` wikilink, or uses another key | Set `topic: "[[Topic]]"` (a list of wikilinks for several) |
+| `session_topic` | Session note has no `topic:` wikilink, or uses another key. A research session that wikilinks its report may omit `topic:` | Set `topic: "[[Topic]]"` (a list of wikilinks for several); for research sessions, a report wikilink is enough |
 | `orphan_topic` | No note links to the topic | Find the cause (often a session frontmatter bug) and link it |
 | `unresolved_link` | `[[Target]]` with no note behind it | Report only; often a deliberate placeholder (a person, a future note) |
 | `stale_active` | `status: active`, but no session for N days | Propose a status; do not flip it silently |
