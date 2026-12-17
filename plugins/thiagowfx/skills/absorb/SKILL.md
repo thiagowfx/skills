@@ -60,6 +60,19 @@ For each finding:
 - Add or update backlinks: link the journal session from topic notes and vice versa, per vault
   convention. Link any vault report copy (see Step 2) from the topic notes it belongs to.
 
+Then fan out. A finding rarely concerns one note. After the primary edits, find the notes
+that the findings touch (`rg -il` on the systems, people, repos, and terms involved) and
+update them where a reader would miss the change:
+
+- Cross-link a new or changed topic note with the area or resource note on the same system,
+  in both directions.
+- Link a person note (e.g. `04 people/`) when the session found who owns, decides, or
+  blocks something; add the fact to the person note when it is durable.
+- Fix a claim in another note that a finding makes stale (same rule as contradictions above).
+
+In notes the agent did not write, add links and fix verified facts only: smallest edit, no
+rewording of human prose. Do not fan out into notes that merely mention a term in passing.
+
 ## Step 4 — Report
 
 - Report the paths touched and a one-line summary of each change. When the terminal supports it,
