@@ -84,6 +84,7 @@ flowchart TD
     bloggify
     slackify
     absorb
+    obsidianlint
     extract-wisdom
   end
 
@@ -109,6 +110,7 @@ flowchart TD
   ship --> address-pr-comments --> pr-pass
   find-ready-prs --> find-merged-prs --> standup
   Research -.-> absorb
+  absorb -.-> obsidianlint
   Research -.-> extract-wisdom
 ```
 
@@ -133,6 +135,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `incident` | Search Slack threads, ticket trackers, incident platforms, and docs for precedent of an issue before filing a new one or asking for support. |
 | `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
 | `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
+| `obsidianlint` | Health-check the Obsidian vault: broken links, orphans, template drift, stale topics, contradictions; fix what is safe, propose the rest. |
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
 | `precedent` | Search for prior art of a change or approach before building it — shipped work, reverted merges, rejected PRs, never-built designs, and stale drafts, with the reason each ended the way it did. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
