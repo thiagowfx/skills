@@ -50,7 +50,9 @@ For each finding:
 - New notes need frontmatter per vault convention (including the vault's required tags) and
   wikilinks to related notes.
 - Follow the vault's note templates field by field, for new notes and for edits to existing
-  ones. Typical fields in an agent-journal topic template:
+  ones. Use only the fields the template defines; never add a field the vault does not use.
+  With no template for the note type, copy the structure of the closest existing notes in
+  the same folder. Typical fields, when the template has them:
   - Facts carry their own source and checked date (e.g. `- Fact. Source: <link>. Checked
     [[YYYY-MM-DD]].`). Write every new or fixed fact that way.
   - A verification date (e.g. `verified_at`) moves only when this session checked the
