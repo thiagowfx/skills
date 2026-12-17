@@ -22,6 +22,8 @@ Extract from the conversation:
 - Gotchas, conflicts between sources, and open questions.
 
 Skip chit-chat, failed attempts that taught nothing, and anything already recorded in the vault.
+A finding that *contradicts* the vault is not "already recorded": it is the most valuable kind
+(see Step 3).
 
 ## Step 2 — Map each finding to its proper place
 
@@ -48,6 +50,12 @@ For each finding:
 - New notes need frontmatter per vault convention (including the vault's required tags) and
   wikilinks to related notes.
 - Keep each insert concise and atomic: one idea per bullet, no session narrative in topic notes.
+- When a finding contradicts an existing claim, do not append it next to the old one. Check
+  both against the source (file, command, system). If the new finding holds, fix the old
+  claim in place and give it the new source and checked date; keep the reason in the
+  session journal, not in the note. If the sources disagree and you cannot settle it, keep
+  both claims, mark the conflict on the line, and list it in the report as an open question.
+  Never resolve a contradiction in a note marked as human-written by rewording it; flag it.
 - No secrets, tokens, or pasted logs.
 - Add or update backlinks: link the journal session from topic notes and vice versa, per vault
   convention. Link any vault report copy (see Step 2) from the topic notes it belongs to.
@@ -56,3 +64,5 @@ For each finding:
 
 - Report the paths touched and a one-line summary of each change. When the terminal supports it,
   render vault paths as clickable `obsidian://open?path=` links.
+- List each contradiction found: the note, the old claim, the new claim, and whether it was
+  fixed or left open.
