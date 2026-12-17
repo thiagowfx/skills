@@ -49,6 +49,14 @@ For each finding:
 - Apply edits with the Edit tool (exact-match replacements) and create new notes with Write.
 - New notes need frontmatter per vault convention (including the vault's required tags) and
   wikilinks to related notes.
+- Follow the vault's note templates field by field, for new notes and for edits to existing
+  ones. Typical fields in an agent-journal topic template:
+  - Facts carry their own source and checked date (e.g. `- Fact. Source: <link>. Checked
+    [[YYYY-MM-DD]].`). Write every new or fixed fact that way.
+  - A verification date (e.g. `verified_at`) moves only when this session checked the
+    note's facts against their sources. Writing a fact is not verifying the note.
+  - A one-line `description:`, when the template has one, on a new note whose name alone
+    does not say what it is.
 - Keep each insert concise and atomic: one idea per bullet, no session narrative in topic notes.
 - When a finding contradicts an existing claim, do not append it next to the old one. Check
   both against the source (file, command, system). If the new finding holds, fix the old
