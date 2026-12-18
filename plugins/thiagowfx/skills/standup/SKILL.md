@@ -92,8 +92,14 @@ one, say which source and why in the reply.
      present. Do not use `obsidian append heading=`: it lands at the end of
      the section, past `## Next day` and the `- - -` separator, and the
      CLI has no section-scoped insert.
-   - Format = the note's house style: one parent bullet per theme, items as
-     nested bullets. Content = the grouped bullets only; no source
+   - Format = the note's house style: nested bullets, never a flat list.
+     One parent bullet per theme, the theme's items as child bullets
+     indented one tab under it, `*` markers throughout (the Daily
+     template's style — check a recent filled daily note, e.g. the
+     previous day's, when unsure). One child bullet per shipped item:
+     never cram several items into one parent with continuation lines.
+     The `Next:` content also becomes a `* Next` parent bullet with its
+     items nested. Content = the grouped bullets only; no source
      citations, no Serendipity.
    - Do not add the `llm-generated` tag; this edits a user note.
 
