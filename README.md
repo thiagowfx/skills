@@ -85,6 +85,7 @@ flowchart TD
     slackify
     absorb
     obsidianlint
+    dream
     extract-wisdom
   end
 
@@ -111,6 +112,8 @@ flowchart TD
   find-ready-prs --> find-merged-prs --> standup
   Research -.-> absorb
   absorb -.-> obsidianlint
+  absorb -.-> dream
+  obsidianlint -.-> dream
   Research -.-> extract-wisdom
 ```
 
@@ -125,6 +128,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `bloggify` | Draft a blog post for perrotta.dev in the existing house style. |
 | `burn` | Delete the current worktree (when not the main one) and its branch once the work is done, then end the session. |
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, the branch's PR (CI status, review comments open and resolved), and the `PROMPT.md` queue when present. |
+| `dream` | Weekly consolidation of the Obsidian vault: absorb the sessions since the last dream, then merge duplicates, fix contradictions, and write one report. Started by hand or by the pi `dream` extension. |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
 | `find-merged-prs` | List your recently merged PRs, grouped per day and then per repo. Counterpart to `find-ready-prs`. |
