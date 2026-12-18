@@ -19,6 +19,9 @@ from, "open a PR when done") for Step 6.
 
 Pull the full content with the right tool for the source:
 
+- Session/conversation: extract the findings from the current conversation, as `absorb`
+  Step 1 does. Use this when the source is what this session learned and the target is
+  outside the vault.
 - Quip: the `quip` skill / Quip MCP (`get_document`, `get_spreadsheet_data`). Follow links
   to attached or child documents when their content belongs to the topic.
 - Internal web pages: the internal-fetch MCP or CLI configured in this environment (it
