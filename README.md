@@ -125,8 +125,10 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 
 | Skill | Description |
 | --- | --- |
+<!-- keep-sorted start -->
 | `absorb` | Gather session findings into the Obsidian second brain, each in its proper place. |
 | `address-pr-comments` | Fetch PR review comments and resolve them via code fixes or thread replies. |
+| `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
 | `bloggify` | Draft a blog post for perrotta.dev in the existing house style. |
 | `burn` | Delete the current worktree (when not the main one) and its branch once the work is done, then end the session. |
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, the branch's PR (CI status, review comments open and resolved), and the `PROMPT.md` queue when present. |
@@ -141,11 +143,10 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `incident` | Search Slack threads, ticket trackers, incident platforms, and docs for precedent of an issue before filing a new one or asking for support. |
 | `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
 | `kiss` | Simplify code the KISS way: cut the current diff (or a named scope) down to the simplest version that still works — dead code, needless abstractions, speculative options, clever code made plain. Inline, no agents. |
-| `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
 | `obsidianlint` | Health-check the Obsidian vault: broken links, orphans, template drift, stale topics, contradictions; fix what is safe, propose the rest. |
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
-| `precedent` | Search for prior art of a change or approach before building it — shipped work, reverted merges, rejected PRs, never-built designs, and stale drafts, with the reason each ended the way it did. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
+| `precedent` | Search for prior art of a change or approach before building it — shipped work, reverted merges, rejected PRs, never-built designs, and stale drafts, with the reason each ended the way it did. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification evidence. Audits evidence; hands proof-by-running to `verify`. |
 | `safe` | Deep go/no-go assessment of whether a PR or branch is safe to merge — downtime, alert noise, blast radius, rollback, and no-op detection. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
@@ -157,6 +158,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `teach` | Teach a topic Socratically, one small step per turn, checking understanding before moving on. |
 | `verify` | Prove a change works by exercising it — before/after runs, edge cases, adversarial and chaos attacks, cost and observability checks, formal methods, UI screenshots, a checklist for steps only you can run — and a verdict with a ready-to-paste Verification section. |
 | `whats-next` | Pick and do the next impactful task for the repo (or the current directory, when not in a repo) — the next `PROMPT.md` queue item when present, else a forward-looking improvement that passes the "boss test". One item at a time; no refactoring for its own sake. |
+<!-- keep-sorted end -->
 
 ## Layout
 
