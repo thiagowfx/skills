@@ -30,6 +30,10 @@ one, say which source and why in the reply.
   morning for a morning standup): before 12:00 local → cover the previous day;
   at/after 12:00 → cover today. Derive the day from the session-note filenames
   (`YYYY-MM-DD HHMM - slug.md`), not only mtimes.
+- **Last-workday rule**: when the time-of-day rule lands on a Monday morning,
+  "the previous day" is the previous Friday, not Sunday — nobody stands up
+  about the weekend. Same for the morning after a holiday: cover the last
+  workday.
 - When the user names a specific day or range, honor it exactly.
 
 ## Scope
@@ -92,6 +96,11 @@ one, say which source and why in the reply.
      present. Do not use `obsidian append heading=`: it lands at the end of
      the section, past `## Next day` and the `- - -` separator, and the
      CLI has no section-scoped insert.
+   - Seed `## Next day` in the same edit: when it still holds only the
+     template placeholder, replace the placeholder with the Next items as
+     `*` bullets (one per item, no nesting). These are the candidates for
+     tomorrow's standup. Same duplicate guard as `# Stand-up`: when the
+     user already wrote content there, leave it alone.
    - Format = the note's house style: nested bullets, never a flat list.
      One parent bullet per theme, the theme's items as child bullets
      indented one tab under it, `*` markers throughout (the Daily
