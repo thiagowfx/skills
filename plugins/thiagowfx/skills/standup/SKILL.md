@@ -72,6 +72,30 @@ one, say which source and why in the reply.
 6. **One line per bullet**: what shipped + identifier (PR #, commit, ticket).
    Note the state when it matters for standup: merged, open, in review.
 7. End with a **Next:** line: pending reviews, drafts to land, open questions.
+8. **Write to the daily note** (default; skip when the user asks for chat
+   only):
+   - Target note date = covered date + 1 day — the day the standup is given.
+     An evening run targets tomorrow's note, a morning run targets today's.
+     macOS: `date -v+1d -j -f %Y-%m-%d <covered> +%Y-%m-%d`.
+   - Read `<vault>/.obsidian/daily-notes.json` for the daily-note `folder`
+     and `template`. Fall back to `obsidian daily:path` for the folder and
+     `find <vault> -ipath '*templates*' -iname 'daily*'` for the template.
+   - Target = `<folder>/<target date>.md`. If the file is missing, create
+     it with the template's exact contents
+     (`obsidian create path=<target> content=<template body>`), then say
+     that you created it.
+   - If the `# Stand-up` section already has content beyond the template
+     placeholder, skip the write and say why. This covers running both in
+     the evening and again the next morning.
+   - Otherwise insert the bullets with a targeted file edit, directly under
+     the `# Stand-up` heading, deleting the template placeholder line when
+     present. Do not use `obsidian append heading=`: it lands at the end of
+     the section, past `## Next day` and the `- - -` separator, and the
+     CLI has no section-scoped insert.
+   - Format = the note's house style: one parent bullet per theme, items as
+     nested bullets. Content = the grouped bullets only; no source
+     citations, no Serendipity.
+   - Do not add the `llm-generated` tag; this edits a user note.
 
 ## Focus filter
 
@@ -83,7 +107,8 @@ within that focus.
 
 - A couple of bullets by default; more only if the day was genuinely dense.
   Standup is spoken — compress.
-- Output to the chat by default.
+- Print to the chat and fill the daily note's stand-up section by default
+  (step 8). Chat only when the user asks to skip the note.
 - **macOS Notes app** (only if the user asks): append to the "Standup meeting"
   note after the "Daily notes" header. Write the entry as clean HTML
   (`<div>MM/DD:</div>` + `<ol><li>…</li></ol>`) to a temp file, insert via
