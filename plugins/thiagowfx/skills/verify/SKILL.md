@@ -73,6 +73,18 @@ For each criterion, climb this ladder as high as is safe and practical:
 Report the level you reached for each criterion. A lower level is fine when a higher one is
 impossible; say why, and do not present it as a higher one.
 
+### Evidence forms: screenshots, dashboards, scripts
+
+Prefer evidence a skeptic can look at directly, in this order of fit:
+
+- **Screenshots** for anything visible — capture them, open them, and describe what they
+  show (step 9).
+- **Dashboards and telemetry** for anything operable — open the real dashboard, link the
+  panel, or paste the query and its result (step 7).
+- **A read-only verification script** when a check is more than one command — a script the
+  user can rerun as-is. It must not mutate any state: no writes, no restarts, no config
+  changes. Keep it in the scratch directory (step 8) and give its path in the report.
+
 ### Formal verification, when feasible
 
 Tests check the inputs you thought of. Formal methods check all inputs of a model. Use them
