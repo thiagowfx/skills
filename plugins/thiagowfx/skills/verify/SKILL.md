@@ -86,8 +86,10 @@ Prefer evidence a skeptic can look at directly, in this order of fit:
   changes. Keep it in the scratch directory (step 8) and give its path in the report.
 - **Terminal GIFs** (`vhs`) for CLI and TUI flows — a recording shows the sequence a
   single screenshot misses. Write the tape file, render the GIF, and attach the GIF to
-  the PR body so reviewers need no tooling. Keep the tape file in the scratch directory
-  (step 8) and give its path. Never upload recordings to public hosting.
+  the PR body so reviewers need no tooling. Never commit the GIF or the tape to the
+  repo: the GIF lives in the PR description only, the tape stays in the scratch
+  directory (step 8). GitHub has no API for PR-body attachments, so give the user the
+  GIF path to drag into the body. Never upload recordings to public hosting.
 - **Captured request/response pairs** for API and endpoint changes — the exact `curl`
   with headers and the real response body, so the reader can rerun it.
 - **Traces** for distributed or latency claims — a linked trace waterfall from the real
