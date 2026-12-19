@@ -11,6 +11,10 @@ it does not. "It builds", "tests pass", and "the code looks right" are not proof
 own. Proof is a check that exercises the behavior, that you ran yourself on the final
 code, and that would fail if the behavior were broken.
 
+The bar is irrefutable proof: a skeptic who reads only the report can rerun every command
+and get the same result. Real captured output is the evidence. A paraphrase, a memory, or
+a check that would also pass on broken code is a claim, not proof.
+
 This skill verifies; it does not fix. When a check fails, report the failure. Do not edit
 the code under test to make a check pass. It also does not judge design or whether the change
 should exist — that is `/review`.
@@ -227,7 +231,9 @@ and its result.
   commands they tell the user to run, on the final code. A documented command that fails
   or behaves differently is a FAIL of the change, not of the doc.
 - **Capture everything.** For each check, keep the exact command, the exit code, and the
-  smallest output span that shows the result. Note the time and the environment.
+  smallest output span that shows the result. Note the time and the environment. Paste
+  real output, never a paraphrase, so the reader can rerun every command and reproduce
+  the result.
 - **Scratch work stays out of the repo.** Put throwaway scripts and fixtures in a scratch
   directory (follow the user's instructions on where). When a check deserves to be a
   permanent test, say so and propose it; do not add it unless the user asks.
