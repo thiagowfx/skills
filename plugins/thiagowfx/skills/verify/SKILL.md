@@ -84,6 +84,14 @@ Prefer evidence a skeptic can look at directly, in this order of fit:
 - **A read-only verification script** when a check is more than one command — a script the
   user can rerun as-is. It must not mutate any state: no writes, no restarts, no config
   changes. Keep it in the scratch directory (step 8) and give its path in the report.
+- **Terminal recordings** (asciinema or `script`) for CLI and TUI flows — a recording
+  shows the sequence a single screenshot misses. Save the file and give its path.
+- **Captured request/response pairs** for API and endpoint changes — the exact `curl`
+  with headers and the real response body, so the reader can rerun it.
+- **Traces** for distributed or latency claims — a linked trace waterfall from the real
+  backend (step 7), not a description of one.
+- **Artifact links** for CI/CD changes — the CI build, the image, the published package:
+  a link to the thing the pipeline produced.
 
 ### Formal verification, when feasible
 
