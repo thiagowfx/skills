@@ -8,13 +8,17 @@ Usage:
 Each .md file in the input directory (sorted by name, so prefix with 01-, 02-, ...)
 becomes one chapter. The chapter title is the first H1 in the file, else the file name.
 Explicit files also work: `build_epub.py --title T --out b.epub intro.md part1.md`.
+
+Markdown is rendered with pandoc when it is on PATH (better tables, footnotes, smart
+punctuation); otherwise the script falls back to the python `markdown` package.
 """
 import argparse
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
-import markdown
 from ebooklib import epub
 
 CSS = b"""
@@ -27,6 +31,19 @@ th, td { border: 1px solid #999; padding: 0.3em 0.6em; }
 """
 
 MD_EXTENSIONS = ["fenced_code", "tables", "toc"]
+
+USE_PANDOC = shutil.which("pandoc") is not None
+
+
+def render_markdown(text: str) -> str:
+    if USE_PANDOC:
+        out = subprocess.run(
+            ["pandoc", "-f", "markdown", "-t", "html"],
+            input=text, capture_output=True, text=True, check=True,
+        )
+        return out.stdout
+    import markdown
+    return markdown.markdown(text, extensions=MD_EXTENSIONS)
 
 
 def chapter_title(path: Path, text: str) -> str:
@@ -74,7 +91,7 @@ def main() -> None:
     for i, f in enumerate(files, 1):
         text = f.read_text(encoding="utf-8")
         title = chapter_title(f, text)
-        html = markdown.markdown(text, extensions=MD_EXTENSIONS)
+        html = render_markdown(text)
         ch = epub.EpubHtml(title=title, file_name=f"ch{i:02d}.xhtml", lang="en")
         ch.content = f"<html><body>{html}</body></html>"
         ch.add_item(css)
@@ -88,7 +105,8 @@ def main() -> None:
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     epub.write_epub(str(args.out), book)
-    print(f"wrote {args.out} ({len(chapters)} chapters)")
+    renderer = "pandoc" if USE_PANDOC else "python-markdown"
+    print(f"wrote {args.out} ({len(chapters)} chapters, renderer: {renderer})")
 
 
 if __name__ == "__main__":

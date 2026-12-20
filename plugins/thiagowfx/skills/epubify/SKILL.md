@@ -32,8 +32,9 @@ is one `.epub` file plus the build script that produced it, so it can be regener
      --out <scratch>/book-title.epub <scratch>/chapters/
    ```
 
-   Do not require pandoc; it is often not installed. The script needs only `ebooklib`
-   and `markdown`, fetched by uv on the fly.
+   Pandoc is optional: the script uses it for markdown rendering when it is on PATH
+   (better tables and typography) and falls back to the python `markdown` package
+   otherwise. The build line above works in both cases — `uv` supplies the fallback.
 5. **Validate.** Check the EPUB structure before reporting:
 
    ```bash
@@ -67,6 +68,8 @@ is one `.epub` file plus the build script that produced it, so it can be regener
 - Inputs: markdown files and/or directories. Directories contribute their `*.md` files
   in sorted order — prefix with `01-`, `02-` to control chapter order.
 - Chapter title: first `#` H1 in the file, else the file name.
+- Markdown rendering: pandoc when installed, else the python `markdown` package
+  (fenced code, tables, TOC extensions). The renderer used is printed at the end.
 - `--title` (required), `--author`, `--out` (required), `--id` (optional EPUB
   identifier).
 - Includes a default stylesheet (serif body, shaded `pre`, bordered tables). Edit the
