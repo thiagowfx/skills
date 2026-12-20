@@ -1,6 +1,6 @@
 ---
-name: eli5
-description: Explain a technical finding, incident, root cause, or system in plain terms for a smart senior engineer or SRE who is unfamiliar with the specific domain or technology. Use whenever the user says "/eli5", "eli5", "explain this simply", "explain in simpler terms", "explain like I'm new to this", "explain for a non-expert", "break this down for me", or wants a domain-specific explanation translated for a capable outsider. Not "dumb it down": the reader is a typical Senior Big Tech Software Engineer / SRE — smart and capable, just new to this domain.
+name: elise
+description: Explain Like I'm a Senior Engineer — explain a technical finding, incident, root cause, or system in plain terms for a smart senior engineer or SRE who is unfamiliar with the specific domain or technology. Use whenever the user says "/elise", "elise", "/eli5", "eli5", "explain this simply", "explain in simpler terms", "explain like I'm new to this", "explain for a non-expert", "break this down for me", or wants a domain-specific explanation translated for a capable outsider. Not "dumb it down": the reader is a typical Senior Big Tech Software Engineer / SRE — smart and capable, just new to this domain.
 ---
 
 Explain this in simpler terms: $ARGUMENTS
@@ -40,7 +40,7 @@ If no target is given, re-explain the main technical result of the current sessi
   a point, but the plain mechanism must stand without it. Short sentences. One
   idea per sentence.
 - **Keep it short.** The goal is a fast read, not a full document. A typical
-  eli5 of an incident fits in one screen.
+  elise of an incident fits in one screen.
 
 ## Format
 
