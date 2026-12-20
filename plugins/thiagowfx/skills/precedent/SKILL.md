@@ -40,10 +40,10 @@ and drafts that went stale. Those carry the most useful signal — why it did no
    - **Code search and PRs**: GitHub (Enterprise) code search across orgs. Search
      merged PRs AND closed-unmerged PRs (`gh search prs --closed`). A closed-unmerged
      PR is a rejected attempt; read the review comments for the objection.
-   - **Design docs and ADRs**: Confluence, Notion, internal doc sites, ADR directories in
+   - **Design docs and ADRs**: Quip, Confluence, internal doc sites, ADR directories in
      repos. Include docs marked deprecated or superseded — they name what replaced
      them, and why.
-   - **Ticket trackers**: JIRA, Linear, GitHub issues. Search closed tickets too,
+   - **Ticket trackers**: Radar, JIRA, GitHub issues. Search closed tickets too,
      especially ones closed as wontfix or duplicate; they record why the idea was
      declined or where it already lives.
    - **Chat**: Slack threads in team and domain channels. Decisions that never reached

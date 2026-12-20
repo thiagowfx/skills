@@ -1,6 +1,6 @@
 ---
 name: extract-wisdom
-description: Extract knowledge from one or more sources (Google Docs, Confluence or Notion pages, wikis, Slack threads, web pages, files) into a target the user names (a docs tree, wiki, README, ADRs, another doc). Use when the user says "/extract-wisdom", "extract wisdom", "extract docs from X into Y", "migrate these docs", "move this doc into the repo docs", "capture this into the README/ADRs/wiki", or wants content moved between systems with reorganization, fact-checking, and full coverage. Unlike absorb (which writes to Obsidian), this writes wherever the user asks.
+description: Extract knowledge from one or more sources (Quip docs, wikis, Slack threads, web pages, files) into a target the user names (a docs tree, wiki, README, ADRs, another Quip). Use when the user says "/extract-wisdom", "extract wisdom", "extract docs from X into Y", "migrate these docs", "move this Quip into the repo docs", "capture this into the README/ADRs/wiki", or wants content moved between systems with reorganization, fact-checking, and full coverage. Unlike absorb (which writes to Obsidian), this writes wherever the user asks.
 argument-hint: "from [source(s)] to [target — docs tree, wiki, README, ADRs, ...]"
 ---
 
@@ -22,9 +22,8 @@ Pull the full content with the right tool for the source:
 - Session/conversation: extract the findings from the current conversation, as `absorb`
   Step 1 does. Use this when the source is what this session learned and the target is
   outside the vault.
-- Doc platforms (Google Docs, Confluence, Notion, Quip): the matching skill, MCP server,
-  or CLI. Use the spreadsheet export for spreadsheets. Follow links to attached or child
-  documents when their content belongs to the topic.
+- Quip: the `quip` skill / Quip MCP (`get_document`, `get_spreadsheet_data`). Follow links
+  to attached or child documents when their content belongs to the topic.
 - Internal web pages: the internal-fetch MCP or CLI configured in this environment (it
   handles SSO); standard web-fetch tools fail on internal hosts.
 - Slack: the Slack MCP (read the full thread, not just the parent message).

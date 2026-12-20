@@ -1,6 +1,6 @@
 ---
 name: incident
-description: Search past incidents, tickets, and chat threads for precedent of an issue before filing a new one or asking for support. Use whenever the user says "/incident", "has anyone seen this before", "search for precedent", "is this a known issue", "check if this was reported", "any past incidents like this", or has an error message, alert, or problem and wants to find existing reports of it first — in Slack threads, ticket trackers (JIRA, GitHub issues), incident platforms (PagerDuty, incident.io), or docs.
+description: Search past incidents, tickets, and chat threads for precedent of an issue before filing a new one or asking for support. Use whenever the user says "/incident", "has anyone seen this before", "search for precedent", "is this a known issue", "check if this was reported", "any past incidents like this", or has an error message, alert, or problem and wants to find existing reports of it first — in Slack threads, Radar, GitHub issues, incident platforms (PagerDuty, incident.io), or docs.
 ---
 
 Search for precedent of this issue: $ARGUMENTS
@@ -34,12 +34,12 @@ before?** Find every prior report that matches, and list them.
    - **Slack**: search support channels, team channels, and incident channels by the
      error string and the symptom sentence. Past threads often hold a workaround or a
      "known issue, see ticket X" reply.
-   - **Ticket trackers**: JIRA, GitHub issues, Linear — whatever this environment has.
+   - **Ticket trackers**: Radar, GitHub issues, JIRA — whatever this environment has.
      Search open and closed tickets. A closed ticket may hold the fix; an open ticket
      means the issue is already tracked.
    - **Incident platforms**: PagerDuty, Opsgenie, incident.io, status pages (past
      incidents, postmortems, outage records for the service).
-   - **Docs and wikis**: Confluence, Notion, internal doc search, runbooks, known-issue
+   - **Docs and wikis**: Quip, Confluence, internal doc search, runbooks, known-issue
      pages.
    - **Code**: grep the source for the error string. The code that emits it often names
      the failure mode and its handling.

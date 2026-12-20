@@ -1,6 +1,6 @@
 ---
 name: solve
-description: Relentlessly solve an issue, bug, ticket, or task end-to-end — find it, understand it, implement the fix, verify it, and land it. Use whenever the user says "/solve", "/implement", "solve this", "solve it" (with no further context), "fix this ticket", "work on this issue", "implement this task", "take care of this bug", or names a ticket (JIRA, Linear, GitHub issue) or pastes a problem and wants it actually done, not just investigated. With no arguments or no context, infers the ticket from the current branch name.
+description: Relentlessly solve an issue, bug, ticket, or task end-to-end — find it, understand it, implement the fix, verify it, and land it. Use whenever the user says "/solve", "/implement", "solve this", "solve it" (with no further context), "fix this ticket", "work on this issue", "implement this task", "take care of this bug", or names a ticket (radar, JIRA, GitHub issue) or pastes a problem and wants it actually done, not just investigated. With no arguments or no context, infers the ticket from the current branch name.
 ---
 
 Solve this: $ARGUMENTS
@@ -13,17 +13,17 @@ the one exception: always ask the user before applying them.
 
 ## Find the task
 
-If the user gave you a ticket, issue, or task (a JIRA key, a GitHub issue URL,
-a tracker link, a pasted description), use it directly.
+If the user gave you a ticket, issue, or task (a radar ID, a JIRA key, a GitHub issue
+URL, a pasted description), use it directly.
 
 If no task was given, look at the current branch name. Branch names often reference the
-underlying ticket: `user/jira-123`, `user/12345` (a numeric tracker ID),
+underlying ticket: `user/jira-123`, `user/190608981` (a radar ID),
 `user/gh-234`, `user/fix-ssh-config`. Extract the reference and fetch the ticket:
 
-- A JIRA-style key (`jira-123`, `ABC-123`) → look it up through the configured JIRA tool.
+- A bare number or `rdar://...` → look up the radar through the configured radar tool.
 - A GitHub issue (`gh-234`, `#234`, a URL) → `gh issue view` in the matching repo.
-- Anything else (a bare number, a tracker URL) → search the company ticket tracker
-  through whatever tool is configured (an MCP server, a CLI, an API).
+- Anything else → search the company ticket tracker through whatever tool is configured
+  (an MCP server, a CLI, an API).
 
 If you cannot resolve a task from the branch name, check the branch's PR body and commit
 messages next. If there is still no task, stop and ask the user what to solve.
