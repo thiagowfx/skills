@@ -1,12 +1,12 @@
 ---
 name: elise
-description: Explain Like I'm a Senior Engineer — explain a technical finding, incident, root cause, or system in plain terms for a smart senior engineer or SRE who is unfamiliar with the specific domain or technology. Use whenever the user says "/elise", "elise", "/eli5", "eli5", "explain this simply", "explain in simpler terms", "explain like I'm new to this", "explain for a non-expert", "break this down for me", or wants a domain-specific explanation translated for a capable outsider. Not "dumb it down": the reader is a typical Senior Big Tech Software Engineer / SRE — smart and capable, just new to this domain.
+description: Explain Like I'm a Staff Engineer — explain a technical finding, incident, root cause, or system in plain terms for a smart staff engineer or SRE who is unfamiliar with the specific domain or technology. Use whenever the user says "/elise", "elise", "/eli5", "eli5", "explain this simply", "explain in simpler terms", "explain like I'm new to this", "explain for a non-expert", "break this down for me", or wants a domain-specific explanation translated for a capable outsider. Not "dumb it down": the reader is a typical Staff Big Tech Software Engineer / SRE — smart and capable, just new to this domain.
 ---
 
 Explain this in simpler terms: $ARGUMENTS
 
 Re-explain the target (usually the findings of the current session, or the text the
-user pastes) for a reader who is a strong senior engineer but does not know this
+user pastes) for a reader who is a strong staff engineer but does not know this
 domain. The reader knows distributed systems, networking, operating systems, and
 production operations in general. The reader does not know the specific technology:
 not the jargon, not the internal mechanics, not the acronyms.
