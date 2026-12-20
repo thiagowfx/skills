@@ -83,6 +83,7 @@ flowchart TD
     evidence
     elise
     bloggify
+    epubify
     slackify
     absorb
     obsidianlint
@@ -135,6 +136,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, the branch's PR (CI status, review comments open and resolved), and the `PROMPT.md` queue when present. |
 | `dream` | Weekly consolidation of the Obsidian vault: absorb the sessions since the last dream, then merge duplicates, fix contradictions, and write one report. Started by hand or by the pi `dream` extension. |
 | `elise` | Explain Like I'm a Staff Engineer: re-explain a finding, root cause, or system in plain terms for a smart staff engineer or SRE who is new to the specific domain — setup first, mechanism as a numbered chain, jargon defined inline, one-sentence summary at the end. |
+| `epubify` | Package content as an EPUB e-book — session findings, a lesson, or markdown files — with a rebuildable build script. |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
 | `find-merged-prs` | List your recently merged PRs, grouped per day and then per repo. Counterpart to `find-ready-prs`. |
