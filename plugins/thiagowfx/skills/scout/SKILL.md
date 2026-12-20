@@ -51,8 +51,8 @@ Check each category:
   Google Drive, internal doc portals), often exposed as MCP servers.
 - **Chat** — Slack, Teams, or similar: channel history, threads, and search.
 - **Tickets and incidents** — issue trackers, bug databases, incident and postmortem records.
-- **Code** — local repos, `gh` / GitHub search, internal code search. Code and commit history show
-  what a system really does, not what a doc claims.
+- **Code** — local repos, `gh` / GitHub search, Sourcegraph or other code search. Code and commit
+  history show what a system really does, not what a doc claims.
 - **Personal notes** — Obsidian vaults, second-brain wikis, journals. Look for a vault path in the
   agent instructions or common locations; search it with `rg -i`. Step 0 already checked the
   vault for prior reports on this exact topic; this pass is for adjacent context — people,

@@ -41,8 +41,9 @@ before?** Find every prior report that matches, and list them.
      incidents, postmortems, outage records for the service).
    - **Docs and wikis**: Quip, Confluence, internal doc search, runbooks, known-issue
      pages.
-   - **Code**: grep the source for the error string. The code that emits it often names
-     the failure mode and its handling.
+   - **Code**: grep the source, or search across repos with Sourcegraph or GitHub code
+     search, for the error string. The code that emits it often names the failure mode
+     and its handling.
    - **Personal notes**: the Obsidian vault. The user may have hit this before.
 
 3. **Summarize each hit** in a few lines:

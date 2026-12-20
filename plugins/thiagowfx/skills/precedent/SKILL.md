@@ -37,9 +37,9 @@ and drafts that went stale. Those carry the most useful signal — why it did no
    - **Current repo and git history**: grep the tree; search history for past and
      deleted code (`git log -S`, `git log --grep=revert`). A reverted or removed
      implementation is a full precedent with a postmortem attached.
-   - **Code search and PRs**: GitHub (Enterprise) code search across orgs. Search
-     merged PRs AND closed-unmerged PRs (`gh search prs --closed`). A closed-unmerged
-     PR is a rejected attempt; read the review comments for the objection.
+   - **Code search and PRs**: GitHub (Enterprise) or Sourcegraph code search across
+     orgs. Search merged PRs AND closed-unmerged PRs (`gh search prs --closed`). A
+     closed-unmerged PR is a rejected attempt; read the review comments for the objection.
    - **Design docs and ADRs**: Quip, Confluence, internal doc sites, ADR directories in
      repos. Include docs marked deprecated or superseded — they name what replaced
      them, and why.
