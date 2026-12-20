@@ -39,7 +39,7 @@ with `id`, `topics`, `notes`; note paths are relative to the vault). Batch resul
   in the vault.
 - **Local only.** The dream works from what is already on this laptop: the vault, local
   files, and local git clones (`rg`, read, `git log`, `git show`). It never touches the
-  network or external services: no `brew`, `gh`, `curl`, `kubectl`, MCP tools, or web
+  network or external services: no `brew`, `gh`, `curl`, `spin`, MCP tools, or web
   fetch and search tools. When a fact needs one of those, mark it unverified and list it
   in the report as a proposal instead of verifying it.
 - File tools only (`rg`, read, edit, write). No git in the vault. No secrets, no pasted logs.
