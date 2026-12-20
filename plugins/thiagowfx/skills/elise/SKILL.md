@@ -17,11 +17,10 @@ If no target is given, re-explain the main technical result of the current sessi
 
 - **Respect the reader.** Do not dumb it down. Do not explain what a server, a
   deploy, a queue, or a replica is. Do explain the domain-specific mechanism:
-  what a dead tuple is, what an xmin horizon is, what a replication slot does.
+  the jargon, the internal state, the component interactions.
 - **Define each term once, inline, at first use.** Keep the domain term in quotes
-  or parentheses next to the plain-words meaning, e.g. `garbage ("dead tuples")`,
-  `a marker that says "don't clean anything newer than this point"`. The reader
-  should finish the text able to use the real terms.
+  or parentheses next to the plain-words meaning, e.g. `the plain words ("the
+  domain term")`. The reader should finish the text able to use the real terms.
 - **Setup first.** Open with the shape of the system in one short paragraph: what
   components exist and what each one does, in the plainest correct terms. Only
   then walk the failure.
