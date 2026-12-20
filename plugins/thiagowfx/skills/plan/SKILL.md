@@ -5,7 +5,7 @@ description: >-
   find the task, understand the problem, locate the change, and write a concrete, verifiable implementation plan.
   Use whenever the user says "/plan", "plan this", "plan it" (with no further context), "make a plan",
   "how would you fix this", "give me an implementation plan", "don't change anything yet",
-  or names a ticket (radar, JIRA, GitHub issue) or pastes a problem
+  or names a ticket (JIRA, Linear, GitHub issue) or pastes a problem
   and wants a plan, not the fix itself. Like /solve, but read-only: no file edits,
   no commits, no PRs, no system changes. With no arguments or no context,
   infers the ticket from the current branch name.
@@ -27,17 +27,17 @@ plan instead of running it.
 
 ## Find the task
 
-If the user gave you a ticket, issue, or task (a radar ID, a JIRA key, a GitHub issue
-URL, a pasted description), use it directly.
+If the user gave you a ticket, issue, or task (a JIRA key, a GitHub issue URL,
+a tracker link, a pasted description), use it directly.
 
 If no task was given, look at the current branch name. Branch names often reference the
-underlying ticket: `tperrotta/jira-123`, `tperrotta/190608981` (a radar ID),
-`thiagowfx/gh-234`, `user/fix-ssh-config`. Extract the reference and fetch the ticket:
+underlying ticket: `user/jira-123`, `user/12345` (a numeric tracker ID),
+`user/gh-234`, `user/fix-ssh-config`. Extract the reference and fetch the ticket:
 
-- A bare number or `rdar://...` → look up the radar through the configured radar tool.
+- A JIRA-style key (`jira-123`, `ABC-123`) → look it up through the configured JIRA tool.
 - A GitHub issue (`gh-234`, `#234`, a URL) → `gh issue view` in the matching repo.
-- Anything else → search the company ticket tracker through whatever tool is configured
-  (an MCP server, a CLI, an API).
+- Anything else (a bare number, a tracker URL) → search the company ticket tracker
+  through whatever tool is configured (an MCP server, a CLI, an API).
 
 If you cannot resolve a task from the branch name, check the branch's PR body and commit
 messages next. If there is still no task, stop and ask the user what to plan.

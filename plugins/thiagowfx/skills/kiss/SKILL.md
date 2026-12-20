@@ -1,6 +1,6 @@
 ---
 name: kiss
-description: Simplify code the KISS way — keep it simple, stupid. Cut the code in scope down to the simplest version that still works — delete dead code, collapse needless abstractions and one-implementation wrappers, remove speculative options, replace clever code with plain code. Runs inline, no agents, no ceremony. Use when the user says "kiss", "/kiss", "keep it simple", "simplify", "make this simpler", "simplify this", "this is over-engineered", "too clever", "do we need all this", or wants code cut down to its simplest working form. For a whole-codebase audit or a multi-agent sweep with a formal behavior-preservation review, defer to refine:code-cleanup or refine:simplify.
+description: Simplify code the KISS way — keep it simple, stupid. Cut the code in scope down to the simplest version that still works — delete dead code, collapse needless abstractions and one-implementation wrappers, remove speculative options, replace clever code with plain code. Runs inline, no agents, no ceremony. Use when the user says "kiss", "/kiss", "keep it simple", "simplify", "make this simpler", "simplify this", "this is over-engineered", "too clever", "do we need all this", or wants code cut down to its simplest working form. For a whole-codebase audit or a multi-agent sweep with a formal behavior-preservation review, defer to a dedicated code-cleanup or simplify skill when one is installed.
 ---
 
 KISS: keep it simple, stupid. Take the code in scope and cut it down to the simplest

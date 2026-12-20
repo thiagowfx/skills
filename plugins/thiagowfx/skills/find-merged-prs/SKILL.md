@@ -31,8 +31,8 @@ List the user's merged PRs over a recent time window, grouped by day and then by
    ## 2026-12-08
    - octo-org/web-app
      - [octo-org/web-app#250](url) — title
-   - octo-org/monorepo
-     - [octo-org/monorepo#98850](url) — title
+   - octo-org/infra
+     - [octo-org/infra#9885](url) — title
      - ...
    ```
 

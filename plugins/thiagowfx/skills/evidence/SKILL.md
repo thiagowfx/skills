@@ -20,7 +20,7 @@ To prove that a change or feature works by running it, use `verify` instead.
 - **Evidence must be reproducible.** A screenshot alone is not enough. Pair every
   image with the query, command, or URL that regenerates it, including time range
   and filters.
-- **Prefer durable links over pasted output.** Grafana/Datadog/Splunk URLs with the
+- **Prefer durable links over pasted output.** Grafana/Kibana/Datadog/Splunk URLs with the
   query and time range embedded, permalinks to log lines, commit SHAs, PR URLs,
   `file:line` references. Pasted output rots; a link lets the human re-check later.
 - **When no link exists, give the exact command.** Ready to paste: full flags, no
