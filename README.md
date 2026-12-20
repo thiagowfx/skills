@@ -81,6 +81,7 @@ flowchart TD
   subgraph Outputs
     standup
     evidence
+    eli5
     bloggify
     slackify
     absorb
@@ -133,6 +134,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `burn` | Delete the current worktree (when not the main one) and its branch once the work is done, then end the session. |
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, the branch's PR (CI status, review comments open and resolved), and the `PROMPT.md` queue when present. |
 | `dream` | Weekly consolidation of the Obsidian vault: absorb the sessions since the last dream, then merge duplicates, fix contradictions, and write one report. Started by hand or by the pi `dream` extension. |
+| `eli5` | Re-explain a finding, root cause, or system in plain terms for a smart senior engineer or SRE who is new to the specific domain: setup first, mechanism as a numbered chain, jargon defined inline, one-sentence summary at the end. |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
 | `find-merged-prs` | List your recently merged PRs, grouped per day and then per repo. Counterpart to `find-ready-prs`. |
