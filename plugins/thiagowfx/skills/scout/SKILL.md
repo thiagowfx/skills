@@ -47,7 +47,7 @@ servers, CLIs, and local paths that exist, and note which ones are absent or fai
 Check each category:
 
 - **Public web** — web search and fetch tools.
-- **Internal docs** — documentation search, wikis, and knowledge bases (Confluence, Notion, Quip,
+- **Internal docs** — documentation search, wikis, and knowledge bases (Confluence, Quip,
   Google Drive, internal doc portals), often exposed as MCP servers.
 - **Chat** — Slack, Teams, or similar: channel history, threads, and search.
 - **Tickets and incidents** — issue trackers, bug databases, incident and postmortem records.
