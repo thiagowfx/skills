@@ -90,5 +90,10 @@ checkout to switch from, so switch the main worktree itself to the default branc
 
 Report one short summary: the worktree path deleted (linked worktree) or kept (main
 worktree), the branch deleted (local always, remote when applicable), and the PR it
-belonged to — including "remote branch kept, PR stays open" when that applies. Then state
-that the session is done and the user can close it. Do not start new work afterwards.
+belonged to — including "remote branch kept, PR stays open" when that applies.
+
+Then end the session: call the `finish_and_exit` tool. It requests a graceful shutdown
+that runs once the agent goes idle, so the summary prints before pi exits. The tool
+comes from the quit extension in the thiagowfx-skills package. If the tool is not
+available, state that the session is done and the user can close it. Do not start new
+work afterwards.
