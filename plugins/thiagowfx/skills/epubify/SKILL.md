@@ -1,6 +1,6 @@
 ---
 name: epubify
-description: Turn content into an instructional EPUB e-book in the style of a good O'Reilly title — a preface, a running example, chapters that teach by doing, tested listings with real output, callouts, summaries, and exercises. Sources include session findings, a lesson or tutorial, a set of notes, markdown files, or any topic the user wants as a readable book. Use whenever the user says "epubify", "/epubify", "make an EPUB", "turn this into an e-book", "export this as EPUB", "write a book about", or wants durable long-form content packaged for an e-reader (Books, Kindle, and similar).
+description: Turn content into an instructional EPUB e-book in the style of a good O'Reilly title — a running example, chapters that teach by doing, tested listings with real output, callouts, summaries, and exercises. Sources include session findings, a lesson or tutorial, a set of notes, markdown files, or any topic the user wants as a readable book. Use whenever the user says "epubify", "/epubify", "make an EPUB", "turn this into an e-book", "export this as EPUB", "write a book about", or wants durable long-form content packaged for an e-reader (Books, Kindle, and similar).
 ---
 
 # epubify
@@ -22,6 +22,8 @@ on it. Every decision below follows from that difference.
      "debug", "design", not "understand".
    - *Prerequisites*: tools, versions, accounts, background knowledge.
 
+   These steer the writing. They do not become pages.
+
    If the user named files, read them. If the content is the session, gather what the
    session produced. If the topic is a codebase or system, read the actual sources
    first — do not write book content from memory when you can check. Ask about the
@@ -40,17 +42,18 @@ on it. Every decision below follows from that difference.
    context. A running example lets each chapter add one idea to something the reader
    already knows, instead of starting over with a toy.
 
-4. **Outline.** A preface, 4-10 chapters, and optional appendices. One learning
-   objective per chapter. Order by dependency: never use a concept before the chapter
-   that introduces it. The first chapter gets the reader to a working result fast
+4. **Outline.** 4-10 chapters, and appendices only when the book needs them. No
+   boilerplate front matter: no preface, no "who this book is for", no "conventions used
+   in this book". The book starts at chapter 1. When the reader must install something
+   first, chapter 1 does it as its first step. One learning objective per chapter.
+   Order by dependency: never use a concept before the chapter that introduces it. The first chapter gets the reader to a working result fast
    (the "hello world" moment); theory comes after the reader has something running.
    Confirm the outline only if the scope is ambiguous; otherwise proceed.
 
 5. **Write the chapters as markdown.** One file per chapter in a fresh scratch directory
-   (the session scratch directory, with a slug for the book): `00-preface.md`,
-   `01-slug.md`, `02-slug.md`, ..., `90-appendix-a-slug.md`. Each file starts with one
-   `#` H1 — that becomes the chapter title. Follow the chapter anatomy and the
-   conventions below.
+   (the session scratch directory, with a slug for the book): `01-slug.md`,
+   `02-slug.md`, ..., `90-appendix-a-slug.md`. Each file starts with one `#` H1 — that
+   becomes the chapter title. Follow the chapter anatomy and the style rules below.
 
 6. **Test every listing.** Run each command and code sample this session, where it is
    safe to run, and paste the real output. Fix the prose when the output disagrees with
@@ -93,24 +96,12 @@ on it. Every decision below follows from that difference.
    list, and the exact command to rebuild it. Keep the chapter markdown and the build
    command in the scratch directory so the user can tweak a chapter and rebuild.
 
-## The preface
-
-The preface sets the contract with the reader. Use these sections, in this order:
-
-- **Who This Book Is For** — the reader from step 1, and who should read something else.
-- **What You Will Learn** — the promise, then one line per chapter.
-- **What You Need** — prerequisites, and the tool versions you tested against.
-- **Conventions Used in This Book** — the typographic conventions below, and one
-  example of each callout kind the book uses.
-- **Using the Code Examples** — where the running example lives, how to get it, and
-  how to run it.
-
 ## Chapter anatomy
 
 Each chapter follows the same pattern, so the reader always knows where they are:
 
-1. **Opening.** One or two paragraphs: what this chapter covers, why it matters, and
-   what the reader can do at the end. Link it to the previous chapter in one sentence.
+1. **Opening.** A few sentences: the problem this chapter solves. No roadmap of the
+   sections, no recap of the previous chapter.
 2. **Body.** Short sections (`##`), each one idea. In each section: motivate the
    problem, show the listing, show its real output, then explain it. Show, then tell —
    the reader sees the thing work before the explanation.
@@ -119,7 +110,6 @@ Each chapter follows the same pattern, so the reader always knows where they are
 4. **Exercises** (tutorials and guides). A `## Exercises` section with 2-4 tasks that
    apply the chapter to a variation of the running example. Put the answers in an
    appendix, not after the questions.
-5. **Bridge.** One sentence that points to the next chapter and why it comes next.
 
 For a cookbook, each recipe is a `##` section with four `###` subsections: **Problem**
 (one or two sentences, in the reader's words), **Solution** (the listing), **Discussion**
@@ -137,7 +127,7 @@ For a cookbook, each recipe is a `##` section with four `###` subsections: **Pro
 - Name the file at the top of each listing that belongs in a file, in a comment
   (`# app/config.yaml`), so the reader knows where it goes.
 
-## Conventions
+## Style
 
 - *Italic* for a new term at its first use, with its definition in the same sentence.
   Add each such term to a glossary appendix when the book has more than a handful.
@@ -185,7 +175,7 @@ Add appendices when they help, as their own chapter files at the end:
 ## build_epub.py interface
 
 - Inputs: markdown files and/or directories. Directories contribute their `*.md` files
-  in sorted order — prefix with `00-`, `01-`, `02-` to control chapter order.
+  in sorted order — prefix with `01-`, `02-` to control chapter order.
 - Chapter title: first `#` H1 in the file, else the file name.
 - Markdown rendering: pandoc when installed, else the python `markdown` package
   (fenced code, tables, TOC extensions). The renderer used is printed at the end.
