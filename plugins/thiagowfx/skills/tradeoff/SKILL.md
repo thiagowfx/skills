@@ -72,6 +72,16 @@ read-only command. State the source of each material claim (checked vs memory).
 Unverifiable claims are unknowns, and unknowns go in the open questions, not in the
 pros column.
 
+Resolve unknowns in advance. Before you write an open question, ask: can I answer it
+myself with a read-only check? Typical checks: measure a duration or size from logs,
+build history or metrics; read the config, lockfile, or changelog; count usages in the
+code; look up a price, limit, or version. If yes, run the check and move the answer
+into the analysis, with its source. Do this especially for the unknown that would flip
+the recommendation. Leave a question open only when it needs the user's judgment or
+intent, or when the check is mutating, costly, or out of reach. For an unknown you
+could not check, say what blocked the check, and give the exact command or query the
+user can run.
+
 ## 5. Recommend
 
 Pick one option. "It depends" is not a recommendation; pick under the stated criteria,
@@ -106,7 +116,9 @@ The 1-3 risks that survive the recommendation, one line each, with a mitigation 
 
 ### Open questions
 
-Unknowns the user must resolve. Each one is a question, not a guess.
+Unknowns the user must resolve. Each one is a question, not a guess. Only questions
+that survived section 4: a question you could have answered with a read-only check does
+not belong here.
 ```
 
 Keep the recommendation block to four lines or fewer. A reader who stops there must
