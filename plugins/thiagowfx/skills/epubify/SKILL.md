@@ -44,11 +44,20 @@ on it. Every decision below follows from that difference.
 
 4. **Outline.** 4-10 chapters, and appendices only when the book needs them. No
    boilerplate front matter: no preface, no "who this book is for", no "conventions used
-   in this book". The book starts at chapter 1. When the reader must install something
-   first, chapter 1 does it as its first step. One learning objective per chapter.
-   Order by dependency: never use a concept before the chapter that introduces it. The first chapter gets the reader to a working result fast
-   (the "hello world" moment); theory comes after the reader has something running.
-   Confirm the outline only if the scope is ambiguous; otherwise proceed.
+   in this book". One learning objective per chapter. Order by dependency: never use a
+   concept before the chapter that introduces it. Confirm the outline only if the scope
+   is ambiguous; otherwise proceed.
+
+   The book can open with a short context chapter (`01-context.md`) for a reader from
+   an adjacent field, for example a developer who reads an SRE book, or an SRE from
+   another team. It answers what the system or domain is, what problem it solves, where
+   it sits among the things the reader already knows, and the handful of terms the rest
+   of the book uses. Plain prose and one diagram, no listings, a few pages at most. Skip
+   it when every likely reader already knows the domain.
+
+   The first hands-on chapter gets the reader to a working result fast (the "hello
+   world" moment). When the reader must install something first, that chapter does it
+   as its first step. Deeper theory comes after the reader has something running.
 
 5. **Write the chapters as markdown.** One file per chapter in a fresh scratch directory
    (the session scratch directory, with a slug for the book): `01-slug.md`,
@@ -98,7 +107,8 @@ on it. Every decision below follows from that difference.
 
 ## Chapter anatomy
 
-Each chapter follows the same pattern, so the reader always knows where they are:
+Each hands-on chapter follows the same pattern, so the reader always knows where they
+are. The context chapter is the exception: no listings, no exercises.
 
 1. **Opening.** A few sentences: the problem this chapter solves. No roadmap of the
    sections, no recap of the previous chapter.
