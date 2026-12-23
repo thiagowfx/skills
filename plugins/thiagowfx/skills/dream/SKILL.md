@@ -25,8 +25,10 @@ with `id`, `topics`, `notes`; note paths are relative to the vault). Batch resul
 
 ## Rules for every mode
 
-- **Unattended.** Nobody answers questions. Never wait for approval. Whatever `obsidianlint`
-  says to "propose, then wait" goes into the report as a proposal and is not applied.
+- **Unattended and autonomous.** Nobody answers questions. Never wait for approval.
+  Apply every change, including the ones `obsidianlint` says to "propose, then wait":
+  the vault is git-backed, so a wrong call is recoverable with `git`. Record each
+  judgment call in the report.
 - **One vault.** In the extension modes the vault is `vault` in `plan.json`. Read and write
   only there, even when other instructions name another vault path.
 - **No session note.** The dream report is the record of the run. This overrides the
@@ -41,7 +43,7 @@ with `id`, `topics`, `notes`; note paths are relative to the vault). Batch resul
   files, and local git clones (`rg`, read, `git log`, `git show`). It never touches the
   network or external services: no `brew`, `gh`, `curl`, `spin`, MCP tools, or web
   fetch and search tools. When a fact needs one of those, mark it unverified and list it
-  in the report as a proposal instead of verifying it.
+  in the report instead of verifying it.
 - File tools only (`rg`, read, edit, write). No git in the vault. No secrets, no pasted logs.
 
 ## Step 1 — Locate the vault and the window (manual mode)
@@ -78,8 +80,8 @@ Most groups are already up to date, because sessions file their own findings. Th
 nothing and say so in one line.
 
 End with a compact result: per topic, each changed path with one line, each contradiction
-(note, old claim, new claim, fixed or open), and each proposal. In batch mode this reply is
-the batch result.
+(note, old claim, new claim, fixed or open), and each unverified item. In batch mode this
+reply is the batch result.
 
 ## Step 4 — Consolidate
 
@@ -87,7 +89,9 @@ Scope: the notes the batches changed (from the batch results) plus the topics th
 sessions in the window.
 
 1. Run the `obsidianlint` mechanical checks (`../obsidianlint/lint.py`) over the vault.
-2. Apply what `obsidianlint` Step 4 applies directly.
+2. Apply the `obsidianlint` Step 4 fixes: the direct ones, and the judgment ones too
+   (merge duplicates, flip `status`, resolve a contradiction you verified against the
+   source).
 3. Run the `obsidianlint` judgment checks on the scope: contradictions, superseded claims,
    duplicates, status, missing pages.
 4. For scoped topics past `stale_after`, re-verify a fact when the check is cheap and
@@ -96,9 +100,9 @@ sessions in the window.
    and mark candidate pairs: names that share a token, two topics that link the same
    sessions, systems, or area, or a topic that duplicates its area note. Read each
    candidate pair and judge: same thing, or distinct. For two notes about the same thing,
-   write a merge proposal in the report: the note that survives, the content that moves
-   into it, the wikilinks to repoint. A merge loses information, so propose it; never
-   apply it here.
+   merge them: keep the better-developed note, fold the content of the other into it
+   (sessions list, open items, key decisions, facts), repoint the wikilinks, delete the
+   folded note, and record the merge in the report.
 
 ## Step 5 — Write the report
 
@@ -115,8 +119,9 @@ Sections:
 - **Window** — since when, how many session notes, how many batches.
 - **Changes** — table: note, change.
 - **Contradictions** — note, old claim, new claim, fixed or open.
-- **Proposals** — table of changes that need approval: action, note, reason. The merge
-  proposals of Step 4 go here.
+- **Judgment calls** — the applied changes a human may want to review first: merges (the
+  note kept, the note folded, the links repointed), status flips, contradictions resolved
+  without a source check. `git` reverts them.
 - **Errors** — failed batches (non-zero exit or an error in the log), notes not processed.
 - **Lint** — check, count before, count after.
 
