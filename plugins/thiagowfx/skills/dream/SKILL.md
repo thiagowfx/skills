@@ -92,6 +92,13 @@ sessions in the window.
    duplicates, status, missing pages.
 4. For scoped topics past `stale_after`, re-verify a fact when the check is cheap and
    read-only (read a file, run a read-only command). List the rest in the report.
+5. Consolidate related pages, over every topic (not only the scope). List the topic names
+   and mark candidate pairs: names that share a token, two topics that link the same
+   sessions, systems, or area, or a topic that duplicates its area note. Read each
+   candidate pair and judge: same thing, or distinct. For two notes about the same thing,
+   write a merge proposal in the report: the note that survives, the content that moves
+   into it, the wikilinks to repoint. A merge loses information, so propose it; never
+   apply it here.
 
 ## Step 5 — Write the report
 
@@ -108,7 +115,8 @@ Sections:
 - **Window** — since when, how many session notes, how many batches.
 - **Changes** — table: note, change.
 - **Contradictions** — note, old claim, new claim, fixed or open.
-- **Proposals** — table of changes that need approval: action, note, reason.
+- **Proposals** — table of changes that need approval: action, note, reason. The merge
+  proposals of Step 4 go here.
 - **Errors** — failed batches (non-zero exit or an error in the log), notes not processed.
 - **Lint** — check, count before, count after.
 
