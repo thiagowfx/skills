@@ -131,9 +131,9 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 
 ## Skills
 
+<!-- keep-sorted start skip_lines=2 -->
 | Skill | Description |
 | --- | --- |
-<!-- keep-sorted start -->
 | `absorb` | Gather session findings into the Obsidian second brain, each in its proper place. |
 | `address-pr-comments` | Fetch PR review comments and resolve them via code fixes or thread replies. |
 | `apkbuild` | Scaffold and iterate on an Alpine Linux APKBUILD for a new aport. |
