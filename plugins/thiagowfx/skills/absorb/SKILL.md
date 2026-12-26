@@ -25,6 +25,13 @@ Skip chit-chat, failed attempts that taught nothing, and anything already record
 A finding that *contradicts* the vault is not "already recorded": it is the most valuable kind
 (see Step 3).
 
+## Step 1b — Nothing to absorb
+
+When Step 1 finds nothing worth persisting (no checked facts, no decisions, no reusable
+commands), do not write filler to the vault. Say so in one line, then suggest `scout`:
+the session may be thin because the question deserves real research. Name the topic the
+session circled around, so the user can run `/scout <topic>` directly.
+
 ## Step 2 — Map each finding to its proper place
 
 1. Locate the vault. Prefer the `obsidian` CLI (`obsidian vault` / default vault). Fall back to the vault path from the user's global agent instructions, then to asking the user.
