@@ -104,6 +104,8 @@ on it. Every decision below follows from that difference.
 9. **Report.** State the EPUB path, the reader and promise from step 1, the chapter
    list, and the exact command to rebuild it. Keep the chapter markdown and the build
    command in the scratch directory so the user can tweak a chapter and rebuild.
+   End the reply with the absolute EPUB filepath on its own line, so it can be copied
+   or piped without parsing the report.
 
 ## Chapter anatomy
 
