@@ -52,7 +52,7 @@ Redact sensitive information, including API keys, passwords, and personally iden
 
 ## Output
 
-1. Save the document in the user's tries directory, following the tries layout: `~/Workspace/tries-ai/YYYY-MM-DD-handoff-<slug>/handoff.md`.
+1. Save the document in the user's tries directory, following the tries layout: `~/tries/ai/YYYY-MM-DD-handoff-<slug>/handoff.md`.
    The slug is a short lowercase description of the work (for example `fix-ssh-config`), inferred from the conversation or the user's arguments.
    Create the folder when it does not exist. When the folder already exists, extend the slug so it stays unique.
    Never save it in the current workspace: the file exists so the user can run `pbcopy < file` instead of selecting the code block with the mouse.

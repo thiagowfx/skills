@@ -166,7 +166,7 @@ were not available in this session.>
   that applies:
   1. The destination the user named.
   2. A tries directory, if one exists. Use the one that the agent instructions name. Otherwise
-     check `~/Workspace/tries-ai`, then `~/Workspace/tries`. Do not create a tries directory that
+     check `~/tries/ai`, then `~/tries/me`. Do not create a tries directory that
      does not exist. Create `<tries>/<YYYY-MM-DD>-scout-<slug>/` and save the report there as
      `report.md`.
   3. If no tries directory exists, the OS temporary directory, as
