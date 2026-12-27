@@ -94,13 +94,8 @@ one, say which source and why in the reply.
    - Otherwise insert the bullets with a targeted file edit, directly under
      the `# Stand-up` heading, deleting the template placeholder line when
      present. Do not use `obsidian append heading=`: it lands at the end of
-     the section, past `## Next day` and the `- - -` separator, and the
+     the section, past the `- - -` separator, and the
      CLI has no section-scoped insert.
-   - Seed `## Next day` in the same edit: when it still holds only the
-     template placeholder, replace the placeholder with the Next items as
-     `*` bullets (one per item, no nesting). These are the candidates for
-     tomorrow's standup. Same duplicate guard as `# Stand-up`: when the
-     user already wrote content there, leave it alone.
    - Format = the note's house style: nested bullets, never a flat list.
      One parent bullet per theme, the theme's items as child bullets
      indented one tab under it, `*` markers throughout (the Daily
