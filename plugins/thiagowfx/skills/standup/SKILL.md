@@ -7,7 +7,7 @@ Build a short standup-ready summary of the user's recent work.
 
 ## Sources (in priority order)
 
-1. **Obsidian agent journal** (primary, always available): session notes under
+1. **Obsidian agent journal** (primary): session notes under
    `98 agents/sessions/YYYY-MM/` inside the user's Obsidian vault. Locate the
    vault first, e.g. `find ~/Documents -maxdepth 2 -type d -name '98 agents'`.
    Each note has an `## Outcome` section with what shipped (commits, PRs,
@@ -77,7 +77,8 @@ one, say which source and why in the reply.
    Note the state when it matters for standup: merged, open, in review.
 7. End with a **Next:** line: pending reviews, drafts to land, open questions.
 8. **Write to the daily note** (default; skip when the user asks for chat
-   only):
+   only, or when no vault is found — print the summary in chat and say the
+   write was skipped because there is no vault):
    - Target note date = covered date + 1 day — the day the standup is given.
      An evening run targets tomorrow's note, a morning run targets today's.
      macOS: `date -v+1d -j -f %Y-%m-%d <covered> +%Y-%m-%d`.
