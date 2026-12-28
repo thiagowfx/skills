@@ -1,6 +1,6 @@
 ---
 name: kiss
-description: Simplify code the KISS way — keep it simple, stupid. Cut the code in scope down to the simplest version that still works — delete dead code, collapse needless abstractions and one-implementation wrappers, remove speculative options, replace clever code with plain code. Runs inline, no agents, no ceremony. Use when the user says "kiss", "/kiss", "keep it simple", "simplify", "make this simpler", "simplify this", "this is over-engineered", "too clever", "do we need all this", or wants code cut down to its simplest working form. For a whole-codebase audit or a multi-agent sweep with a formal behavior-preservation review, defer to a dedicated code-cleanup or simplify skill when one is installed.
+description: Simplify code the KISS way — keep it simple, stupid. Cut the code in scope down to the simplest version that still works — delete dead code, collapse needless abstractions and one-implementation wrappers, remove speculative options, replace clever code with plain code. Runs inline, no agents, no ceremony. With no arguments, the scope is the entire codebase. Use when the user says "kiss", "/kiss", "keep it simple", "simplify", "make this simpler", "simplify this", "this is over-engineered", "too clever", "do we need all this", or wants code cut down to its simplest working form.
 ---
 
 KISS: keep it simple, stupid. Take the code in scope and cut it down to the simplest
@@ -9,9 +9,8 @@ clever one, and fewer concepts over more.
 
 ## Scope
 
-Default to the current diff: `git diff --name-only` plus staged changes. When the user
-names files, functions, or a directory, use that instead. Never widen the scope on your
-own — a broad sweep is a different skill.
+No arguments: the scope is the entire codebase. When the user names files, functions, or
+a directory, use that instead. Never widen the scope on your own beyond that.
 
 ## Process
 

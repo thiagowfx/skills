@@ -152,7 +152,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
 | `incident` | Search Slack threads, ticket trackers, incident platforms, and docs for precedent of an issue before filing a new one or asking for support. |
 | `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
-| `kiss` | Simplify code the KISS way: cut the current diff (or a named scope) down to the simplest version that still works — dead code, needless abstractions, speculative options, clever code made plain. Inline, no agents. |
+| `kiss` | Simplify code the KISS way: cut the code in scope (the whole codebase by default, or a named scope) down to the simplest version that still works — dead code, needless abstractions, speculative options, clever code made plain. Inline, no agents. |
 | `obsidianlint` | Health-check the Obsidian vault: broken links, orphans, template drift, stale topics, contradictions; fix what is safe, propose the rest. |
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
