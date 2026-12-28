@@ -157,6 +157,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |
 | `pr-pass` | Push, wait for CI, fix failures, loop until all checks pass. |
 | `precedent` | Search for prior art of a change or approach before building it — shipped work, reverted merges, rejected PRs, never-built designs, and stale drafts, with the reason each ended the way it did. |
+| `reorient` | Recap the remaining steps of an in-progress multi-step plan, skipping completed steps. Counterpart to `stepwise`. |
 | `review` | High-signal PR review: design, security, privacy, ergonomics, consistency, tests; strict on verification evidence. Audits evidence; hands proof-by-running to `verify`. |
 | `safe` | Deep go/no-go assessment of whether a PR or branch is safe to merge — downtime, alert noise, blast radius, rollback, and no-op detection. |
 | `scout` | Deep research across web, internal docs, chat, code, and notes; write a cited report for a decision or a one-pager. |
