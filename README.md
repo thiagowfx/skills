@@ -141,17 +141,17 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `burn` | Delete the current worktree (when not the main one) and its branch once the work is done, then end the session. |
 | `catchup` | Refresh context on the current checkout — staging area, branch commits, the branch's PR (CI status, review comments open and resolved), and the `PROMPT.md` queue when present. |
 | `dream` | Weekly consolidation of the Obsidian vault: absorb the sessions since the last dream, then merge duplicates, fix contradictions, and write one report. Started by hand or by the pi `dream` extension. |
-| `elise` | Explain Like I'm a Staff Engineer: re-explain a finding, root cause, or system in plain terms for a smart staff engineer or SRE who is new to the specific domain — setup first, mechanism as a numbered chain, jargon defined inline, one-sentence summary at the end. |
-| `epubify` | Write an instructional, O'Reilly-style EPUB e-book — running example, tested listings, callouts, exercises — from session findings, a lesson, or markdown files, with a rebuildable build script. |
+| `elise` | Explain Like I'm a Staff Engineer: re-explain a finding, root cause, or system (the session's main result by default) in plain terms for a smart staff engineer new to the domain — setup first, mechanism as a numbered chain, jargon defined inline, one-sentence summary at the end. |
+| `epubify` | Write an instructional, O'Reilly-style EPUB e-book — running example, tested listings, callouts, exercises — from session findings (the default source), a lesson, or markdown files, with a rebuildable build script. |
 | `evidence` | Materialize claims into verifiable evidence — log/dashboard links, graphs, screenshots, exact commands — so a human can verify each one. |
 | `extract-wisdom` | Extract knowledge from sources (Quip, wikis, Slack, web) into a named target (docs tree, wiki, README, ADRs), reorganized and fact-checked, with full coverage. |
 | `find-merged-prs` | List your recently merged PRs, grouped per day and then per repo. Counterpart to `find-ready-prs`. |
 | `find-ready-prs` | Find your open PRs that are ready to merge (approved, green, no conflicts) or that need your action (changes requested, review feedback) without merging them. |
-| `gha` | Analyze GitHub Actions failures and identify root causes. |
+| `gha` | Analyze a GitHub Actions failure and identify the root cause — the latest failed run on the current branch when no URL is given. |
 | `grill-me` | Interview you relentlessly about a plan or design until shared understanding. |
 | `handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
 | `incident` | Search Slack threads, ticket trackers, incident platforms, and docs for precedent of an issue before filing a new one or asking for support. |
-| `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context) until a verified root cause, with an honest confidence assessment. |
+| `investigate` | Relentlessly investigate a production/software/config issue (logs, metrics, traces, vague context; the session's problem context by default) until a verified root cause, with an honest confidence assessment. |
 | `kiss` | Simplify code the KISS way: cut the code in scope (the whole codebase by default, or a named scope) down to the simplest version that still works — dead code, needless abstractions, speculative options, clever code made plain. Inline, no agents. |
 | `obsidianlint` | Health-check the Obsidian vault: broken links, orphans, template drift, stale topics, contradictions; fix what is safe, propose the rest. |
 | `plan` | Design the fix for an issue or ticket without changing anything: find it (from the branch name if not given), diagnose, and write a concrete, verifiable plan. Read-only counterpart to `solve`. |

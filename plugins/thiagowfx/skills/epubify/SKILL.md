@@ -1,6 +1,6 @@
 ---
 name: epubify
-description: Turn content into an instructional EPUB e-book in the style of a good O'Reilly title — a running example, chapters that teach by doing, tested listings with real output, callouts, summaries, and exercises. Sources include session findings, a lesson or tutorial, a set of notes, markdown files, or any topic the user wants as a readable book. Use whenever the user says "epubify", "/epubify", "make an EPUB", "turn this into an e-book", "export this as EPUB", "write a book about", or wants durable long-form content packaged for an e-reader (Books, Kindle, and similar).
+description: Turn content into an instructional EPUB e-book in the style of a good O'Reilly title — a running example, chapters that teach by doing, tested listings with real output, callouts, summaries, and exercises. Sources include session findings, a lesson or tutorial, a set of notes, markdown files, or any topic the user wants as a readable book. Use whenever the user says "epubify", "/epubify", "make an EPUB", "turn this into an e-book", "export this as EPUB", "write a book about", or wants durable long-form content packaged for an e-reader (Books, Kindle, and similar). With no arguments, the source is the current session's findings.
 ---
 
 # epubify
@@ -8,7 +8,8 @@ description: Turn content into an instructional EPUB e-book in the style of a go
 Write and package an instructional e-book. The model is a good O'Reilly title: it knows
 who it is for, teaches by doing, and leaves the reader able to do something they could
 not do before. The input is whatever the user names: the current session's findings, a
-topic they describe, or existing markdown/text files. The output is one `.epub` file,
+topic they describe, or existing markdown/text files. No arguments: the source is the
+current session's findings. The output is one `.epub` file,
 plus the chapter markdown and the build command that produced it, so it can be rebuilt.
 
 A book is not a report. A report says what is true. A book makes the reader able to act

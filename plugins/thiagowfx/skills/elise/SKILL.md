@@ -1,6 +1,6 @@
 ---
 name: elise
-description: Explain Like I'm a Staff Engineer — explain a technical finding, incident, root cause, or system in plain terms for a smart staff engineer or SRE who is unfamiliar with the specific domain or technology. Use whenever the user says "/elise", "elise", "/eli5", "eli5", "explain this simply", "explain in simpler terms", "explain like I'm new to this", "explain for a non-expert", "break this down for me", or wants a domain-specific explanation translated for a capable outsider. Not "dumb it down": the reader is a typical Staff Big Tech Software Engineer / SRE — smart and capable, just new to this domain.
+description: Explain Like I'm a Staff Engineer — explain a technical finding, incident, root cause, or system in plain terms for a smart staff engineer or SRE who is unfamiliar with the specific domain or technology. Use whenever the user says "/elise", "elise", "/eli5", "eli5", "explain this simply", "explain in simpler terms", "explain like I'm new to this", "explain for a non-expert", "break this down for me", or wants a domain-specific explanation translated for a capable outsider. Not "dumb it down": the reader is a typical Staff Big Tech Software Engineer / SRE — smart and capable, just new to this domain. With no arguments, explains the main technical result of the current session.
 ---
 
 Explain this in simpler terms: $ARGUMENTS

@@ -1,10 +1,15 @@
 ---
 name: gha
-description: Analyze a GitHub Actions failure and identify the root cause. Use whenever the user pastes a GitHub Actions run URL, says "/gha", asks "why did CI fail", "what broke the build", "this workflow is failing", "which commit broke CI", or wants a failing Actions run investigated — even without the word "GitHub Actions".
-argument-hint: "url"
+description: Analyze a GitHub Actions failure and identify the root cause. Use whenever the user pastes a GitHub Actions run URL, says "/gha", asks "why did CI fail", "what broke the build", "this workflow is failing", "which commit broke CI", or wants a failing Actions run investigated — even without the word "GitHub Actions". With no URL, analyzes the most recent failed run on the current branch, falling back to the current branch PR's failing checks.
+argument-hint: "url (default: latest failed run on the current branch)"
 ---
 
 Investigate this GitHub Actions URL: $ARGUMENTS
+
+If $ARGUMENTS is empty, pick the run yourself: take the most recent failed run on the
+current branch (`gh run list --branch "$(git branch --show-current)" --status failure
+--limit 1`). When there is none, fall back to the failing checks of the current branch's
+PR (`gh pr checks`). Say which run you picked.
 
 Use the gh CLI to analyze this workflow run. Your investigation should:
 

@@ -1,9 +1,12 @@
 ---
 name: investigate
-description: Relentlessly investigate a production, software, or configuration issue until a verified root cause is found. Use whenever the user says "/investigate", "troubleshoot", "investigate this", "why is this broken", "debug this issue", "root cause this", or pastes vague problem context — a Slack copy-paste, a screenshot, a dashboard graph, log lines, metrics, an error message, or a stack trace — and wants to know what actually happened.
+description: Relentlessly investigate a production, software, or configuration issue until a verified root cause is found. Use whenever the user says "/investigate", "troubleshoot", "investigate this", "why is this broken", "debug this issue", "root cause this", or pastes vague problem context — a Slack copy-paste, a screenshot, a dashboard graph, log lines, metrics, an error message, or a stack trace — and wants to know what actually happened. With no arguments, investigates the problem context already in the session (pasted logs, screenshots, alerts, error messages).
 ---
 
 Investigate this issue: $ARGUMENTS
+
+If $ARGUMENTS is empty, use the problem context already in the session: the pasted log,
+screenshot, alert, or error message the user brought.
 
 You are given a production, software, or configuration problem, often with vague and
 incomplete context: a Slack message, a screenshot, a monitoring dashboard, log lines,
