@@ -27,6 +27,8 @@ Run inline. No agents, no workflows, no snapshots.
    - Cleverness: dense one-liners, nested ternaries, and abstraction puzzles that a plain
      loop or `if` says better.
    - Duplication worth a helper — only when the same logic appears three times or more.
+   - Noise comments: comments that repeat the code or are no longer true. Keep the ones
+     that explain why. For a full comment purge, use `uncomment`.
 3. Apply the cuts. Keep each change small and behavior-preserving, and follow the
    codebase's own conventions.
 
