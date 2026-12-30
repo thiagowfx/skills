@@ -1,6 +1,6 @@
 ---
 name: uncomment
-description: Purge code comments that do not earn their place, and stop new ones from coming back. Classifies every comment in scope (tautology, stale, excuse, decision record, keep), deletes or moves each one, and estimates the lines shed. With no arguments, the scope is the entire codebase. Use when the user says "uncomment", "/uncomment", "delete comments", "/delete-comment", "comment purge", "clean up the comments", "too many comments", or "comments considered harmful".
+description: Purge code comments that do not earn their place. Classifies every comment in scope (tautology, stale, excuse, decision record, keep), deletes or moves each one, and estimates the lines shed. With no arguments, the scope is the entire codebase. Use when the user says "uncomment", "/uncomment", "delete comments", "/delete-comment", "comment purge", "clean up the comments", "too many comments", or "comments considered harmful".
 argument-hint: "[files or directory]"
 ---
 
@@ -23,13 +23,13 @@ Read the code around each comment before you judge it. Each comment gets one cat
 | Decision record | Explains an important, non-obvious design choice | Move to an ADR, then delete |
 | Keep | Local invariant, warning, or why-not that the reader needs at that line | Keep, shortened to one line when possible |
 
-Never delete:
+Always keep:
 
 - shebangs, license headers, and encoding lines
 - tool directives (`shellcheck`, `noqa`, `nolint`, `//go:build`, `# type:`, and the like)
 - public API documentation that tooling or callers read
 
-Call a comment stale only after you check the code. When in doubt, keep it.
+Check the code before calling a comment stale. When in doubt, keep it.
 
 ## 2. Act
 
@@ -38,24 +38,14 @@ Call a comment stale only after you check the code. When in doubt, keep it.
   convention. Until the issue exists, leave the comment in place.
 - Decision records: follow the repo's ADR layout, or use `docs/adr/NNNN-title.md`. One ADR
   per decision, not per comment.
-- Change comments only. Fix no hacks in this pass.
+- Change comments only; leave the code as it is.
 
-## 3. Ratchet
+## 3. Verify
 
-Not every comment has to go in one change. A lint rule can stop the count from rising,
-but never write a new script or a baseline file for it (rejected in practice; it rots
-and adds a second source of truth). Only add a ratchet when the user asks for one and
-it lives entirely in the repo's existing linter config, allowing the "never delete"
-list above plus TODOs that link an issue. Show that the rule works: add a comment,
-watch it fail, remove it.
-
-## 4. Verify
-
-- Read the diff: only comments, ADRs, and the lint rule (when the user approved one)
-  changed.
+- Read the diff: only comments and ADRs changed.
 - Run the tests and linters.
 
-## 5. Report
+## 4. Report
 
 - Comments per category, and what happened to each category.
 - Lines shed in this change.

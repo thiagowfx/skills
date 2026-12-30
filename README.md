@@ -165,7 +165,7 @@ Solid arrows are the main chain; dotted arrows are side inputs. `apkbuild` stand
 | `stepwise` | Execute a task step by step, one step per turn, with a success check per step and the user confirming each step before the next. |
 | `teach` | Teach a topic Socratically, one small step per turn, checking understanding before moving on. |
 | `tradeoff` | Analyze a decision's trade-offs: enumerate options, weigh pros/cons against explicit criteria, and recommend one, including go/no-go on whether to act at all. |
-| `uncomment` | Purge code comments that do not earn their place: delete tautologies and stale ones, turn excuses into issues and decisions into ADRs, then add a ratcheted lint rule. |
+| `uncomment` | Purge code comments that do not earn their place: delete tautologies and stale ones, turn excuses into issues and decisions into ADRs. |
 | `verify` | Prove a change works by exercising it — before/after runs, edge cases, adversarial and chaos attacks, cost and observability checks, formal methods, UI screenshots, a checklist for steps only you can run — and a verdict with a ready-to-paste Verification section. |
 | `whats-next` | Pick and do the next impactful task for the repo (or the current directory, when not in a repo) — the next `PROMPT.md` queue item when present, else a forward-looking improvement that passes the "boss test". One item at a time; no refactoring for its own sake. |
 <!-- keep-sorted end -->
