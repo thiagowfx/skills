@@ -1,6 +1,6 @@
 ---
 name: uncomment
-description: Purge code comments that do not earn their place, and stop new ones from coming back. Classifies every comment in scope (tautology, stale, excuse, decision record, keep), deletes or moves each one, adds a ratcheted lint rule, and estimates the lines shed. With no arguments, the scope is the entire codebase. Use when the user says "uncomment", "/uncomment", "delete comments", "/delete-comment", "comment purge", "clean up the comments", "too many comments", or "comments considered harmful".
+description: Purge code comments that do not earn their place, and stop new ones from coming back. Classifies every comment in scope (tautology, stale, excuse, decision record, keep), deletes or moves each one, and estimates the lines shed. With no arguments, the scope is the entire codebase. Use when the user says "uncomment", "/uncomment", "delete comments", "/delete-comment", "comment purge", "clean up the comments", "too many comments", or "comments considered harmful".
 argument-hint: "[files or directory]"
 ---
 
@@ -42,19 +42,17 @@ Call a comment stale only after you check the code. When in doubt, keep it.
 
 ## 3. Ratchet
 
-Not every comment has to go in one change. Add a lint rule that stops the count from rising:
-
-- Use the repo's existing linter or hook framework. Otherwise write a small script and run
-  it in CI.
-- Commit a baseline with the disallowed comment count for each file. A file fails when its
-  count goes above the baseline. New files start at zero.
-- Allow the "never delete" list above, and TODOs that link an issue.
-- When counts drop, lower the baseline in the same change.
-- Show that the rule works: add a comment, watch it fail, remove it.
+Not every comment has to go in one change. A lint rule can stop the count from rising,
+but never write a new script or a baseline file for it (rejected in practice; it rots
+and adds a second source of truth). Only add a ratchet when the user asks for one and
+it lives entirely in the repo's existing linter config, allowing the "never delete"
+list above plus TODOs that link an issue. Show that the rule works: add a comment,
+watch it fail, remove it.
 
 ## 4. Verify
 
-- Read the diff: only comments, ADRs, the lint rule, and its baseline changed.
+- Read the diff: only comments, ADRs, and the lint rule (when the user approved one)
+  changed.
 - Run the tests and linters.
 
 ## 5. Report
