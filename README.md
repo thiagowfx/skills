@@ -23,10 +23,6 @@ pi install -l git:github.com/thiagowfx/skills        # project-local (.pi/settin
 pi update --extensions                               # pull later changes
 ```
 
-The pi package also ships a small `quit` extension (`extensions/quit.ts`): its
-`finish_and_exit` tool requests a graceful shutdown of pi, so skills like `/burn` can
-end the session on their own at the end.
-
 ### Other agents (opencode, cursor...)
 
 On any other agent, the same `SKILL.md`
@@ -115,7 +111,6 @@ flowchart TD
   gha -.-> pr-pass
   review -.-> ship
   review -.-> verify
-  verify -.-> review
   verify -.-> review
   kiss -.-> ship
   uncomment -.-> ship
