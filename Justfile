@@ -93,8 +93,7 @@ vendor-skill pkg skill:
     set -euo pipefail
     dir="{{ skills_dir }}/{{ skill }}"
     if [[ -e "$dir" ]]; then echo "$dir already exists" >&2; exit 1; fi
-    # Fetch into a tempfile and validate before creating the skill dir, so a failed or
-    # redesigned upstream fetch never leaves a partial dir behind.
+    # Fetch to a tempfile and validate first, so a failed fetch leaves no partial skill dir.
     # `skills use` prints a prompt preamble + the SKILL.md fenced block; extract the block.
     tmp=$(mktemp)
     npx -y skills@latest use "{{ pkg }}@{{ skill }}" \

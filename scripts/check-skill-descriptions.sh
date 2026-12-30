@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Fail when a SKILL.md frontmatter description exceeds the 1024-character limit
-# enforced by skill loaders.
+# Fail when a SKILL.md frontmatter description exceeds the 1024-char skill-loader limit.
 set -euo pipefail
 
 fail=0
